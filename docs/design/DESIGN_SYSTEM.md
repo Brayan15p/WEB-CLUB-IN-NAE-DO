@@ -1,0 +1,102 @@
+# Sistema de diseño (propuesto) — IN NAE DO
+
+> Estado: **propuesta v0** basada en el Territorio D "El Camino". Los valores exactos (hex, escalas) se cierran tras la sesión fotográfica y pruebas de contraste. Todo se implementa como **design tokens** (CSS custom properties) — una sola fuente de verdad.
+
+## 1. Principios de diseño
+1. **La foto manda, la interfaz se retira.** UI neutra; emoción desde imagen real.
+2. **Convención en lo funcional, carácter en lo expresivo.** Menú, horarios, contacto donde se esperan (prototipicidad); originalidad en tipografía, foto, ritmo y voz.
+3. **Precisión visible.** Alineaciones exactas, una grilla, un ángulo, un acento.
+4. **Una sola cosa por pantalla.** Jerarquía brutalmente clara.
+5. **Movimiento con significado o ninguno.**
+6. **Accesible por defecto.** WCAG 2.2 AA mínimo.
+7. **Rápido en un Android de gama media con 4G irregular.**
+
+## 2. Color (tokens propuestos — valores a validar)
+
+| Token | Rol | Valor inicial propuesto |
+|---|---|---|
+| `--ink` | Texto principal / fondo oscuro | `#111010` |
+| `--dobok` | Fondo claro principal | `#F3F0E8` |
+| `--paper` | Superficies | `#FFFFFF` |
+| `--steel-600/400/200` | UI secundaria, bordes, texto secundario | grises fríos (definir) |
+| `--seal` | **Único acento**: CTA primario, sello, foco | bermellón `#C3342B` (verificar contraste ≥4.5:1 sobre `--dobok` para texto; si no, usar solo en superficies grandes/íconos ≥3:1) |
+| `--belt-*` | Codificación funcional de niveles (blanco, amarillo, verde, azul, rojo, negro) | Solo como etiquetas/indicadores, nunca decorativo |
+
+**Reglas:** máx. 1 acento por vista; nunca degradados de marca; modo oscuro = `--ink` como fondo (útil para galería y DO JANG nocturno), definido por tokens, no por inversión automática. El color no transmite información por sí solo (siempre + texto/forma).
+
+**Sobre psicología del color:** no se elige el rojo "porque transmite energía" (evidencia débil, ver PSYCHOLOGY §5). Se elige por: tradición del sello coreano/oriental, distintividad frente a la paleta rojo-azul común en TKD, y contraste.
+
+## 3. Tipografía (propuesta; todas OFL-1.1, autoalojadas vía Fontsource o upstream)
+
+| Rol | Opción A (recomendada) | Opción B | Uso |
+|---|---|---|---|
+| Display | **Big Shoulders Display** (variable) | Antonio / League Gothic | Titulares en mayúsculas, números grandes |
+| Texto / UI | **Schibsted Grotesk** (variable) | Hanken Grotesk / Familjen Grotesk | Párrafos, navegación, formularios |
+| Editorial | **Newsreader** o **Fraunces** (variables) | Instrument Serif | Manifiesto, citas, DO JANG |
+| Hangul | **Black Han Sans** (gesto display) + **Noto Sans KR** (texto) | Pretendard (paquete upstream; Fontsource solo trae latín) | Sellos y palabras clave, **subset solo de los glifos usados** |
+| Datos | JetBrains Mono | Sometype Mono | Fichas, metadatos, horarios |
+
+**Evitar:** Inter/Space Grotesk por defecto (marca "plantilla"), Bebas Neue (sobreexpuesta), Futura condensada (código Nike).
+
+**Escala (fluida con `clamp()`):** base 18 px móvil / 19 px desktop; ratio ~1,25 texto, saltos expresivos en display (hasta 12–18 vw en hero). Interlineado 1,5 texto, 0,9–1,0 display. Medida 60–72 caracteres. `font-display: swap` + `size-adjust` en fallback para evitar CLS. Precargar solo la display y la de texto en peso regular.
+
+## 4. Grilla, espacio y ritmo
+- Grilla de 12 columnas desktop, 6 tablet, 4 móvil; márgenes 16 px móvil / 5 vw desktop.
+- Escala de espacio base 4: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192.
+- **Composición editorial asimétrica**: alternar bloques de 7/5, 8/4, imágenes a sangre; evitar filas de 3 tarjetas idénticas.
+- Ritmo vertical: secciones separadas por 96–192 px; la "línea de corte" diagonal como divisor ocasional (máx. 2 por página).
+
+## 5. Fotografía e imagen
+- Proporciones del sistema: 3:2 (horizontal), 4:5 (retrato/feed), 9:16 (vertical), 1:1 (avatares/fichas).
+- Recortes: foco en gesto; nunca cortar articulaciones en el punto de flexión; aire en dirección del movimiento.
+- Formatos: AVIF + WebP + fallback JPEG; `srcset`/`sizes`; `width`/`height` siempre; LCP con `fetchpriority="high"`, resto `loading="lazy"`.
+- Texto alternativo descriptivo y no promocional.
+- Archivo histórico: blanco y negro + sello bermellón + ficha de metadatos.
+
+## 6. Componentes (inventario inicial)
+| Componente | Notas clave |
+|---|---|
+| Header + nav | Fijo compacto al hacer scroll hacia arriba; CTA "Clase de prueba" siempre visible; nav móvil a pantalla completa, foco atrapado, cierre con Esc |
+| Hero editorial | 1 foto, 1 titular, 1 subtítulo, 1–2 CTA |
+| Bloque de programa | Edad, días/horas, nivel, instructor, CTA — datos estructurados |
+| Ficha de instructor | Retrato, grados con verificación (enlace/QR Kukkiwon si disponible), trayectoria, cita |
+| Tarjeta editorial (DO JANG) | Categoría, título, bajada, tiempo de lectura, autor, fecha |
+| Línea de tiempo | Archivo histórico; navegación por teclado |
+| Calendario de eventos | Lista accesible antes que grid visual |
+| Tabla de horarios | Tabla HTML real (no imagen), filtrable por edad/disciplina |
+| FAQ | `<details>`/`<summary>` nativo |
+| Formulario de clase de prueba | 3–4 campos, consentimiento explícito no premarcado, estados de error útiles |
+| Botón WhatsApp | Enlace `wa.me` con mensaje prellenado contextual por página |
+| Sello de credencial | Muestra resolución/afiliación con enlace a fuente |
+| Footer | NAP completo, horarios, mapa estático enlazado, legal, redes, "Camino de la perseverancia" |
+| 404 / vacío / carga / error | Con voz de marca (ver BRAND §6) |
+
+Implementación recomendada: componentes Astro (HTML-first); islas interactivas mínimas. Si se requiere React para algún componente complejo, usar primitivas accesibles (Radix o React Aria) **con estilos 100 % propios**.
+
+## 7. Iconografía
+- Set lineal sobrio (p. ej. Lucide, MIT) **solo para funciones** (reloj, mapa, WhatsApp, flecha). Nunca iconos decorativos en filas de "beneficios".
+- Pictogramas propios (fase posterior): posiciones/técnicas dibujadas a línea desde fotos reales.
+
+## 8. Motion
+| Token | Valor | Uso |
+|---|---|---|
+| `--dur-instant` | 100 ms | Hover, press |
+| `--dur-fast` | 180 ms | UI, menús |
+| `--dur-base` | 280 ms | Entradas de contenido |
+| `--dur-slow` | 600 ms | Transición de firma ("saludo", "corte") |
+| `--ease-strike` | `cubic-bezier(.2,.8,.2,1)` | Movimiento decidido (golpe) |
+| `--ease-settle` | `cubic-bezier(.3,0,.2,1)` | Asentamiento |
+
+Reglas: CSS primero (transiciones, `@view-transition`, scroll-driven animations como mejora progresiva); GSAP solo si una secuencia lo justifica; sin scroll-jacking; sin smooth scroll en táctil; `prefers-reduced-motion: reduce` → sin desplazamientos ni parallax, solo fundidos ≤150 ms; nada que parpadee >3 veces/s.
+
+## 9. Accesibilidad integrada
+- Contraste AA (4.5:1 texto, 3:1 UI y texto grande).
+- Foco visible propio (anillo `--seal` 2–3 px + offset), nunca `outline: none` sin reemplazo.
+- Objetivos táctiles ≥ 24×24 CSS px (WCAG 2.2 SC 2.5.8), recomendado 44×44.
+- Orden de lectura = orden visual; landmarks; un `h1` por página.
+- Idioma: `lang="es-CO"`, fragmentos coreanos con `lang="ko"`.
+
+## 10. Gobernanza
+- Tokens en `src/styles/tokens.css`; ningún valor "mágico" en componentes.
+- Cada componente nuevo: estados (default, hover, focus, active, disabled, loading, error, empty), versión móvil, prueba axe.
+- Revisión contra el **Anti AI-Slop Manifesto** (MASTER §12) antes de merge.
