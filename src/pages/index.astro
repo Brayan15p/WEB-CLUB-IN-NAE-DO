@@ -1,10 +1,9 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Verificacion from '../components/Verificacion.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import { club, enlaceContacto } from '../data/club';
-import mark from '../assets/brand/taegeuk-mark.png';
 import { fotos, primeraPublicable, publicable } from '../data/fotos';
 import ProofBar from '../components/home/ProofBar.astro';
 import Marquee from '../components/home/Marquee.astro';
@@ -73,50 +72,45 @@ const breadcrumb = {
   description="Club de Taekwondo y Hapkido en Bogotá con maestros de alto grado Kukkiwon, reconocimiento deportivo del IDRD y Estructura Vital, un método propio de formación integral. Agenda tu clase de prueba."
   jsonLd={[breadcrumb]}
 >
-  <!-- 1 · HERO: foto real + panel de vidrio ───────────────── -->
-  <section class:list={['hero', { 'hero--photo': heroFoto }]} aria-labelledby="hero-title">
-    {heroFoto && (
-      <Picture
-        src={heroFoto.src}
-        alt={heroFoto.alt}
-        formats={['avif', 'webp']}
-        widths={[640, 960, 1280, 1600]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="hero__photo"
-      />
-    )}
+  <!-- 1 · HERO: diseño dividido; la foto completa no lleva texto encima ───── -->
+  <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div class="hero__copy">
         <p class="eyebrow hero__eyebrow">{club.descriptor} · {club.ciudad}</p>
         <h1 id="hero-title" class="hero__title">
           Camino de la <span class="hero__accent">perseverancia</span>
         </h1>
-        <div class="hero__panel glass glass--dark">
-          <p class="hero__lede">
-            Taekwondo y Hapkido con maestros de alto grado y un método propio de formación integral.
-            Aquí nadie llega sabiendo. Todos llegan <em>volviendo</em>.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href={cta.href}>Agenda tu clase de prueba</a>
-            <a class="btn btn--glass" href="#entrenar"><span class="arrow">Ver programas</span></a>
-          </div>
-        </div>
       </div>
-      <div class="hero__mark" aria-hidden="true">
-        <Image
-          src={mark}
-          alt=""
-          widths={[240, 400]}
-          sizes="(max-width: 60rem) 40vw, 22vw"
-          loading="eager"
-          class="hero__taegeuk"
-        />
-        <span class="seal" lang="ko">인내도</span>
+      {heroFoto && (
+        <figure class="hero__figure">
+          <div class="hero__frame">
+            <Picture
+              src={heroFoto.src}
+              alt={heroFoto.alt}
+              formats={['avif', 'webp']}
+              widths={[480, 720, 960, 1280]}
+              sizes="(max-width: 60rem) 100vw, 55vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption>{heroFoto.pie}</figcaption>
+          <span class="seal" lang="ko" aria-hidden="true">인내도</span>
+        </figure>
+      )}
+      <div class="hero__panel">
+        <p class="hero__lede">
+          Taekwondo y Hapkido con maestros de alto grado y un método propio de formación integral.
+          Aquí nadie llega sabiendo. Todos llegan <em>volviendo</em>.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={cta.href}>Agenda tu clase de prueba</a>
+          <a class="btn btn--glass" href="#entrenar"><span class="arrow">Ver programas</span></a>
+        </div>
       </div>
     </div>
   </section>
+
 
   <!-- 1b · PRUEBA + BANDA CINÉTICA ──────────────────────────── -->
   <ProofBar />
@@ -328,83 +322,103 @@ const breadcrumb = {
 </BaseLayout>
 
 <style>
-  /* ── Hero: foto a sangre bajo el header de vidrio ── */
+  /* ── Hero: diseño dividido. La foto queda completa, sin texto encima (no tapa caras). ── */
   .hero {
     position: relative;
     isolation: isolate;
     overflow: clip;
     margin-top: calc(-1 * var(--header-h));
-    padding-block: calc(var(--header-h) + var(--space-8)) var(--section);
-  }
-  .hero--photo {
-    min-height: min(100svh, 62rem);
-    display: grid;
-    align-items: end;
+    padding-block: calc(var(--header-h) + var(--space-7)) var(--space-9);
+    background: var(--color-ink);
     color: #fff;
     --fg-muted: #ece8e2;
+    --focus-ring: #fff;
   }
-  .hero__photo,
-  .hero__photo :global(img) {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 35%;
-  }
-  /* Velo para garantizar contraste del texto sobre la foto */
-  .hero--photo::after {
+  /* Brillo sutil del rojo y el azul del logo detrás de la foto */
+  .hero::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(180deg, rgb(20 16 17 / 0.5) 0%, rgb(20 16 17 / 0.42) 30%, rgb(20 16 17 / 0.6) 60%, rgb(20 16 17 / 0.9) 100%);
+      radial-gradient(60% 70% at 85% 20%, rgb(41 75 152 / 0.35), transparent 70%),
+      radial-gradient(50% 60% at 70% 95%, rgb(226 32 42 / 0.22), transparent 70%);
   }
   .hero__grid {
     display: grid;
     gap: var(--space-6);
-    align-items: end;
+    grid-template-areas: 'copy' 'photo' 'panel';
   }
   @media (min-width: 60rem) {
     .hero__grid {
-      grid-template-columns: 8fr 3fr;
+      grid-template-columns: 5fr 7fr;
+      grid-template-areas:
+        'copy photo'
+        'panel photo';
+      align-items: end;
+      column-gap: var(--space-8);
+      row-gap: var(--space-6);
     }
   }
+  .hero__copy {
+    grid-area: copy;
+    align-self: end;
+  }
   .hero__eyebrow {
-    color: #fff;
-    text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
+    color: var(--fg-muted);
   }
   .hero__title {
-    margin-block: var(--space-3) var(--space-5);
-    font-size: var(--step-5);
+    margin-top: var(--space-3);
+    font-size: clamp(3.2rem, 1.6rem + 5.4vw, 7rem);
     font-weight: 900;
     line-height: 0.86;
     letter-spacing: -0.02em;
-    text-shadow: 0 2px 24px rgb(0 0 0 / 0.25);
   }
   .hero__accent {
     display: block;
-    color: var(--color-red);
+    color: #ff3b44; /* rojo del logo aclarado para contraste sobre tinta (≥ 4.5:1) */
   }
-  .hero--photo .hero__accent {
-    color: #ff3b44; /* rojo del logo aclarado para contraste sobre el velo oscuro */
+  .hero__figure {
+    grid-area: photo;
+    position: relative;
+    margin: 0;
+  }
+  .hero__frame {
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.12);
+    aspect-ratio: 6 / 5;
+  }
+  .hero__frame :global(picture),
+  .hero__frame :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  /* Pie de foto debajo de la imagen: nada encima de las personas */
+  .hero__figure figcaption {
+    margin-top: var(--space-3);
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    font-style: italic;
+    color: var(--color-stone-light);
   }
   .hero__panel {
-    max-width: 40rem;
-    padding: var(--space-5) var(--space-5) var(--space-5);
-  }
-  .hero:not(.hero--photo) .hero__panel {
-    background: var(--color-ink);
+    grid-area: panel;
+    align-self: start;
   }
   .hero__lede {
+    max-width: 34rem;
     font-size: var(--step-1);
-    line-height: 1.4;
+    line-height: 1.45;
+    color: #ece8e2;
   }
   .hero__lede em {
     font-family: var(--font-serif);
     font-style: italic;
+    color: #fff;
   }
   .hero__actions {
     display: flex;
@@ -412,44 +426,12 @@ const breadcrumb = {
     gap: var(--space-3);
     margin-top: var(--space-5);
   }
-  .hero__mark {
-    display: none;
-    position: relative;
-    justify-self: end;
-  }
-  @media (min-width: 60rem) {
-    .hero__mark {
-      display: block;
-      width: 100%;
-      max-width: 15rem;
-    }
-  }
-  .hero:not(.hero--photo) .hero__mark {
-    display: block;
-    width: min(40%, 15rem);
-  }
-  .hero__taegeuk {
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 10px 30px rgb(0 0 0 / 0.35));
-    animation: hero-in var(--dur-slow) var(--ease-strike) both;
-  }
-  @keyframes hero-in {
-    from {
-      opacity: 0;
-      transform: rotate(-24deg) scale(0.94);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__taegeuk {
-      animation: none;
-    }
-  }
-  /* Sello: placa de metal con el rojo del logo */
+  /* Sello: placa de metal con el rojo del logo, en la esquina de la foto */
+  /* Esquina superior izquierda de la foto: zona de pared, sin caras */
   .seal {
     position: absolute;
-    right: -0.25rem;
-    bottom: -0.5rem;
+    top: calc(-1 * var(--space-4));
+    left: calc(-1 * var(--space-3));
     padding: 0.5em 0.35em;
     border-radius: 6px;
     background: var(--red-liquid);
@@ -460,6 +442,26 @@ const breadcrumb = {
     writing-mode: vertical-rl;
     letter-spacing: 0.1em;
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 0 2px #d9dde3, 0 8px 18px -6px rgb(0 0 0 / 0.5);
+  }
+  @media (max-width: 40rem) {
+    .seal {
+      left: var(--space-2);
+      font-size: var(--step-0);
+    }
+  }
+  .hero__figure {
+    animation: hero-in var(--dur-slow) var(--ease-strike) both;
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__figure {
+      animation: none;
+    }
   }
 
   /* ── Comunidad: mosaico editorial (no grilla de tarjetas iguales) ── */

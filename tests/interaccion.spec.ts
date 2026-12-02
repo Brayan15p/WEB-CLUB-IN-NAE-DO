@@ -38,11 +38,11 @@ test('preguntas frecuentes: el acordeón abre y cierra sin JavaScript', async ({
   await ctx.close();
 });
 
-test('movimiento reducido: el taegeuk no se anima', async ({ browser }) => {
+test('movimiento reducido: la portada no se anima', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto('http://localhost:4321/');
-  const anim = await page.locator('.hero__taegeuk').evaluate((el) => getComputedStyle(el).animationName);
+  const anim = await page.locator('.hero__figure').evaluate((el) => getComputedStyle(el).animationName);
   expect(anim).toBe('none');
   await ctx.close();
 });
