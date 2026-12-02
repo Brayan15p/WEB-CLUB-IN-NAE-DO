@@ -1,0 +1,27 @@
+---
+/**
+ * Logo oficial del club (PNG entregado por el club, 1000×750).
+ * TODO(club): entregar versión vectorial (SVG/AI/PDF) para nitidez y peso mínimo.
+ */
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/in-nae-do-logo.png';
+
+interface Props {
+  /** Altura visual en px (el ancho se deriva de la proporción 4:3). */
+  height?: number;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+const { height = 56, loading = 'eager', class: className } = Astro.props;
+const width = Math.round((height * logo.width) / logo.height);
+---
+<Image
+  src={logo}
+  alt="IN NAE DO — Camino de la perseverancia. Club de Taekwondo y Hapkido"
+  width={width}
+  height={height}
+  densities={[1, 2]}
+  loading={loading}
+  decoding="async"
+  class={className}
+/>

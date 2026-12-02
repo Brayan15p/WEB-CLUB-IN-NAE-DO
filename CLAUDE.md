@@ -5,7 +5,17 @@ Este repositorio es la nueva experiencia digital del **Club IN NAE DO**, un club
 **La fuente de verdad del proyecto es `docs/IN_NAE_DO_MASTER_WEB_GUIDE.md`.** Léela antes de cualquier tarea de diseño, contenido, SEO o código.
 
 ## Fase actual
-Fase 0 (investigación) terminada. **No empieces a construir hasta que el club apruebe las decisiones pendientes** (MASTER §31). El orden es: investigación → estrategia → identidad → arquitectura → diseño → desarrollo.
+Fase 0 (investigación) terminada. El club autorizó empezar la construcción el 2026-12-02. Se avanza **paso a paso según `docs/engineering/BUILD_PLAN.md`**. Las decisiones de MASTER §31 que siguen abiertas usan valores provisionales marcados `TODO(club)`.
+
+## Comandos
+- `npm run dev`: servidor local.
+- `npm run build`: `astro check` (tipos) más el build estático en `dist/`.
+- `npm run preview`: sirve `dist/`. Con `PUBLIC_REVIEW=1 npm run build` se muestran las marcas "Sin verificar".
+
+## Código
+- Datos del club: `src/data/club.ts`. Cada dato lleva `fuente` y `verificado`. No se escriben datos institucionales sueltos en las páginas.
+- Logo oficial: `src/assets/brand/in-nae-do-logo.png`. Se usa vía `<Logo />` y no se modifica.
+- Tokens: `src/styles/tokens.css`. La paleta sale del logo (rojo #E2202A, azul #294B98, tinta #231F20).
 
 ## Reglas no negociables
 1. **No inventes información institucional.** Eso incluye historia, fechas, grados, logros, testimonios, cifras y reseñas. Todo dato del club necesita respaldo y queda marcado `verificado` en el contenido. Si no hay respaldo, se deja un marcador `TODO(club): …`.
@@ -23,7 +33,7 @@ Fase 0 (investigación) terminada. **No empieces a construir hasta que el club a
 - Significado del nombre: 인내 (perseverancia) + 도 (camino), es decir, "Camino de la perseverancia".
 - Idea central propuesta: **"La perseverancia es un camino."** Está pendiente de aprobación.
 - Voz: corta, precisa, cálida y concreta. La evidencia va antes que el adjetivo. Usa español de Colombia. Las palabras coreanas siempre van traducidas y marcadas con `lang="ko"`.
-- Dirección creativa propuesta: **"El Camino"** (docs/design/CREATIVE_DIRECTION.md). Paleta: Tinta, Dobok y un único acento Sello (bermellón).
+- Dirección creativa propuesta: **"El Camino"** (docs/design/CREATIVE_DIRECTION.md). Paleta del logo: Tinta #231F20, Rojo taegeuk #E2202A (acento de acción), Azul taegeuk #294B98 y Dobok #F4F1EA.
 
 ## Stack propuesto (docs/engineering/TECHNICAL_ARCHITECTURE.md)
 - **Base:** Astro (SSG) con TypeScript estricto. El contenido va en content collections con esquemas Zod.

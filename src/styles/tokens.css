@@ -1,0 +1,94 @@
+/*
+ * IN NAE DO: design tokens (única fuente de verdad visual).
+ * Ver docs/design/DESIGN_SYSTEM.md. Los colores de marca salen del logo oficial.
+ * Contrastes verificados (WCAG 2.x):
+ *   tinta / dobok ......... 14.45:1
+ *   azul  / dobok .........  7.29:1
+ *   rojo-texto / dobok ....  5.37:1   (texto pequeño en rojo)
+ *   blanco / rojo .........  4.69:1   (botón primario)
+ *   rojo (logo) / dobok ...  4.16:1   → solo texto grande (≥24px o ≥18.66px bold) y gráficos
+ *   piedra / dobok ........  5.15:1   (texto secundario)
+ */
+:root {
+  /* ── Color: marca (del logo) ─────────────────────────── */
+  --color-ink: #231f20;          /* tinta: wordmark y katana del logo */
+  --color-red: #e2202a;          /* rojo taegeuk */
+  --color-red-text: #c21a23;     /* rojo accesible para texto pequeño */
+  --color-blue: #294b98;         /* azul taegeuk */
+
+  /* ── Color: neutros ──────────────────────────────────── */
+  --color-dobok: #f4f1ea;        /* blanco roto, fondo principal */
+  --color-paper: #ffffff;
+  --color-stone: #6b6460;        /* texto secundario sobre dobok */
+  --color-stone-light: #a39c96;  /* texto secundario sobre tinta */
+  --color-line: #231f2026;       /* bordes sutiles */
+  --color-line-strong: #231f2066;
+
+  /* ── Roles semánticos ────────────────────────────────── */
+  --bg: var(--color-dobok);
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-stone);
+  --accent: var(--color-red);
+  --accent-text: var(--color-red-text);
+  --focus-ring: var(--color-blue);
+
+  /* ── Tipografía ──────────────────────────────────────── */
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', 'Roboto Condensed', sans-serif-condensed, sans-serif;
+  --font-text: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-korean: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; /* TODO: subset Black Han Sans */
+
+  /* Escala fluida (360px → 1440px) */
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --step-0: clamp(1.125rem, 1.09rem + 0.15vw, 1.1875rem);   /* 18 → 19px */
+  --step-1: clamp(1.35rem, 1.25rem + 0.45vw, 1.6rem);
+  --step-2: clamp(1.7rem, 1.5rem + 0.9vw, 2.3rem);
+  --step-3: clamp(2.2rem, 1.8rem + 1.8vw, 3.5rem);
+  --step-4: clamp(3rem, 2.2rem + 3.6vw, 5.75rem);
+  --step-5: clamp(3.6rem, 2rem + 8vw, 10rem);               /* titular de firma */
+
+  --leading-tight: 0.92;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
+  --measure: 66ch;
+
+  /* ── Espacio (base 4) ────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --gutter: clamp(1rem, 0.5rem + 3vw, 4.5rem);
+  --section: clamp(4rem, 3rem + 6vw, 10rem);
+  --max-width: 88rem;
+
+  /* ── Forma ───────────────────────────────────────────── */
+  --radius-0: 0;
+  --radius-ui: 2px;              /* mínimo en UI; editorial = 0 */
+  --border: 1px solid var(--color-line);
+  --cut-angle: 8deg;             /* "la línea de corte": ángulo único del sistema */
+
+  /* ── Movimiento ──────────────────────────────────────── */
+  --dur-instant: 100ms;
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 600ms;
+  --ease-strike: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-settle: cubic-bezier(0.3, 0, 0.2, 1);
+
+  /* ── Interacción ─────────────────────────────────────── */
+  --tap-min: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 120ms;
+    --dur-slow: 150ms;
+  }
+}

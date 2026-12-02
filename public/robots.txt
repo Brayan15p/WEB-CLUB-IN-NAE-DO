@@ -1,0 +1,6 @@
+# IN NAE DO — política de rastreo (SEO_GEO_AEO_STRATEGY §8).
+# Buscadores y asistentes de IA permitidos. Decisión provisional: también bots de entrenamiento (MASTER §31-8).
+User-agent: *
+Allow: /
+
+Sitemap: https://innaedo.com/sitemap-index.xml

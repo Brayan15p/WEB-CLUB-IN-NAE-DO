@@ -1,0 +1,197 @@
+---
+import Logo from './Logo.astro';
+import { enlaceContacto } from '../data/club';
+
+/**
+ * Navegación: 4 ítems + CTA persistente (MASTER §13).
+ * Provisional: mientras se construyen las páginas (BUILD_PLAN pasos 4–6), los ítems apuntan a secciones del inicio.
+ */
+const items = [
+  { href: '/#entrenar', label: 'Entrenar' },
+  { href: '/#el-club', label: 'El club' },
+  { href: '/#maestros', label: 'Maestros' },
+  { href: '/#estructura-vital', label: 'Estructura Vital' },
+];
+const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="IN NAE DO — inicio">
+      <Logo height={56} />
+    </a>
+
+    <nav aria-label="Principal" class="site-nav">
+      <ul class="site-nav__list" role="list">
+        {items.map((i) => (
+          <li><a href={i.href}>{i.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary site-header__cta" href={cta.href}>Clase de prueba</a>
+
+    <details class="mobile-nav">
+      <summary class="mobile-nav__toggle">
+        <span class="mobile-nav__label">Menú</span>
+        <span class="mobile-nav__icon" aria-hidden="true"></span>
+      </summary>
+      <div class="mobile-nav__panel">
+        <nav aria-label="Principal (móvil)">
+          <ul role="list">
+            {items.map((i) => (
+              <li><a href={i.href}>{i.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <a class="btn btn--primary btn--block" href={cta.href}>Agenda tu clase de prueba</a>
+        <p class="mobile-nav__sign">Camino de la perseverancia · <span lang="ko">인내도</span></p>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Mejora progresiva: cerrar el menú móvil con Esc o al elegir un enlace.
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  if (menu) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-dobok);
+    border-bottom: var(--border);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    min-height: 4.5rem;
+  }
+  .site-header__brand {
+    display: block;
+    flex-shrink: 0;
+    margin-inline-end: auto;
+  }
+  .site-header__brand :global(img) {
+    height: 52px;
+    width: auto;
+  }
+  .site-nav__list {
+    display: flex;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .site-nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Móvil */
+  .mobile-nav {
+    display: none;
+  }
+  @media (max-width: 60rem) {
+    .site-nav,
+    .site-header__cta {
+      display: none;
+    }
+    .mobile-nav {
+      display: block;
+    }
+  }
+  .mobile-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding-inline: var(--space-2);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-nav__toggle::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav__icon,
+  .mobile-nav__icon::before {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  .mobile-nav__icon {
+    position: relative;
+  }
+  .mobile-nav__icon::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+  }
+  .mobile-nav[open] .mobile-nav__icon {
+    transform: translateY(3px) rotate(45deg);
+  }
+  .mobile-nav[open] .mobile-nav__icon::before {
+    transform: translateY(-7px) rotate(-90deg);
+  }
+  .mobile-nav__panel {
+    position: fixed;
+    inset: 4.5rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--gutter);
+    background: var(--color-ink);
+    color: var(--color-dobok);
+    overflow-y: auto;
+    --focus-ring: var(--color-dobok);
+  }
+  .mobile-nav__panel ul {
+    padding: 0;
+    list-style: none;
+  }
+  .mobile-nav__panel li + li {
+    border-top: 1px solid #f4f1ea26;
+  }
+  .mobile-nav__panel nav a {
+    display: block;
+    padding-block: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .mobile-nav__sign {
+    margin-top: auto;
+    color: var(--color-stone-light);
+    font-size: var(--step--1);
+  }
+</style>

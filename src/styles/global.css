@@ -1,0 +1,213 @@
+@import './tokens.css';
+
+@layer reset, base, layout, utilities;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    hanging-punctuation: first last;
+  }
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+  p,
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--bg);
+    scroll-padding-top: 5rem;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-color: var(--accent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-ui);
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-dobok);
+  }
+  [lang='ko'] {
+    font-family: var(--font-korean);
+    text-transform: none;
+    letter-spacing: 0;
+    word-break: keep-all;
+  }
+  strong {
+    font-weight: 650;
+  }
+}
+
+@layer layout {
+  .container {
+    width: min(100% - 2 * var(--gutter), var(--max-width));
+    margin-inline: auto;
+  }
+  .section {
+    padding-block: var(--section);
+  }
+  .section--ink {
+    background: var(--color-ink);
+    color: var(--color-dobok);
+    --fg-muted: var(--color-stone-light);
+    --focus-ring: var(--color-dobok);
+  }
+  .prose {
+    max-width: var(--measure);
+  }
+  .prose > * + * {
+    margin-top: var(--space-4);
+  }
+}
+
+@layer utilities {
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .eyebrow {
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .muted {
+    color: var(--fg-muted);
+  }
+
+  /* Botones: rectos, firmes. Un solo primario por vista. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    padding: 0.7em 1.4em;
+    border: 2px solid currentColor;
+    border-radius: var(--radius-ui);
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-strike),
+      color var(--dur-fast) var(--ease-strike),
+      transform var(--dur-instant) var(--ease-strike);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn--primary {
+    background: var(--color-red);
+    border-color: var(--color-red);
+    color: #fff;
+  }
+  .btn--primary:hover {
+    background: var(--color-red-text);
+    border-color: var(--color-red-text);
+  }
+  .btn--ghost:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .section--ink .btn--ghost:hover {
+    background: var(--color-dobok);
+    color: var(--color-ink);
+  }
+  .btn--block {
+    width: 100%;
+  }
+  .arrow::after {
+    content: '→';
+    display: inline-block;
+    margin-inline-start: 0.4em;
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  a:hover > .arrow::after,
+  .arrow:hover::after {
+    transform: translateX(4px);
+  }
+}
+
+/* Transiciones entre páginas: mejora progresiva (Chrome/Safari; Firefox parcial). */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

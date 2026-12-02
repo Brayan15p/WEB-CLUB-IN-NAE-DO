@@ -11,20 +11,27 @@
 6. **Accesible por defecto.** WCAG 2.2 AA mínimo.
 7. **Rápido en un Android de gama media con 4G irregular.**
 
-## 2. Color (tokens propuestos — valores a validar)
+## 2. Color: derivado del logo oficial (actualizado 2026-12-02)
 
-| Token | Rol | Valor inicial propuesto |
-|---|---|---|
-| `--ink` | Texto principal / fondo oscuro | `#111010` |
-| `--dobok` | Fondo claro principal | `#F3F0E8` |
-| `--paper` | Superficies | `#FFFFFF` |
-| `--steel-600/400/200` | UI secundaria, bordes, texto secundario | grises fríos (definir) |
-| `--seal` | **Único acento**: CTA primario, sello, foco | bermellón `#C3342B` (verificar contraste ≥4.5:1 sobre `--dobok` para texto; si no, usar solo en superficies grandes/íconos ≥3:1) |
-| `--belt-*` | Codificación funcional de niveles (blanco, amarillo, verde, azul, rojo, negro) | Solo como etiquetas/indicadores, nunca decorativo |
+Los colores se midieron sobre el PNG del logo que entregó el club. **Reemplazan** al bermellón genérico que se había propuesto antes.
 
-**Reglas:** máx. 1 acento por vista; nunca degradados de marca; modo oscuro = `--ink` como fondo (útil para galería y DO JANG nocturno), definido por tokens, no por inversión automática. El color no transmite información por sí solo (siempre + texto/forma).
+| Token | Rol | Valor | Contraste |
+|---|---|---|---|
+| `--color-ink` | Texto y fondos oscuros (tinta del wordmark y la katana) | `#231F20` | 14,45:1 sobre dobok |
+| `--color-red` | Acento principal (rojo taegeuk): CTA, titulares grandes, sello | `#E2202A` | 4,16:1 sobre dobok (**solo texto grande o gráficos**); con texto blanco encima, 4,69:1 |
+| `--color-red-text` | Rojo para texto pequeño y enlaces | `#C21A23` | 5,37:1 sobre dobok |
+| `--color-blue` | Acento secundario (azul taegeuk): bloques institucionales (Estructura Vital) y foco | `#294B98` | 7,29:1 sobre dobok; con texto blanco encima, 8,22:1 |
+| `--color-dobok` | Fondo principal | `#F4F1EA` | — |
+| `--color-stone` | Texto secundario | `#6B6460` | 5,15:1 sobre dobok |
+| `--color-stone-light` | Texto secundario sobre tinta | `#A39C96` | 6,02:1 sobre tinta |
+| `--belt-*` | Codificación funcional de niveles | por definir | — |
 
-**Sobre psicología del color:** no se elige el rojo "porque transmite energía" (evidencia débil, ver PSYCHOLOGY §5). Se elige por: tradición del sello coreano/oriental, distintividad frente a la paleta rojo-azul común en TKD, y contraste.
+**Reglas**
+- El rojo es el acento de acción. El azul se reserva para bloques institucionales y para el anillo de foco.
+- Nunca se usan degradados.
+- El logo siempre va sobre fondo claro, para conservar sus colores exactos.
+- El color nunca es el único portador de información.
+- Origen de la paleta: los colores salen del taegeuk del logo y del rojo y azul de la tradición coreana. No se basan en "psicología del color" (ver PSYCHOLOGY §5).
 
 ## 3. Tipografía (propuesta; todas OFL-1.1, autoalojadas vía Fontsource o upstream)
 

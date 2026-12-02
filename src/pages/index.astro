@@ -1,0 +1,614 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Verificacion from '../components/Verificacion.astro';
+import { club, enlaceContacto } from '../data/club';
+import mark from '../assets/brand/taegeuk-mark.png';
+
+const programas = [
+  {
+    n: '01',
+    disciplina: 'Taekwondo',
+    titulo: 'Niños',
+    texto: 'La base: coordinación, respeto y constancia. El progreso se ve, cinturón a cinturón.',
+    mensaje: 'Hola, quiero información sobre Taekwondo para niños.',
+  },
+  {
+    n: '02',
+    disciplina: 'Taekwondo',
+    titulo: 'Jóvenes y adultos',
+    texto: 'Técnica, formas (poomsae) y combate (kyorugi), para quien empieza y para quien vuelve.',
+    mensaje: 'Hola, quiero información sobre Taekwondo para jóvenes y adultos.',
+  },
+  {
+    n: '03',
+    disciplina: 'Taekwondo',
+    titulo: 'Competencia',
+    texto: 'Preparación para torneos con un club afiliado a la Liga de Taekwondo de Bogotá.',
+    mensaje: 'Hola, quiero información sobre el equipo de competencia.',
+  },
+  {
+    n: '04',
+    disciplina: 'Hapkido',
+    titulo: 'Hapkido y defensa personal',
+    texto: 'Luxaciones, proyecciones y control. Defensa personal que se apoya en la técnica, no en la fuerza.',
+    mensaje: 'Hola, quiero información sobre Hapkido y defensa personal.',
+  },
+];
+
+const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${club.nombre} — ${club.firma}`,
+  url: club.url,
+  inLanguage: 'es-CO',
+  about: { '@id': `${club.url}/#club` },
+};
+---
+<BaseLayout
+  title={`${club.nombre} · Taekwondo y Hapkido en Bogotá — ${club.firma}`}
+  description="Club de Taekwondo y Hapkido en Bogotá con maestros de alto grado Kukkiwon, reconocimiento deportivo del IDRD y Estructura Vital, un método propio de formación integral. Agenda tu clase de prueba."
+  jsonLd={[breadcrumb]}
+>
+  <!-- 1 · HERO ─────────────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">{club.descriptor} · {club.ciudad}</p>
+        <h1 id="hero-title" class="hero__title">
+          Camino de la <span class="hero__accent">perseverancia</span>
+        </h1>
+        <p class="hero__lede">
+          Taekwondo y Hapkido con maestros de alto grado y un método propio de formación integral.
+          Aquí nadie llega sabiendo. Todos llegan <em>volviendo</em>.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={cta.href}>Agenda tu clase de prueba</a>
+          <a class="btn btn--ghost" href="#entrenar"><span class="arrow">Ver programas</span></a>
+        </div>
+      </div>
+
+      <div class="hero__mark" aria-hidden="true">
+        <Image
+          src={mark}
+          alt=""
+          widths={[320, 520, 720]}
+          sizes="(max-width: 60rem) 70vw, 40vw"
+          loading="eager"
+          fetchpriority="high"
+          class="hero__taegeuk"
+        />
+        <span class="seal" lang="ko">인내도</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · SIGNIFICADO ───────────────────────────────────────── -->
+  <section class="section meaning" aria-labelledby="meaning-title">
+    <div class="container">
+      <h2 id="meaning-title" class="eyebrow">Por qué nos llamamos así</h2>
+      <div class="meaning__equation">
+        {club.significado.partes.map((p, i) => (
+          <>
+            {i > 0 && <span class="meaning__op" aria-hidden="true">+</span>}
+            <div class="meaning__term">
+              <span class="meaning__ko" lang="ko">{p.ko}</span>
+              <span class="meaning__rom">{p.romanizacion}</span>
+              <span class="meaning__es">{p.es}</span>
+            </div>
+          </>
+        ))}
+        <span class="meaning__op" aria-hidden="true">=</span>
+        <p class="meaning__result">{club.firma}</p>
+      </div>
+      <p class="meaning__note prose">
+        En coreano, <span lang="ko">인내</span> es la paciencia que aguanta y sigue. <span lang="ko">도</span> es el camino.
+        No prometemos atajos: prometemos el camino y la compañía para recorrerlo.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3 · ENTRENAR ──────────────────────────────────────────── -->
+  <section id="entrenar" class="section programs" aria-labelledby="programs-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Entrenar</p>
+        <h2 id="programs-title" class="section-title">Elige por dónde empezar</h2>
+      </header>
+      <ol class="programs__list" role="list">
+        {programas.map((p) => {
+          const link = enlaceContacto(p.mensaje);
+          return (
+            <li class="program">
+              <span class="program__n" aria-hidden="true">{p.n}</span>
+              <div class="program__body">
+                <p class="program__disc">{p.disciplina}</p>
+                <h3 class="program__title">{p.titulo}</h3>
+                <p class="program__text">{p.texto}</p>
+              </div>
+              <a class="program__link" href={link.href}>
+                <span class="arrow">Pedir información</span>
+                <span class="visually-hidden"> sobre {p.disciplina} — {p.titulo}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="programs__todo muted">Edades, horarios y precios por programa: se publican al confirmarlos con el club.</p>
+    </div>
+  </section>
+
+  <!-- 4 · CREDENCIALES ──────────────────────────────────────── -->
+  <section id="el-club" class="section section--ink credentials" aria-labelledby="cred-title">
+    <div class="container credentials__grid">
+      <header>
+        <p class="eyebrow">El club</p>
+        <h2 id="cred-title" class="section-title">Respaldo que se puede comprobar</h2>
+        <p class="credentials__lede">
+          El prestigio no se declara: se documenta. Estos son los registros que respaldan al club.
+        </p>
+      </header>
+      <dl class="credentials__list">
+        {club.credenciales.map((c) => (
+          <div class="credential">
+            <dt>
+              {c.valor.titulo}
+              <Verificacion verificado={c.verificado} fuente={c.fuente} />
+            </dt>
+            <dd>
+              <span class="credential__detail">{c.valor.detalle}</span>
+              <span class="credential__entity">{c.valor.entidad}</span>
+            </dd>
+          </div>
+        ))}
+        <div class="credential">
+          <dt>
+            Afiliaciones
+            <Verificacion verificado={club.afiliaciones.verificado} fuente={club.afiliaciones.fuente} />
+          </dt>
+          <dd><span class="credential__detail">{club.afiliaciones.valor.join(' · ')}</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5 · MAESTROS ──────────────────────────────────────────── -->
+  <section id="maestros" class="section teachers" aria-labelledby="teachers-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Maestros</p>
+        <h2 id="teachers-title" class="section-title">Quién te enseña</h2>
+      </header>
+      <ul class="teachers__list" role="list">
+        {club.maestros.map((m) => (
+          <li class="teacher">
+            <p class="teacher__title">
+              {m.valor.titulo}
+              <Verificacion verificado={m.verificado} fuente={m.fuente} />
+            </p>
+            <h3 class="teacher__name">{m.valor.nombre}</h3>
+            <p class="teacher__grades">{m.valor.grados.join(' · ')}</p>
+            <p class="teacher__role muted">{m.valor.rol}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 · ESTRUCTURA VITAL ──────────────────────────────────── -->
+  <section id="estructura-vital" class="section method" aria-labelledby="method-title">
+    <div class="container method__grid">
+      <h2 id="method-title" class="method__title">Estructura Vital</h2>
+      <div class="method__body prose">
+        <p class="method__lede">
+          La formación en IN NAE DO va más allá de la técnica.
+        </p>
+        <p>
+          Incluye el estudio filosófico e histórico del Taekwondo y el Hapkido, guiado por Estructura Vital:
+          el programa pedagógico propio del club, creado por el Sensei José Mauricio Rodríguez.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · MANIFIESTO ────────────────────────────────────────── -->
+  <section class="section manifesto" aria-labelledby="manifesto-title">
+    <div class="container">
+      <h2 id="manifesto-title" class="visually-hidden">Manifiesto</h2>
+      <blockquote class="manifesto__text">
+        <p>Nadie llega sabiendo.</p>
+        <p>Llegas con el dobok grande y el cinturón blanco mal amarrado. Te equivocas en el primer poomsae. Y en el segundo.</p>
+        <p class="manifesto__strong">Vuelves.</p>
+        <p>Eso es todo el secreto: volver. Cuando cansa, cuando duele, cuando nadie mira.</p>
+        <p>No prometemos campeones. Prometemos el camino.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 8 · CTA FINAL ─────────────────────────────────────────── -->
+  <section id="clase-de-prueba" class="final-cta" aria-labelledby="final-title">
+    <div class="container final-cta__inner">
+      <h2 id="final-title" class="final-cta__title">Pisa el tatami.<br />Lo demás llega con el tiempo.</h2>
+      <div class="final-cta__side">
+        <p>Escríbenos y te contamos horarios, qué llevar y cómo es tu primera clase.</p>
+        <a class="btn btn--ghost final-cta__btn" href={cta.href}>
+          Agenda tu clase de prueba
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    overflow: clip;
+    padding-block: var(--space-8) var(--section);
+  }
+  .hero__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .hero__grid {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+  .hero__title {
+    margin-block: var(--space-4) var(--space-5);
+    font-size: var(--step-5);
+    font-weight: 900;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+  }
+  .hero__accent {
+    display: block;
+    color: var(--color-red);
+  }
+  .hero__lede {
+    max-width: 34rem;
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+  .hero__lede em {
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .hero__mark {
+    position: relative;
+    justify-self: center;
+    width: min(72%, 34rem);
+  }
+  @media (min-width: 60rem) {
+    .hero__mark {
+      width: min(100%, 34rem);
+    }
+  }
+  .hero__taegeuk {
+    width: 100%;
+    height: auto;
+    animation: hero-in var(--dur-slow) var(--ease-strike) both;
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: rotate(-24deg) scale(0.94);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__taegeuk {
+      animation: none;
+    }
+  }
+  /* Sello: código de marca (DESIGN_SYSTEM §1, CREATIVE_DIRECTION §3) */
+  .seal {
+    position: absolute;
+    right: 0;
+    bottom: 4%;
+    padding: 0.5em 0.35em;
+    background: var(--color-red);
+    color: #fff;
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1.05;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── Encabezados de sección ── */
+  .section-head {
+    margin-bottom: var(--space-7);
+  }
+  .section-title {
+    margin-top: var(--space-3);
+    font-size: var(--step-4);
+  }
+
+  /* ── Significado ── */
+  .meaning {
+    border-top: var(--border);
+  }
+  .meaning__equation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-block: var(--space-6);
+  }
+  .meaning__term {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .meaning__ko {
+    font-size: var(--step-5);
+    font-weight: 800;
+    line-height: 1;
+  }
+  .meaning__rom {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .meaning__es {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-style: italic;
+  }
+  .meaning__op {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    color: var(--color-red);
+  }
+  .meaning__result {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    flex-basis: 100%;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+  @media (min-width: 60rem) {
+    .meaning__result {
+      flex-basis: auto;
+      max-width: 11ch;
+    }
+  }
+
+  /* ── Programas: lista editorial, no tarjetas ── */
+  .programs__list {
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--fg);
+  }
+  .program {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-6);
+    border-bottom: var(--border);
+  }
+  @media (min-width: 60rem) {
+    .program {
+      grid-template-columns: 6rem 1fr auto;
+      align-items: end;
+    }
+  }
+  .program__n {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-red);
+  }
+  .program__disc {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .program__title {
+    font-size: var(--step-3);
+  }
+  .program__text {
+    max-width: 44ch;
+    margin-top: var(--space-3);
+  }
+  .program__link {
+    grid-column: 2;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-weight: 700;
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+  @media (min-width: 60rem) {
+    .program__link {
+      grid-column: 3;
+    }
+  }
+  .programs__todo {
+    margin-top: var(--space-5);
+    font-size: var(--step--1);
+  }
+
+  /* ── Credenciales ── */
+  .credentials__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 60rem) {
+    .credentials__grid {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+  .credentials__lede {
+    margin-top: var(--space-5);
+    max-width: 32ch;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+  .credentials__list {
+    border-top: 2px solid var(--color-red);
+  }
+  .credential {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid #f4f1ea26;
+  }
+  .credential dt {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone-light);
+  }
+  .credential dd {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .credential__detail {
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+  .credential__entity {
+    font-size: var(--step--1);
+    color: var(--color-stone-light);
+  }
+
+  /* ── Maestros ── */
+  .teachers__list {
+    display: grid;
+    gap: 0 var(--space-7);
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .teachers__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .teacher {
+    padding-block: var(--space-6);
+    border-top: 2px solid var(--fg);
+  }
+  .teacher__title {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .teacher__name {
+    margin-block: var(--space-2) var(--space-3);
+    font-size: var(--step-3);
+  }
+  .teacher__grades {
+    font-weight: 600;
+  }
+  .teacher__role {
+    margin-top: var(--space-1);
+    font-size: var(--step--1);
+  }
+
+  /* ── Estructura Vital (azul del logo) ── */
+  .method {
+    background: var(--color-blue);
+    color: #fff;
+    --fg-muted: #dfe5f2;
+    --focus-ring: #fff;
+  }
+  .method__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 60rem) {
+    .method__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+  }
+  .method__title {
+    font-size: var(--step-5);
+    font-weight: 900;
+    line-height: 0.86;
+  }
+  .method__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+
+  /* ── Manifiesto ── */
+  .manifesto__text {
+    max-width: 30ch;
+    margin-inline: auto;
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.3;
+  }
+  .manifesto__text p + p {
+    margin-top: var(--space-5);
+  }
+  .manifesto__strong {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-red);
+  }
+
+  /* ── CTA final: rojo del logo con corte diagonal ── */
+  .final-cta {
+    background: var(--color-red);
+    color: #fff;
+    padding-block: calc(var(--section) + 3vw) var(--section);
+    clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+    --focus-ring: #fff;
+  }
+  .final-cta__inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 60rem) {
+    .final-cta__inner {
+      grid-template-columns: 3fr 2fr;
+      align-items: end;
+    }
+  }
+  .final-cta__title {
+    font-size: var(--step-4);
+    font-weight: 900;
+  }
+  .final-cta__side p {
+    max-width: 36ch;
+    margin-bottom: var(--space-5);
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+  .final-cta__btn {
+    color: #fff;
+  }
+  .final-cta__btn:hover {
+    background: #fff;
+    color: var(--color-red-text);
+  }
+</style>
