@@ -97,6 +97,7 @@
   --dur-fast: 180ms;
   --dur-base: 280ms;
   --dur-slow: 600ms;
+  --dur-corte: 380ms;
   --ease-strike: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-settle: cubic-bezier(0.3, 0, 0.2, 1);
 

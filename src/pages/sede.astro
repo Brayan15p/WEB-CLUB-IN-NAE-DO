@@ -16,6 +16,7 @@ const waze = `https://waze.com/ul?ll=${contacto.geo.lat},${contacto.geo.lng}&nav
   title={`Sede en ${contacto.localidad ?? 'Bogotá'}: cómo llegar al dojang`}
   description={`El dojang de IN NAE DO está en ${contacto.direccion}, ${contacto.localidad}, Bogotá (código postal ${contacto.codigoPostal}). Teléfono ${contacto.telefono}.`}
   jsonLd={[breadcrumbJsonLd(crumbs)]}
+  ogFoto={fotos.grupoDojang}
 >
   <PageHeader
     eyebrow="El club · Sede"

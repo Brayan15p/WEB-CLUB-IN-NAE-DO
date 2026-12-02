@@ -68,7 +68,7 @@ flowchart LR
 | Valores (respeto, perseverancia, autocontrol, servicio, excelencia) | Página o bloque "Lo que nos guía" | ⏳ confirmar los valores reales con los maestros | 2 |
 | Línea de marca | "Camino de la perseverancia" (provisional) | 🟡 decisión | 2 |
 | Códigos de marca | Línea de corte, sello Hangul, cinturones como color, numeración editorial | ✅ | — |
-| Firma de movimiento: transición "corte" entre páginas | View Transition diagonal de marca | 🔨 | 1 |
+| Firma de movimiento: transición "corte" entre páginas | View Transition diagonal de marca, solo CSS; sin movimiento con `prefers-reduced-motion` | ✅ | — |
 | Equipo de competencia como sub-marca | Página propia con logros oficiales | ⏳ resultados | 2 |
 | Emblema explicado (taegeuk y katana) | El club → emblema | ⏳ significado | 2 |
 | Brief fotográfico profesional | Sesión fotográfica | ⏳ presupuesto | 3 |
@@ -79,7 +79,7 @@ flowchart LR
 |---|---|---|
 | Tokens, tipografía, paleta del logo, *liquid glass* y metal | ✅ | — |
 | Inicio v2 con arquitectura emocional | ✅ | — |
-| Imágenes Open Graph diseñadas por página (al compartir en WhatsApp y redes) | 🔨 | 1 |
+| Imágenes Open Graph por página: foto real 1200×630, recorte por zona de interés y alt propio (al compartir en WhatsApp y redes) | ✅ | — |
 | Fichas de maestro con foto | ⏳ fotos | 3 |
 | Archivo histórico interactivo (referente: FC Porto Memorial) | ⏳ archivo | 3 |
 | Calendario de eventos con RSVP (referente: Strava) | ⏳ eventos | 2 |
@@ -99,7 +99,7 @@ flowchart LR
 | Sitemap y robots con política de bots de IA | ✅ | — |
 | Topic clusters del DO JANG | 🟡 3 borradores | 1 |
 | RSS del DO JANG | ✅ | — |
-| `llms.txt` (experimental, bajo costo) | 🔨 | 1 |
+| `llms.txt` (experimental, bajo costo): se genera desde `src/data`, solo páginas indexables | ✅ | — |
 | Google Business Profile, Bing Places, Apple Business Connect | ⏳ cuenta del club | Lanzamiento |
 | Search Console y Bing Webmaster (AI Performance) | ⏳ cuenta del club | Lanzamiento |
 | Mismo nombre en todas partes (hoy Bing dice "Club Innaedo de Taekwondo") | ⏳ decisión del nombre | Lanzamiento |
@@ -114,8 +114,8 @@ flowchart LR
 |---|---|---|
 | Astro SSG, TypeScript estricto, CI (Playwright, axe, Lighthouse) | ✅ | — |
 | Ramas `dev` → `qa` → `main` y Vercel | ✅ | — |
-| Analítica sin cookies (Vercel Web Analytics) | 🔨 se activa en Vercel; sin código propio | 1 |
-| Datos de campo de Core Web Vitals (Speed Insights) | 🔨 | 1 |
+| Analítica sin cookies (Vercel Web Analytics) | 🟡 código listo; falta activarla en Vercel y poner `PUBLIC_ANALITICA_SRC` (LAUNCH §4) | 1 |
+| Datos de campo de Core Web Vitals (Speed Insights) | 🟡 código listo; falta `PUBLIC_VELOCIDAD_SRC` (LAUNCH §4) | 1 |
 | Formulario de clase de prueba (serverless) | ❌ por ahora: WhatsApp cubre el flujo. Se reevalúa con datos | 4 |
 | CMS para el staff (Decap o Sanity) | ⏳ cuando el DO JANG tenga ritmo | 3 |
 | Versión en inglés | ❌ hasta que haya demanda medida | 4 |
@@ -133,9 +133,9 @@ flowchart LR
      - "Tu primera clase, paso a paso".
      - "Artes marciales y niños: lo que dice la evidencia".
    - Política editorial, Article JSON-LD y RSS.
-3. **Imágenes Open Graph por página:** se generan en el build con las fotos y la marca.
-4. **Firma de movimiento:** transición "corte" diagonal entre páginas (View Transitions, respeta el movimiento reducido).
-5. **`llms.txt` y medición:** Vercel Web Analytics y Speed Insights, que se activan en el panel.
+3. ✅ **Imágenes Open Graph por página:** se generan en el build con las fotos reales del club.
+4. ✅ **Firma de movimiento:** transición "corte" diagonal entre páginas (View Transitions, respeta el movimiento reducido).
+5. ✅ **`llms.txt`.** 🟡 **Medición:** Vercel Web Analytics y Speed Insights; el código está listo y falta activarlos en el panel (LAUNCH §4).
 
 ## 5. Lo que el club debe entregar (desbloquea la Ola 2)
 

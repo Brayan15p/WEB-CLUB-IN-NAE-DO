@@ -24,6 +24,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - revista con política editorial, RSS y JSON-LD `Article`;
   - 3 piezas en borrador.
 - Plan estratégico `docs/engineering/RESEARCH_TO_WEB_PLAN.md`.
+- Vista previa al compartir: cada página usa una foto real del club (1200×630) con su texto alternativo.
+- Transición "corte" diagonal entre páginas, solo CSS. No hay movimiento con `prefers-reduced-motion`.
+- `llms.txt` generado desde los datos del club.
+- Medición sin cookies (Vercel Web Analytics y Speed Insights) lista. Se activa con variables de entorno.
 
 ### Retirado
 - Dos fotos de grupo, por decisión de la dirección del club.

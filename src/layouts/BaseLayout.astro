@@ -12,6 +12,7 @@ import Footer from '../components/Footer.astro';
 import { club } from '../data/club';
 import logo from '../assets/brand/in-nae-do-logo.png';
 import { getImage } from 'astro:assets';
+import { fotos, primeraPublicable, publicable, type Foto } from '../data/fotos';
 
 interface Props {
   title: string;
@@ -19,15 +20,29 @@ interface Props {
   /** JSON-LD adicional específico de la página. */
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  /** Foto para la vista previa al compartir el enlace (WhatsApp, redes). Por defecto, la de la portada. */
+  ogFoto?: Foto | undefined;
 }
 
-const { title, description, jsonLd = [], noindex = false } = Astro.props;
+const { title, description, jsonLd = [], noindex = false, ogFoto } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title.includes(club.nombre) ? title : `${title} | ${club.nombre}`;
 
-// TODO(club): imagen OG diseñada 1200×630 con fotografía real (CREATIVE_DIRECTION §4).
-const og = await getImage({ src: logo, width: 1000, format: 'png' });
-const ogUrl = new URL(og.src, Astro.site);
+const logoImg = await getImage({ src: logo, width: 1000, format: 'png' });
+
+// Imagen al compartir (Open Graph): foto real del club recortada a 1200×630, el formato que piden
+// WhatsApp, Facebook y LinkedIn. Respeta el registro de fotos (consentimiento de menores).
+// Sin foto publicable, se usa el logo.
+const fotoOg = ogFoto && publicable(ogFoto) ? ogFoto : primeraPublicable(fotos.certificados, fotos.grupoDojang);
+const og = fotoOg
+  ? {
+      img: await getImage({ src: fotoOg.src, width: 1200, height: 630, fit: 'cover', position: 'attention', format: 'jpg', quality: 78 }),
+      alt: fotoOg.alt,
+      ancho: 1200,
+      alto: 630,
+    }
+  : { img: logoImg, alt: 'Logo de IN NAE DO, Camino de la perseverancia', ancho: 1000, alto: Math.round((1000 * logo.height) / logo.width) };
+const ogUrl = new URL(og.img.src, Astro.site);
 
 // Entidad del club (SEO_GEO_AEO_STRATEGY §6). Solo datos visibles en el sitio.
 const organization = {
@@ -39,7 +54,7 @@ const organization = {
   slogan: club.firma,
   description: `${club.descriptor} en ${club.ciudad}. ${club.firma}.`,
   url: club.url,
-  logo: new URL(og.src, Astro.site).href,
+  logo: new URL(logoImg.src, Astro.site).href,
   email: club.contacto.email,
   telephone: club.contacto.telefonoE164,
   geo: { '@type': 'GeoCoordinates', latitude: club.contacto.geo.lat, longitude: club.contacto.geo.lng },
@@ -57,6 +72,12 @@ const organization = {
   },
 };
 const schemas = [organization, ...jsonLd];
+
+// Medición sin cookies (LAUNCH.md §4). Solo se carga si el panel de Vercel la activó y se configuró
+// la ruta de su script; sin esas variables no se agrega nada (ni en local ni en CI).
+const rutaScript = (v: string | undefined) => (v && /^\/[\w-]+\/script\.js$/.test(v) ? v : undefined);
+const analiticaSrc = rutaScript(import.meta.env.PUBLIC_ANALITICA_SRC);
+const velocidadSrc = rutaScript(import.meta.env.PUBLIC_VELOCIDAD_SRC);
 ---
 <!doctype html>
 <html lang="es-CO">
@@ -83,7 +104,9 @@ const schemas = [organization, ...jsonLd];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogUrl.href} />
-    <meta property="og:image:alt" content="Logo de IN NAE DO, Camino de la perseverancia" />
+    <meta property="og:image:width" content={String(og.ancho)} />
+    <meta property="og:image:height" content={String(og.alto)} />
+    <meta property="og:image:alt" content={og.alt} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
@@ -95,6 +118,18 @@ const schemas = [organization, ...jsonLd];
       <slot />
     </main>
     <Footer />
+    {analiticaSrc && (
+      <>
+        <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+        <script is:inline defer src={analiticaSrc}></script>
+      </>
+    )}
+    {velocidadSrc && (
+      <>
+        <script is:inline>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+        <script is:inline defer src={velocidadSrc}></script>
+      </>
+    )}
   </body>
 </html>
 

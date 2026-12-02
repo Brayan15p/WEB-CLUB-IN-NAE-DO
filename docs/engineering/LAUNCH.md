@@ -44,9 +44,12 @@ Una prueba automática (`tests/redirecciones.spec.ts`) verifica que cada destino
 5. Unificar el nombre en Bing Maps: hoy figura como "Club Innaedo de Taekwondo".
 
 ## 4. Medición (sin cookies)
-- Vercel → **Analytics** → **Enable** (Web Analytics, sin cookies).
-- Vercel → **Speed Insights** → **Enable**: Core Web Vitals de usuarios reales.
-- Si se activan, actualizar `/privacidad/` solo en caso de que cambie el uso de datos. Web Analytics de Vercel no usa cookies.
+El código ya está listo. Solo se carga cuando existen estas variables, así que sin ellas no se agrega nada.
+1. Vercel → **Analytics** → **Enable** (Web Analytics, sin cookies). El panel muestra un script con una ruta única, del tipo `/<ruta-única>/script.js`.
+2. Vercel → **Settings** → **Environment Variables** → `PUBLIC_ANALITICA_SRC` = esa ruta (por ejemplo `/abc123/script.js`), en *Production* y *Preview*.
+3. Vercel → **Speed Insights** → **Enable**: Core Web Vitals de usuarios reales. Su ruta va en `PUBLIC_VELOCIDAD_SRC`.
+4. Volver a desplegar: las variables `PUBLIC_*` se leen en el build.
+5. Revisar `/privacidad/` solo si cambia el uso de datos. Web Analytics de Vercel no usa cookies.
 
 ## 5. Después del lanzamiento
 | Cuándo | Qué |

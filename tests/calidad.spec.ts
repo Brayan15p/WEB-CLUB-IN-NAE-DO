@@ -30,6 +30,19 @@ for (const ruta of todas) {
       }
     });
 
+    test('vista previa al compartir: imagen 1200×630 que existe y tiene texto alternativo', async ({ page, request }) => {
+      await page.goto(ruta);
+      const meta = (p: string) => page.locator(`meta[property="${p}"]`).getAttribute('content');
+      const imagen = await meta('og:image');
+      expect(imagen).toMatch(/^https:\/\/innaedo\.com\//);
+      expect(await meta('og:image:width')).toBe('1200');
+      expect(await meta('og:image:height')).toBe('630');
+      expect((await meta('og:image:alt'))?.length ?? 0).toBeGreaterThan(10);
+      const r = await request.get(new URL(imagen!).pathname);
+      expect(r.status()).toBe(200);
+      expect(r.headers()['content-type']).toContain('image/jpeg');
+    });
+
     test('imágenes con texto alternativo y dimensiones (sin saltos de diseño)', async ({ page }) => {
       await page.goto(ruta);
       const imagenes = page.locator('img');
@@ -64,4 +77,15 @@ test('enlaces internos: ninguno roto', async ({ page, request }) => {
     const r = await request.get(href);
     expect(r.status(), href).toBe(200);
   }
+});
+
+test('llms.txt: solo enlaza páginas indexables que existen', async ({ request }) => {
+  const r = await request.get('/llms.txt');
+  expect(r.status()).toBe(200);
+  const texto = await r.text();
+  expect(texto.startsWith('# IN NAE DO')).toBe(true);
+  const indexables = new Set(paginas());
+  const internos = [...texto.matchAll(/\]\((https:\/\/innaedo\.com[^)]*)\)/g)].map((m) => new URL(m[1]!).pathname);
+  expect(internos.length).toBeGreaterThan(5);
+  for (const ruta of internos) expect(indexables.has(ruta), ruta).toBe(true);
 });

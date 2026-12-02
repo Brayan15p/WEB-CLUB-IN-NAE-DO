@@ -351,12 +351,37 @@
   padding-top: calc(var(--section) + 3vw);
 }
 
-/* Transiciones entre páginas: mejora progresiva (Chrome/Safari; Firefox parcial). */
+/* Transiciones entre páginas: mejora progresiva (Chrome/Safari; Firefox parcial).
+   Firma de movimiento "corte" (BRAND_STRATEGY, códigos de marca): la página nueva entra con la
+   misma diagonal de la línea de corte. El encabezado no se mueve. Con movimiento reducido no hay
+   transición. Solo CSS: no suma JavaScript ni afecta el INP. */
 @view-transition {
   navigation: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(site-header) {
+    animation: none;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: corte var(--dur-corte, 380ms) cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+}
+@keyframes corte {
+  from {
+    clip-path: polygon(0 0, 0 0, -16% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 116% 0, 100% 100%, 0 100%);
   }
 }
