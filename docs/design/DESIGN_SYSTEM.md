@@ -107,3 +107,27 @@ Reglas: CSS primero (transiciones, `@view-transition`, scroll-driven animations 
 - Tokens en `src/styles/tokens.css`; ningún valor "mágico" en componentes.
 - Cada componente nuevo: estados (default, hover, focus, active, disabled, loading, error, empty), versión móvil, prueba axe.
 - Revisión contra el **Anti AI-Slop Manifesto** (MASTER §12) antes de merge.
+
+## 11. Liquid glass y metal (aprobado por el club el 2026-12-02)
+
+El club pidió una estética **"metálica y liquid glass"**. Esto reemplaza la prohibición general de vidrio y degradados del manifiesto (MASTER §12) con reglas de uso:
+
+| Elemento | Dónde se usa | Dónde no se usa |
+|---|---|---|
+| **Vidrio claro** (`.glass`) | Header flotante en cápsula | Bloques de texto largo |
+| **Vidrio oscuro** (`.glass--dark`) | Paneles sobre fotos (hero), pies de foto, menú móvil, botón `.btn--glass` | Fondos lisos, donde el vidrio no aporta nada |
+| **Rojo líquido** (`--red-liquid`) | Botón principal y sellos coreanos | Superficies grandes |
+| **Metal** (`--metal`, `--metal-on-dark`, `.metal-text`, `.metal-line`) | Líneas de acento, anillos de los sellos, detalles en secciones de tinta | Texto de lectura |
+
+**Reglas de calidad**
+- **Legibilidad primero.** Sobre fotos hay un velo degradado que garantiza contraste. El texto del panel de vidrio es blanco sobre un fondo de tinta al 48 % o más.
+- **Respaldo.** Sin soporte de `backdrop-filter`, o con `prefers-reduced-transparency: reduce`, las superficies pasan a ser sólidas.
+- **Rendimiento.** Máximo unas 4 superficies con desenfoque por vista. No se usa vidrio dentro de listas largas.
+- **Técnica.** Un `backdrop-filter` vuelve al elemento el contenedor de sus hijos `position: fixed`. Por eso el vidrio del header va en un `::before`.
+- **Formas.** Radio de 22 px para vidrio y fotos, botones en forma de píldora. El contenido editorial (listas, fichas) conserva las líneas rectas.
+
+## 12. Fotografía del club
+
+- Las fotos están en `src/assets/fotos/`, sin EXIF, y se registran en `src/data/fotos.ts`.
+- Cada foto lleva `menores: boolean`. Las fotos con menores solo se renderizan cuando `CONSENTIMIENTO_MENORES = true`, es decir, cuando el club confirma por escrito la autorización de los acudientes. Para revisar el diseño en local: `FOTOS_REVISION=1 npm run build`.
+- Nunca se asocian nombres a fotos de menores. El texto alternativo describe la escena, no identifica a las personas.

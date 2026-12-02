@@ -19,10 +19,11 @@ Fase 0 (investigación) terminada. El club autorizó empezar la construcción el
 
 ## Reglas no negociables
 1. **No inventes información institucional.** Eso incluye historia, fechas, grados, logros, testimonios, cifras y reseñas. Todo dato del club necesita respaldo y queda marcado `verificado` en el contenido. Si no hay respaldo, se deja un marcador `TODO(club): …`.
-2. **Menores de edad.** No se publica foto, video, nombre ni historia sin un consentimiento del acudiente registrado (Ley 1581/2012, Decreto 1377/2013 art. 12, Ley 1098/2006). Nunca se combinan nombre completo, colegio, horario y foto.
+2. **Menores de edad.** Las fotos con menores solo se muestran si `CONSENTIMIENTO_MENORES` es true en `src/data/fotos.ts`. No se publica foto, video, nombre ni historia sin un consentimiento del acudiente registrado (Ley 1581/2012, Decreto 1377/2013 art. 12, Ley 1098/2006). Nunca se combinan nombre completo, colegio, horario y foto.
 3. **Afirmaciones sobre beneficios.** Solo se publican con cita y con matices (ver `docs/research/PSYCHOLOGY_PRESTIGE_AND_BRAND_EXPERIENCE.md` §9). Por ejemplo, nunca "reduce la agresividad".
 4. **Anti AI-Slop.** Cumple el manifiesto de MASTER §12. Eso significa:
-   - Nada de Inter por defecto, degradados, glassmorphism, filas de tres tarjetas iguales, bento sin razón, pills, fotos de stock o generadas con IA, ni frases vacías.
+   - Nada de Inter por defecto, filas de tres tarjetas iguales, bento sin razón, fotos de stock o generadas con IA, ni frases vacías.
+   - Vidrio (*liquid glass*) y metal: solo según DESIGN_SYSTEM §11 (aprobado por el club): sobre fotografía, con respaldo sólido y contraste AA.
    - Antes de aprobar, haz la prueba del logo tapado.
 5. **Accesibilidad.** WCAG 2.2 AA como mínimo y respeto a `prefers-reduced-motion`. Nunca sacrifiques la accesibilidad por la estética.
 6. **Performance.** El sitio debe funcionar bien en un Android de gama media con 4G. Presupuestos: LCP ≤ 2,0 s, INP ≤ 150 ms, CLS ≤ 0,05 y JS inicial ≤ 50 KB. Sin scroll-jacking, sin smooth scroll en pantallas táctiles y sin 3D en el camino crítico.

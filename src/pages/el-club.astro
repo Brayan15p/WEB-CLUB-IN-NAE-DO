@@ -6,6 +6,7 @@ import ContactCTA from '../components/ContactCTA.astro';
 import Logo from '../components/Logo.astro';
 import { club, direccionCompleta, enlaceMapa } from '../data/club';
 import { breadcrumbJsonLd } from '../lib/seo';
+import { fotos } from '../data/fotos';
 
 const crumbs = [{ href: '/el-club/', label: 'El club' }];
 
@@ -30,6 +31,7 @@ const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: '
     ko="인내도"
     koMeaning="in-nae, perseverancia · do, camino"
     crumbs={crumbs}
+    foto={fotos.dojangGrupoBanderas}
   />
 
   <!-- Filosofía, en palabras del club -->

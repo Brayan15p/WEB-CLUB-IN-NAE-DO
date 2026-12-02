@@ -65,18 +65,50 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
 </script>
 
 <style>
+  /* Cápsula de vidrio flotante (DESIGN_SYSTEM §11) */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--color-dobok);
-    border-bottom: var(--border);
+    height: var(--header-h);
+    padding-block: 0.75rem;
+    pointer-events: none;
   }
   .site-header__inner {
     display: flex;
     align-items: center;
     gap: var(--space-5);
-    min-height: 4.5rem;
+    height: 100%;
+    padding-inline: var(--space-4) var(--space-3);
+    pointer-events: auto;
+    position: relative;
+    isolation: isolate;
+  }
+  /* El vidrio va en un pseudo-elemento: si estuviera en el contenedor, su backdrop-filter
+     se convertiría en el bloque contenedor del panel móvil (position: fixed) y lo pintaría mal. */
+  .site-header__inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--glass-light-border);
+    border-radius: var(--radius-glass);
+    background: var(--glass-light-bg);
+    box-shadow: var(--glass-specular), var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header__inner::before {
+      background: var(--color-dobok);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header__inner::before {
+      background: rgb(250 248 244 / 0.96);
+    }
   }
   .site-header__brand {
     display: block;
@@ -84,7 +116,7 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     margin-inline-end: auto;
   }
   .site-header__brand :global(img) {
-    height: 52px;
+    height: 50px;
     width: auto;
   }
   .site-nav__list {
@@ -166,15 +198,26 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
   }
   .mobile-nav__panel {
     position: fixed;
-    inset: 4.5rem 0 0 0;
+    inset: calc(var(--header-h) + 0.25rem) var(--gutter) auto;
+    max-height: calc(100dvh - var(--header-h) - 1.5rem);
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    padding: var(--space-6) var(--gutter);
-    background: var(--color-ink);
-    color: var(--color-dobok);
+    padding: var(--space-6) var(--space-5);
     overflow-y: auto;
-    --focus-ring: var(--color-dobok);
+    border: 1px solid var(--glass-dark-border);
+    border-radius: var(--radius-glass);
+    background: rgb(28 25 26 / 0.9);
+    color: #fff;
+    box-shadow: var(--glass-specular), var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    --focus-ring: #fff;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .mobile-nav__panel {
+      background: var(--color-ink);
+    }
   }
   .mobile-nav__panel ul {
     padding: 0;

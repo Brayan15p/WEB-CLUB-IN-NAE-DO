@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { club } from '../../data/club';
 import { breadcrumbJsonLd } from '../../lib/seo';
+import { fotos } from '../../data/fotos';
 
 const crumbs = [{ href: '/maestros/', label: 'Maestros' }];
 const lista = {
@@ -30,6 +31,7 @@ const lista = {
     ko="사범님"
     koMeaning="sabom nim: maestro"
     crumbs={crumbs}
+    foto={fotos.cinturonesNegros}
   />
 
   <section class="section">

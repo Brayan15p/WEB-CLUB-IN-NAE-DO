@@ -5,6 +5,7 @@ import Essentials from '../components/Essentials.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import { club, enlaceContacto, direccionCompleta } from '../data/club';
 import { breadcrumbJsonLd } from '../lib/seo';
+import { fotos } from '../data/fotos';
 
 const maestrosTkd = club.maestros
   .filter((m) => m.valor.grados.some((g) => g.includes('Kukkiwon')))
@@ -65,6 +66,7 @@ const crumbs = [{ href: '/taekwondo/', label: 'Taekwondo' }];
     ko="태권도"
     koMeaning="tae, pie · kwon, puño · do, camino"
     crumbs={crumbs}
+    foto={fotos.filaCinturones}
   />
 
   <section class="section" aria-labelledby="que-es">

@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Verificacion from '../components/Verificacion.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import { club, enlaceContacto } from '../data/club';
 import mark from '../assets/brand/taegeuk-mark.png';
+import { fotos, primeraPublicable, publicable } from '../data/fotos';
 
 const programas = [
   {
@@ -37,6 +38,8 @@ const programas = [
   },
 ];
 
+const heroFoto = primeraPublicable(fotos.dojangGrupoBanderas, fotos.cinturonesNegros);
+const galeria = [fotos.certificados, fotos.ninosDojang, fotos.combate, fotos.ceremonia, fotos.grupoKms, fotos.gala].filter(publicable);
 const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
 
 const breadcrumb = {
@@ -53,32 +56,44 @@ const breadcrumb = {
   description="Club de Taekwondo y Hapkido en Bogotá con maestros de alto grado Kukkiwon, reconocimiento deportivo del IDRD y Estructura Vital, un método propio de formación integral. Agenda tu clase de prueba."
   jsonLd={[breadcrumb]}
 >
-  <!-- 1 · HERO ─────────────────────────────────────────────── -->
-  <section class="hero" aria-labelledby="hero-title">
+  <!-- 1 · HERO: foto real + panel de vidrio ───────────────── -->
+  <section class:list={['hero', { 'hero--photo': heroFoto }]} aria-labelledby="hero-title">
+    {heroFoto && (
+      <Picture
+        src={heroFoto.src}
+        alt={heroFoto.alt}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1600]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="hero__photo"
+      />
+    )}
     <div class="container hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">{club.descriptor} · {club.ciudad}</p>
+        <p class="eyebrow hero__eyebrow">{club.descriptor} · {club.ciudad}</p>
         <h1 id="hero-title" class="hero__title">
           Camino de la <span class="hero__accent">perseverancia</span>
         </h1>
-        <p class="hero__lede">
-          Taekwondo y Hapkido con maestros de alto grado y un método propio de formación integral.
-          Aquí nadie llega sabiendo. Todos llegan <em>volviendo</em>.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href={cta.href}>Agenda tu clase de prueba</a>
-          <a class="btn btn--ghost" href="#entrenar"><span class="arrow">Ver programas</span></a>
+        <div class="hero__panel glass glass--dark">
+          <p class="hero__lede">
+            Taekwondo y Hapkido con maestros de alto grado y un método propio de formación integral.
+            Aquí nadie llega sabiendo. Todos llegan <em>volviendo</em>.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href={cta.href}>Agenda tu clase de prueba</a>
+            <a class="btn btn--glass" href="#entrenar"><span class="arrow">Ver programas</span></a>
+          </div>
         </div>
       </div>
-
       <div class="hero__mark" aria-hidden="true">
         <Image
           src={mark}
           alt=""
-          widths={[320, 520, 720]}
-          sizes="(max-width: 60rem) 70vw, 40vw"
+          widths={[240, 400]}
+          sizes="(max-width: 60rem) 40vw, 22vw"
           loading="eager"
-          fetchpriority="high"
           class="hero__taegeuk"
         />
         <span class="seal" lang="ko">인내도</span>
@@ -139,6 +154,36 @@ const breadcrumb = {
       <p class="programs__todo muted">Edades, horarios y precios por programa: se publican al confirmarlos con el club.</p>
     </div>
   </section>
+
+  <!-- 3b · COMUNIDAD: fotos reales del club ─────────────────── -->
+  {galeria.length > 0 && (
+    <section class="section community" aria-labelledby="community-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Comunidad</p>
+          <h2 id="community-title" class="section-title">Así se ve el camino</h2>
+        </header>
+        <ul class="mosaic" role="list">
+          {galeria.map((f, i) => (
+            <li class={`mosaic__item mosaic__item--${i + 1}`}>
+              <figure>
+                <Picture
+                  src={f.src}
+                  alt={f.alt}
+                  formats={['avif', 'webp']}
+                  widths={[400, 700, 1000]}
+                  sizes="(max-width: 48rem) 100vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="glass glass--dark">{f.pie}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <!-- 4 · CREDENCIALES ──────────────────────────────────────── -->
   <section id="el-club" class="section section--ink credentials" aria-labelledby="cred-title">
@@ -235,35 +280,76 @@ const breadcrumb = {
 </BaseLayout>
 
 <style>
-  /* ── Hero ── */
+  /* ── Hero: foto a sangre bajo el header de vidrio ── */
   .hero {
     position: relative;
+    isolation: isolate;
     overflow: clip;
-    padding-block: var(--space-8) var(--section);
+    margin-top: calc(-1 * var(--header-h));
+    padding-block: calc(var(--header-h) + var(--space-8)) var(--section);
+  }
+  .hero--photo {
+    min-height: min(100svh, 62rem);
+    display: grid;
+    align-items: end;
+    color: #fff;
+    --fg-muted: #ece8e2;
+  }
+  .hero__photo,
+  .hero__photo :global(img) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+  /* Velo para garantizar contraste del texto sobre la foto */
+  .hero--photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgb(20 16 17 / 0.35) 0%, rgb(20 16 17 / 0.1) 30%, rgb(20 16 17 / 0.55) 62%, rgb(20 16 17 / 0.88) 100%);
   }
   .hero__grid {
     display: grid;
     gap: var(--space-6);
-    align-items: center;
+    align-items: end;
   }
   @media (min-width: 60rem) {
     .hero__grid {
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: 8fr 3fr;
     }
   }
+  .hero__eyebrow {
+    color: var(--fg-muted);
+  }
   .hero__title {
-    margin-block: var(--space-4) var(--space-5);
+    margin-block: var(--space-3) var(--space-5);
     font-size: var(--step-5);
     font-weight: 900;
     line-height: 0.86;
     letter-spacing: -0.02em;
+    text-shadow: 0 2px 24px rgb(0 0 0 / 0.25);
   }
   .hero__accent {
     display: block;
     color: var(--color-red);
   }
+  .hero--photo .hero__accent {
+    color: #ff3b44; /* rojo del logo aclarado para contraste sobre el velo oscuro */
+  }
+  .hero__panel {
+    max-width: 40rem;
+    padding: var(--space-5) var(--space-5) var(--space-5);
+  }
+  .hero:not(.hero--photo) .hero__panel {
+    background: var(--color-ink);
+  }
   .hero__lede {
-    max-width: 34rem;
     font-size: var(--step-1);
     line-height: 1.4;
   }
@@ -275,21 +361,28 @@ const breadcrumb = {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
-    margin-top: var(--space-6);
+    margin-top: var(--space-5);
   }
   .hero__mark {
+    display: none;
     position: relative;
-    justify-self: center;
-    width: min(72%, 34rem);
+    justify-self: end;
   }
   @media (min-width: 60rem) {
     .hero__mark {
-      width: min(100%, 34rem);
+      display: block;
+      width: 100%;
+      max-width: 15rem;
     }
+  }
+  .hero:not(.hero--photo) .hero__mark {
+    display: block;
+    width: min(40%, 15rem);
   }
   .hero__taegeuk {
     width: 100%;
     height: auto;
+    filter: drop-shadow(0 10px 30px rgb(0 0 0 / 0.35));
     animation: hero-in var(--dur-slow) var(--ease-strike) both;
   }
   @keyframes hero-in {
@@ -303,21 +396,86 @@ const breadcrumb = {
       animation: none;
     }
   }
-  /* Sello: código de marca (DESIGN_SYSTEM §1, CREATIVE_DIRECTION §3) */
+  /* Sello: placa de metal con el rojo del logo */
   .seal {
     position: absolute;
-    right: 0;
-    bottom: 4%;
+    right: -0.25rem;
+    bottom: -0.5rem;
     padding: 0.5em 0.35em;
-    background: var(--color-red);
+    border-radius: 6px;
+    background: var(--red-liquid);
     color: #fff;
-    font-size: var(--step-2);
+    font-size: var(--step-1);
     font-weight: 700;
     line-height: 1.05;
     writing-mode: vertical-rl;
     letter-spacing: 0.1em;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 0 2px #d9dde3, 0 8px 18px -6px rgb(0 0 0 / 0.5);
   }
 
+  /* ── Comunidad: mosaico editorial (no grilla de tarjetas iguales) ── */
+  .mosaic {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: clamp(9rem, 22vw, 17rem);
+  }
+  @media (min-width: 48rem) {
+    .mosaic {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .mosaic__item--1 { grid-column: span 4; grid-row: span 2; }
+    .mosaic__item--2 { grid-column: span 2; grid-row: span 2; }
+    .mosaic__item--3 { grid-column: span 3; }
+    .mosaic__item--4 { grid-column: span 3; grid-row: span 2; }
+    .mosaic__item--5 { grid-column: span 3; }
+    .mosaic__item--6 { grid-column: span 6; grid-row: span 2; }
+  }
+  .mosaic__item--1 {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .mosaic__item,
+  .mosaic figure {
+    position: relative;
+    height: 100%;
+  }
+  .mosaic figure {
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    box-shadow: var(--glass-shadow);
+  }
+  .mosaic :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .mosaic :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-settle);
+  }
+  .mosaic figure:hover :global(img) {
+    transform: scale(1.03);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mosaic figure:hover :global(img) {
+      transform: none;
+    }
+  }
+  .mosaic figcaption {
+    position: absolute;
+    left: var(--space-3);
+    bottom: var(--space-3);
+    max-width: calc(100% - 2 * var(--space-3));
+    padding: 0.45em 0.9em;
+    border-radius: var(--radius-pill);
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1.3;
+  }
 
   /* ── Significado ── */
   .meaning {
@@ -450,7 +608,8 @@ const breadcrumb = {
     line-height: 1.35;
   }
   .credentials__list {
-    border-top: 2px solid var(--color-red);
+    border-top: 2px solid transparent;
+    border-image: var(--metal) 1;
   }
   .credential {
     display: grid;

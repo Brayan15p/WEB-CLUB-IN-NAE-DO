@@ -73,6 +73,25 @@
   --border: 1px solid var(--color-line);
   --cut-angle: 8deg;             /* "la línea de corte": ángulo único del sistema */
 
+  /* ── Liquid glass + metal (aprobado por el club 2026-12-02; DESIGN_SYSTEM §11) ── */
+  --radius-glass: 22px;
+  --radius-pill: 999px;
+  --glass-blur: blur(20px) saturate(170%);
+  /* Vidrio claro (sobre fondos claros o fotos) */
+  --glass-light-bg: rgb(250 248 244 / 0.62);
+  --glass-light-border: rgb(255 255 255 / 0.75);
+  /* Vidrio oscuro (sobre fotos y tinta) */
+  --glass-dark-bg: rgb(28 25 26 / 0.48);
+  --glass-dark-border: rgb(255 255 255 / 0.22);
+  /* Brillo especular: el borde superior que capta la luz */
+  --glass-specular: inset 0 1px 0 rgb(255 255 255 / 0.65), inset 0 -1px 0 rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 12px 32px -12px rgb(20 16 17 / 0.35), 0 2px 6px -2px rgb(20 16 17 / 0.18);
+  /* Metal cromado (acero cepillado) */
+  --metal: linear-gradient(135deg, #f7f7f8 0%, #b8bdc6 20%, #ffffff 42%, #8f959f 62%, #dfe2e6 82%, #a7adb6 100%);
+  --metal-on-dark: linear-gradient(180deg, #ffffff 0%, #d9dde3 38%, #9aa1ab 52%, #eef0f3 70%, #c4c9d0 100%);
+  /* Rojo líquido: el rojo del logo con volumen */
+  --red-liquid: linear-gradient(180deg, #f0454e 0%, #e2202a 48%, #c21a23 100%);
+
   /* ── Movimiento ──────────────────────────────────────── */
   --dur-instant: 100ms;
   --dur-fast: 180ms;
@@ -83,6 +102,7 @@
 
   /* ── Interacción ─────────────────────────────────────── */
   --tap-min: 44px;
+  --header-h: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,7 @@
 ---
-/** Encabezado editorial de página interna: migas, eyebrow, h1, bajada y sello coreano opcional. */
+/** Encabezado editorial de página interna: migas, eyebrow, h1, bajada, sello coreano y foto opcionales. */
+import { Picture } from 'astro:assets';
+import { publicable, type Foto } from '../data/fotos';
 interface Crumb {
   href: string;
   label: string;
@@ -13,8 +15,11 @@ interface Props {
   /** Traducción del sello, obligatoria si hay `ko` (CLAUDE.md: coreano siempre traducido). */
   koMeaning?: string | undefined;
   crumbs: Crumb[];
+  /** Foto del club; solo se muestra si es publicable (protección de menores). */
+  foto?: Foto | undefined;
 }
-const { eyebrow, title, lede, ko, koMeaning, crumbs } = Astro.props;
+const { eyebrow, title, lede, ko, koMeaning, crumbs, foto } = Astro.props;
+const fotoVisible = foto && publicable(foto) ? foto : undefined;
 ---
 <header class="page-header">
   <div class="container">
@@ -41,6 +46,20 @@ const { eyebrow, title, lede, ko, koMeaning, crumbs } = Astro.props;
         </figure>
       )}
     </div>
+    {fotoVisible && (
+      <figure class="page-header__photo">
+        <Picture
+          src={fotoVisible.src}
+          alt={fotoVisible.alt}
+          formats={['avif', 'webp']}
+          widths={[640, 1000, 1400]}
+          sizes="(max-width: 88rem) 100vw, 88rem"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption class="glass glass--dark">{fotoVisible.pie}</figcaption>
+      </figure>
+    )}
   </div>
 </header>
 
@@ -95,13 +114,45 @@ const { eyebrow, title, lede, ko, koMeaning, crumbs } = Astro.props;
     justify-items: start;
     gap: var(--space-2);
   }
+  /* Placa metálica con el rojo líquido del logo */
   .page-header__ko {
-    padding: 0.4em 0.5em;
-    background: var(--color-red);
+    padding: 0.4em 0.55em;
+    border-radius: 10px;
+    background: var(--red-liquid);
     color: #fff;
     font-size: var(--step-3);
     font-weight: 700;
     line-height: 1;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 0 3px #d9dde3, 0 0 0 4px #9aa1ab, 0 12px 24px -10px rgb(0 0 0 / 0.45);
+  }
+  .page-header__photo {
+    position: relative;
+    margin-top: var(--space-8);
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    box-shadow: var(--glass-shadow);
+    aspect-ratio: 16 / 9;
+  }
+  @media (min-width: 60rem) {
+    .page-header__photo {
+      aspect-ratio: 21 / 9;
+    }
+  }
+  .page-header__photo :global(picture),
+  .page-header__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .page-header__photo figcaption {
+    position: absolute;
+    left: var(--space-4);
+    bottom: var(--space-4);
+    padding: 0.45em 0.9em;
+    border-radius: var(--radius-pill);
+    font-size: var(--step--1);
+    font-weight: 600;
   }
   .page-header__seal figcaption {
     font-family: var(--font-serif);

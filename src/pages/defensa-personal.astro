@@ -5,6 +5,7 @@ import Essentials from '../components/Essentials.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import { club, enlaceContacto, direccionCompleta } from '../data/club';
 import { breadcrumbJsonLd } from '../lib/seo';
+import { fotos } from '../data/fotos';
 
 const crumbs = [{ href: '/defensa-personal/', label: 'Defensa personal' }];
 const link = enlaceContacto('Hola, quiero información sobre las clases de defensa personal en IN NAE DO.');
@@ -40,6 +41,7 @@ const preguntas = [
     title="Defensa personal"
     lede="Técnica real, practicada con control. Para ganar recursos, criterio y confianza, no para buscar pelea."
     crumbs={crumbs}
+    foto={fotos.combate}
   />
 
   <section class="section" aria-labelledby="enfoque">

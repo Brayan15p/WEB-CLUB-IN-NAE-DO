@@ -212,6 +212,8 @@ Principio: **no reducir a nadie a un estereotipo generacional.** Las entradas se
 
 > La tecnología puede ayudarnos a construir. La identidad debe sentirse humana.
 
+> **Actualización del 2026-12-02:** el club aprobó una estética *liquid glass* y metálica. Los puntos 2 y 6 se aplican ahora según las reglas de uso de DESIGN_SYSTEM §11: vidrio y degradados con propósito, sobre fotografía, con respaldo accesible. Sigue prohibido usarlos como decoración genérica.
+
 **Prohibido:**
 1. Fuentes por defecto (Inter, Space Grotesk o Bebas Neue sin razón). Cada tipo de letra se elige y se justifica.
 2. Degradados de marca (morado, azul o cualquier otro), texto con degradado y glassmorphism.
