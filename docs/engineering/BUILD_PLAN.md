@@ -42,6 +42,8 @@
 
 **Observación de marca:** el logo combina el taegeuk coreano con una katana japonesa. Puede leerse como guiño a la formación en Aikidō del equipo, pero conviene que el club confirme su significado para contarlo bien en "El club / filosofía". No se modifica.
 
+**Plan estratégico completo (toda la investigación → web):** [`RESEARCH_TO_WEB_PLAN.md`](RESEARCH_TO_WEB_PLAN.md).
+
 ## Pasos
 
 | # | Paso | Entregables | Criterio de aceptación | Estado |
@@ -58,7 +60,7 @@
 | 10 | **DO JANG** | Colección editorial y 4–6 piezas fundacionales con autor | Autor, fecha y fuentes en cada pieza | ⏳ |
 | 10b | **Fotos del club y liquid glass** | 12 fotos reales con candado de consentimiento de menores. Header de vidrio, hero con foto, mosaico Comunidad y fotos en encabezados internos. | 0 imágenes de stock o generadas con IA. Fotos con menores ocultas sin consentimiento. | ✅ |
 | 11 | **Fotografía e identidad visual** | Sesión fotográfica (CREATIVE_DIRECTION §4) integrada | 0 imágenes de stock o generadas con IA | ⏳ (requiere el club) |
-| 12 | **Preview y lanzamiento** | Despliegue de preview, redirecciones 301 desde innaedo.com y checklist H | Puntaje ≥ 85/100 en el framework (MASTER §28) | ⏳ |
+| 12 | **Preview y lanzamiento** | Preview en Vercel ✅; redirecciones 301 desde innaedo.com en `vercel.json` con prueba ✅; cabeceras de seguridad ✅; guía `LAUNCH.md` ✅ | Puntaje ≥ 85/100 en el framework (MASTER §28) | 🟡 listo para ejecutar cuando el contenido esté en `main` |
 
 ## Cómo trabajar cada paso
 1. Rama de trabajo, commits pequeños y PR en borrador.

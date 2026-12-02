@@ -26,7 +26,7 @@ const programas = [
     disciplina: 'Taekwondo',
     titulo: 'Jóvenes y adultos',
     para: 'Quiero empezar, o volver',
-    foto: fotos.cinturonesNegros,
+    foto: fotos.filaCinturones,
     texto: 'Técnica, formas (poomsae) y combate (kyorugi), para quien empieza y para quien vuelve.',
     href: '/taekwondo/#jovenes-y-adultos',
   },
@@ -50,8 +50,8 @@ const programas = [
   },
 ];
 
-const heroFoto = primeraPublicable(fotos.certificados, fotos.cinturonesNegros);
-const galeria = [fotos.grupoDojang, fotos.grupoKms, fotos.filaCinturones, fotos.gala, fotos.grupoComunidad, fotos.seminario].filter(publicable);
+const heroFoto = primeraPublicable(fotos.certificados, fotos.grupoDojang);
+const galeria = [fotos.grupoDojang, fotos.grupoKms, fotos.ninosDojang, fotos.gala, fotos.grupoComunidad, fotos.seminario].filter(publicable);
 // Afiliaciones más reconocibles, por su nombre corto (antes de " — ").
 const afiliacionesClave = club.afiliaciones.valor
   .map((a) => a.split(' — ')[0] ?? a)

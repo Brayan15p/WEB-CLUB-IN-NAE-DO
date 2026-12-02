@@ -7,7 +7,6 @@
  * Nunca se asocian nombres a las fotos de menores.
  */
 import type { ImageMetadata } from 'astro';
-import cinturonesNegros from '../assets/fotos/cinturones-negros.jpg';
 import filaCinturones from '../assets/fotos/fila-cinturones-amarillos.jpg';
 import ninosDojang from '../assets/fotos/ninos-dojang.jpg';
 import certificados from '../assets/fotos/certificados-de-grado.jpg';
@@ -44,12 +43,6 @@ export type Foto = {
 };
 
 export const fotos = {
-  cinturonesNegros: {
-    src: cinturonesNegros,
-    alt: 'Practicantes adultos de cinturón negro y cinturón amarillo en fila sobre el tatami, junto a una maestra con dobok negro',
-    pie: 'Cinturones negros y nuevos comienzos, en la misma fila.',
-    menores: false, // Apariencia adulta; TODO(club): confirmar.
-  },
   filaCinturones: {
     src: filaCinturones,
     alt: 'Fila de alumnos con dobok y cinturón amarillo en el dojang, con piso rojo y azul',
