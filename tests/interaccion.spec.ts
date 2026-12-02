@@ -56,3 +56,15 @@ test('sin JavaScript de framework en el cliente (presupuesto JS)', async ({ page
   const total = scripts.reduce((a, b) => a + b, 0);
   expect(total).toBeLessThan(50 * 1024);
 });
+
+test('el botón de clase de prueba se ve en el encabezado sin abrir el menú (también en móvil)', async ({ page }) => {
+  await page.goto('/hapkido/');
+  const cta = page.locator('.site-header__cta');
+  await expect(cta).toBeVisible();
+  expect(await cta.getAttribute('href')).toMatch(/^https:\/\/wa\.me\//);
+  const caja = await cta.boundingBox();
+  expect(caja?.height ?? 0).toBeGreaterThanOrEqual(24); // WCAG 2.2 · 2.5.8 tamaño mínimo del objetivo
+  // Cabe en la cápsula: no hay desborde horizontal de la página.
+  const desborde = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(desborde).toBe(false);
+});

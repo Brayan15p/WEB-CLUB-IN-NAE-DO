@@ -89,3 +89,10 @@ test('llms.txt: solo enlaza páginas indexables que existen', async ({ request }
   expect(internos.length).toBeGreaterThan(5);
   for (const ruta of internos) expect(indexables.has(ruta), ruta).toBe(true);
 });
+
+test('páginas públicas sin callejones: ningún "Por confirmar" a la vista', async ({ page }) => {
+  for (const ruta of paginas()) {
+    await page.goto(ruta);
+    await expect(page.getByText('Por confirmar', { exact: false }), ruta).toHaveCount(0);
+  }
+});

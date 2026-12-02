@@ -118,7 +118,7 @@ const breadcrumb = {
 
   <!-- 2 · SIGNIFICADO ───────────────────────────────────────── -->
   <section class="section meaning" aria-labelledby="meaning-title">
-    <div class="container">
+    <div class="container meaning__grid">
       <h2 id="meaning-title" class="eyebrow">Por qué nos llamamos así</h2>
       <div class="meaning__equation">
         {club.significado.partes.map((p, i) => (
@@ -131,8 +131,10 @@ const breadcrumb = {
             </div>
           </>
         ))}
-        <span class="meaning__op" aria-hidden="true">=</span>
-        <p class="meaning__result">{club.firma}</p>
+        <div class="meaning__sum">
+          <span class="meaning__op" aria-hidden="true">=</span>
+          <p class="meaning__result">{club.firma}</p>
+        </div>
       </div>
       <p class="meaning__note prose">
         En coreano, <span lang="ko">인내</span> es la paciencia que aguanta y sigue. <span lang="ko">도</span> es el camino.
@@ -571,20 +573,50 @@ const breadcrumb = {
     font-size: var(--step-4);
     color: var(--color-red);
   }
+  /* "=" y el resultado viajan juntos: si no caben en la línea, bajan los dos. */
+  .meaning__sum {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
   .meaning__result {
     font-family: var(--font-display);
     font-size: var(--step-3);
     font-weight: 800;
     line-height: 0.95;
     text-transform: uppercase;
-    flex-basis: 100%;
     overflow-wrap: normal;
     hyphens: none;
   }
   @media (min-width: 60rem) {
     .meaning__result {
-      flex-basis: auto;
       max-width: 11ch;
+    }
+  }
+  /* Escritorio: la ecuación ocupa la columna ancha y la explicación equilibra la derecha. */
+  @media (min-width: 64rem) {
+    .meaning__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+      grid-template-areas:
+        'titulo titulo'
+        'ecuacion nota';
+      column-gap: var(--space-9);
+      align-items: center;
+    }
+    .meaning__grid > .eyebrow {
+      grid-area: titulo;
+    }
+    .meaning__equation {
+      grid-area: ecuacion;
+    }
+    .meaning__note {
+      grid-area: nota;
+      padding-inline-start: var(--space-6);
+      border-inline-start: 2px solid var(--color-red);
+      font-family: var(--font-serif);
+      font-size: var(--step-1);
+      line-height: 1.35;
     }
   }
 

@@ -1,8 +1,11 @@
 ---
 /**
  * Ficha "Lo esencial" de un programa (responde: para quién, cuándo, con quién, primer paso).
- * Un valor `null` se muestra como "Por confirmar": nunca se inventa (CLAUDE.md #1).
+ * Un valor `null` nunca se inventa (CLAUDE.md #1). En vez de un "Por confirmar" sin salida, se
+ * ofrece la pregunta directa por WhatsApp con el contexto ya escrito (information scent).
  */
+import { enlaceContacto } from '../data/club';
+
 interface Item {
   label: string;
   value: string | null;
@@ -10,8 +13,12 @@ interface Item {
 interface Props {
   items: Item[];
   title?: string;
+  /** De qué programa se habla, para el mensaje de WhatsApp (p. ej. "Taekwondo para niños"). */
+  contexto?: string;
 }
-const { items, title = 'Lo esencial' } = Astro.props;
+const { items, title = 'Lo esencial', contexto } = Astro.props;
+const pregunta = (label: string) =>
+  enlaceContacto(`Hola, quiero información sobre ${label.toLowerCase()}${contexto ? ` (${contexto})` : ''} en IN NAE DO.`).href;
 ---
 <aside class="essentials" aria-label={title}>
   <p class="essentials__title">{title}</p>
@@ -19,7 +26,13 @@ const { items, title = 'Lo esencial' } = Astro.props;
     {items.map((i) => (
       <div class="essentials__row">
         <dt>{i.label}</dt>
-        <dd class={i.value ? '' : 'essentials__pending'}>{i.value ?? 'Por confirmar'}</dd>
+        {i.value ? (
+          <dd>{i.value}</dd>
+        ) : (
+          <dd class="essentials__pending">
+            <a href={pregunta(i.label)}>Pregúntanos<span class="visually-hidden"> {i.label.toLowerCase()}</span> por WhatsApp</a>
+          </dd>
+        )}
       </div>
     ))}
   </dl>
@@ -51,8 +64,9 @@ const { items, title = 'Lo esencial' } = Astro.props;
     font-weight: 600;
   }
   .essentials__pending {
-    font-weight: 400;
-    font-style: italic;
-    color: var(--fg-muted);
+    font-weight: 500;
+  }
+  .essentials__pending a {
+    text-decoration-color: var(--color-red);
   }
 </style>

@@ -48,6 +48,7 @@ const creador = club.maestros.find((m) => m.valor.rol.includes('Estructura Vital
         </p>
       </div>
       <Essentials
+        contexto="Estructura Vital"
         title="Ficha"
         items={[
           { label: 'Creador', value: creador ? `${creador.valor.titulo} ${creador.valor.nombre}` : null },

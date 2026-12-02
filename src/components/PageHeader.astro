@@ -41,7 +41,10 @@ const fotoVisible = foto && publicable(foto) ? foto : undefined;
       </div>
       {ko && (
         <figure class="page-header__seal">
-          <span class="page-header__ko" lang="ko">{ko}</span>
+          <span class="page-header__ko" lang="ko">
+            <span class="visually-hidden">{ko}</span>
+            {[...ko].map((silaba) => <span class="page-header__silaba" aria-hidden="true">{silaba}</span>)}
+          </span>
           <figcaption>{koMeaning}</figcaption>
         </figure>
       )}
@@ -109,21 +112,41 @@ const fotoVisible = foto && publicable(foto) ? foto : undefined;
     font-size: var(--step-1);
     line-height: 1.4;
   }
+  /* Sello de tinta (도장): vertical, con doble filete y sin brillo ni sombra, para que no parezca un botón. */
   .page-header__seal {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
   }
-  /* Placa metálica con el rojo líquido del logo */
+  @media (min-width: 60rem) {
+    .page-header__seal {
+      flex-direction: column;
+      gap: var(--space-3);
+      text-align: center;
+    }
+    .page-header__seal figcaption {
+      max-width: 18rem;
+    }
+  }
   .page-header__ko {
-    padding: 0.4em 0.55em;
-    border-radius: 10px;
-    background: var(--red-liquid);
-    color: #fff;
-    font-size: var(--step-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.12em;
+    padding: 0.35em 0.3em;
+    border: 2px solid var(--color-red);
+    border-radius: 3px;
+    outline: 1px solid var(--color-red);
+    outline-offset: 3px;
+    color: var(--color-red-text);
+    font-size: var(--step-2);
     font-weight: 700;
     line-height: 1;
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 0 3px #d9dde3, 0 0 0 4px #9aa1ab, 0 12px 24px -10px rgb(0 0 0 / 0.45);
+  }
+  @media (min-width: 60rem) {
+    .page-header__ko {
+      font-size: var(--step-3);
+    }
   }
   .page-header__photo {
     position: relative;

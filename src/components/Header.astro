@@ -150,12 +150,39 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     display: none;
   }
   @media (max-width: 72rem) {
-    .site-nav,
-    .site-header__cta {
+    .site-nav {
       display: none;
     }
     .mobile-nav {
       display: block;
+    }
+    /* El CTA queda visible en el celular desde el primer segundo (MASTER §13: CTA persistente). */
+    .site-header__inner {
+      gap: var(--space-3);
+    }
+    .site-header__cta {
+      padding: 0.55em 1em;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+  }
+  /* Pantallas angostas: la palabra "Menú" queda solo para lectores de pantalla. */
+  @media (max-width: 26rem) {
+    .mobile-nav__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .site-header__brand :global(img) {
+      height: 44px;
+    }
+  }
+  @media (max-width: 19rem) {
+    .site-header__cta {
+      display: none;
     }
   }
   .mobile-nav__toggle {

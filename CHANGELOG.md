@@ -28,6 +28,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Transición "corte" diagonal entre páginas, solo CSS. No hay movimiento con `prefers-reduced-motion`.
 - `llms.txt` generado desde los datos del club.
 - Medición sin cookies (Vercel Web Analytics y Speed Insights) lista. Se activa con variables de entorno.
+- Ronda de diseño (DESIGN_SYSTEM §14):
+  - sello coreano de tinta que ya no parece botón;
+  - "Clase de prueba" visible en el encabezado del celular;
+  - "Pregúntanos por WhatsApp" en lugar de "Por confirmar";
+  - cinturón negro con el grado en las fichas de maestros;
+  - sección del nombre equilibrada en escritorio.
 
 ### Retirado
 - Dos fotos de grupo, por decisión de la dirección del club.

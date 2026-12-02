@@ -116,7 +116,7 @@ El club pidió una estética **"metálica y liquid glass"**. Esto reemplaza la p
 |---|---|---|
 | **Vidrio claro** (`.glass`) | Header flotante en cápsula | Bloques de texto largo |
 | **Vidrio oscuro** (`.glass--dark`) | Paneles sobre fotos (hero), pies de foto, menú móvil, botón `.btn--glass` | Fondos lisos, donde el vidrio no aporta nada |
-| **Rojo líquido** (`--red-liquid`) | Botón principal y sellos coreanos | Superficies grandes |
+| **Rojo líquido** (`--red-liquid`) | Botón principal (y el sello sobre la foto de la portada) | Superficies grandes; sellos sobre fondo liso, porque parecerían botones (§14) |
 | **Metal** (`--metal`, `--metal-on-dark`, `.metal-text`, `.metal-line`) | Líneas de acento, anillos de los sellos, detalles en secciones de tinta | Texto de lectura |
 
 **Reglas de calidad**
@@ -151,3 +151,17 @@ Orden de secciones según la arquitectura emocional (PSYCHOLOGY §7):
 | 11 | Estructura Vital, manifiesto y CTA | `index.astro`, `ContactCTA` | Acción | Regla pico-final |
 
 Movimiento: aparición al hacer scroll solo con CSS (`.reveal`, `animation-timeline: view()`) y sin JavaScript. Se desactiva con `prefers-reduced-motion`. La línea de corte diagonal (`.cut-top`) marca las transiciones de sección.
+
+## 14. Ronda de diseño del 2026-12-02: affordances y callejones sin salida
+
+Revisión con capturas a 360, 390 y 1440 px de ancho. Cada cambio responde a un problema observado.
+
+| Problema observado | Cambio | Principio |
+|---|---|---|
+| El sello coreano de las páginas internas (placa roja brillante con sombra) **parecía un botón**, sobre todo en el celular | Sello de tinta (도장): sílabas apiladas en vertical, doble filete rojo, sin brillo ni sombra (`PageHeader`) | Affordance: lo que parece tocable debe serlo (Norman). El rojo líquido queda reservado a acciones. |
+| En el celular, el botón "Clase de prueba" estaba escondido dentro del menú | CTA compacto visible en la cápsula del encabezado en todas las páginas. Por debajo de 26rem, la palabra "Menú" queda solo para lectores de pantalla | CTA persistente (MASTER §13); ley de Fitts |
+| "Por confirmar" en edades, horarios y foto: un callejón sin salida | Si falta un dato, se ofrece "Pregúntanos por WhatsApp", con el programa ya escrito en el mensaje (`Essentials`). La fila "Foto" de los maestros se quita | Information scent (Pirolli & Card); nunca se inventa el dato (CLAUDE.md #1) |
+| Las fichas de los maestros eran solo texto (aún no hay retratos) | Cinturón negro con el grado principal bordado en números romanos (`Cinturon`). El texto completo del grado va en el pie de figura | Evidencia antes que adjetivo; códigos de marca (cinturones como color) |
+| En escritorio, "Por qué nos llamamos así" dejaba media pantalla vacía | La ecuación ocupa la columna ancha y la explicación va a la derecha, con filete rojo. El "=" viaja junto al resultado al bajar de línea | Equilibrio visual; brecha de curiosidad |
+
+Lección: un elemento decorativo con forma de control (pastilla con sombra o barra con tirador) se lee como control. Antes de aprobar un adorno, hay que preguntarse si alguien intentaría tocarlo.
