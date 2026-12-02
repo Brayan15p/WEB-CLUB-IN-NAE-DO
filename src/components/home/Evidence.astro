@@ -43,7 +43,7 @@ const hallazgos = [
             <h3 class="evidence__dato">{h.dato}</h3>
             <p>{h.texto}</p>
             <p class="evidence__cita">
-              {h.url ? <a href={h.url} rel="noopener">{h.cita}</a> : h.cita}
+              {h.url ? <a class="tap" href={h.url} rel="noopener">{h.cita}</a> : h.cita}
             </p>
           </li>
         ))}

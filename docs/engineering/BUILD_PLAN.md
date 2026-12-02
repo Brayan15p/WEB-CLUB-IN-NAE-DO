@@ -60,7 +60,7 @@
 | 10 | **DO JANG** | Colección con esquema Zod (exige autor, fuentes y revisión de un maestro para publicar). Índice, plantilla de artículo con JSON-LD `Article`, política editorial y RSS. 3 piezas fundacionales en borrador, visibles solo en previews | Autor, fecha y fuentes en cada pieza | ✅ estructura · ⏳ revisión de los maestros |
 | 10b | **Fotos del club y liquid glass** | 12 fotos reales con candado de consentimiento de menores. Header de vidrio, hero con foto, mosaico Comunidad y fotos en encabezados internos. | 0 imágenes de stock o generadas con IA. Fotos con menores ocultas sin consentimiento. | ✅ |
 | 11 | **Fotografía e identidad visual** | Sesión fotográfica (CREATIVE_DIRECTION §4) integrada | 0 imágenes de stock o generadas con IA | ⏳ (requiere el club) |
-| 12 | **Preview y lanzamiento** | Preview en Vercel ✅; redirecciones 301 desde innaedo.com en `vercel.json` con prueba ✅; cabeceras de seguridad ✅; guía `LAUNCH.md` ✅ | Puntaje ≥ 85/100 en el framework (MASTER §28) | 🟡 listo para ejecutar cuando el contenido esté en `main` |
+| 12 | **Preview y lanzamiento** | Preview en Vercel ✅; redirecciones 301 desde innaedo.com en `vercel.json` con prueba ✅; cabeceras de seguridad ✅; guía `LAUNCH.md` ✅ | Puntaje ≥ 85/100 en el framework (MASTER §28) | 🟡 **73/100** (autoevaluación con evidencia en `EVALUACION_LANZAMIENTO.md`). Objetivos táctiles ≥ 44 px y 0 desbordes a 360 px ✅. La ruta a 85 depende sobre todo del club: pruebas con usuarios, DO JANG, historias, GBP y analítica |
 
 ## Cómo trabajar cada paso
 1. Rama de trabajo, commits pequeños y PR en borrador.

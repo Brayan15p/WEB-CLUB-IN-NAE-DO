@@ -96,3 +96,14 @@ test('páginas públicas sin callejones: ningún "Por confirmar" a la vista', as
     await expect(page.getByText('Por confirmar', { exact: false }), ruta).toHaveCount(0);
   }
 });
+
+test('celular angosto (360 px): ninguna página se desborda hacia los lados', async ({ browser }) => {
+  const contexto = await browser.newContext({ viewport: { width: 360, height: 780 } });
+  const page = await contexto.newPage();
+  for (const ruta of todas) {
+    await page.goto(ruta);
+    const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(ancho, ruta).toBeLessThanOrEqual(360);
+  }
+  await contexto.close();
+});

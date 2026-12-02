@@ -55,8 +55,9 @@ const fotoVisible = foto && publicable(foto) ? foto : undefined;
           src={fotoVisible.src}
           alt={fotoVisible.alt}
           formats={['avif', 'webp']}
-          widths={[640, 1000, 1400]}
-          sizes="(max-width: 88rem) 100vw, 88rem"
+          widths={[480, 720, 960, 1400]}
+          quality={45}
+          sizes="(max-width: 88rem) calc(100vw - 2rem), 88rem"
           loading="eager"
           fetchpriority="high"
         />
@@ -88,11 +89,13 @@ const fotoVisible = foto && publicable(foto) ? foto : undefined;
   }
   .crumbs a,
   .crumbs [aria-current] {
-    display: inline-block;
-    padding-block: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
   }
   .page-header__grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-7);
     align-items: end;
   }

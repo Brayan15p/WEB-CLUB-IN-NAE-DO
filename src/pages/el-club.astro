@@ -123,7 +123,7 @@ const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: '
         <h2 class="trio__title">Quién te enseña</h2>
         <ul class="trio__list" role="list">
           {club.maestros.map((m) => (
-            <li><a href={`/maestros/${m.valor.slug}/`}>{m.valor.titulo} {m.valor.nombre}</a></li>
+            <li><a class="tap" href={`/maestros/${m.valor.slug}/`}>{m.valor.titulo} {m.valor.nombre}</a></li>
           ))}
         </ul>
       </div>
@@ -138,9 +138,9 @@ const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: '
         <p class="eyebrow">Sede</p>
         <h2 class="trio__title">Dónde entrenamos</h2>
         <p>
-          <a href={enlaceMapa}>{direccionCompleta}</a>
+          <a class="tap" href={enlaceMapa}>{direccionCompleta}</a>
         </p>
-        <p><a href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a></p>
+        <p><a class="tap" href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a></p>
       </div>
     </div>
   </section>

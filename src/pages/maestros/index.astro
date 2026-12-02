@@ -47,7 +47,7 @@ const lista = {
                 {m.valor.tituloKo && <> · <span lang="ko">{m.valor.tituloKo}</span></>}
               </p>
               <h2 class="roster__name">
-                <a href={`/maestros/${m.valor.slug}/`}>{m.valor.nombre}</a>
+                <a class="tap" href={`/maestros/${m.valor.slug}/`}>{m.valor.nombre}</a>
               </h2>
               <p class="roster__role">{m.valor.rol}</p>
               <ul class="roster__grades" role="list">

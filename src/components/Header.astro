@@ -10,6 +10,12 @@ const items = [
   { href: '/estructura-vital/', label: 'Estructura Vital' },
   { href: '/el-club/', label: 'El club' },
 ];
+/** Páginas prácticas: en el celular van en el menú (en escritorio están en el pie). */
+const practicas = [
+  { href: '/maestros/', label: 'Maestros' },
+  { href: '/sede/', label: 'Cómo llegar' },
+  { href: '/preguntas-frecuentes/', label: 'Preguntas frecuentes' },
+];
 const actual = Astro.url.pathname;
 const activo = (href: string) => actual === href || (href === '/el-club/' && actual.startsWith('/maestros/'));
 const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
@@ -43,6 +49,11 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
             ))}
           </ul>
         </nav>
+        <ul role="list" class="mobile-nav__practicas" aria-label="Información práctica">
+          {practicas.map((i) => (
+            <li><a href={i.href} aria-current={actual === i.href ? 'page' : undefined}>{i.label}</a></li>
+          ))}
+        </ul>
         <a class="btn btn--primary btn--block" href={cta.href}>Agenda tu clase de prueba</a>
         <p class="mobile-nav__sign">Camino de la perseverancia · <span lang="ko">인내도</span></p>
       </div>
@@ -262,6 +273,22 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     line-height: 1;
     text-transform: uppercase;
     text-decoration: none;
+  }
+  .mobile-nav__panel .mobile-nav__practicas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+  }
+  .mobile-nav__panel .mobile-nav__practicas li + li {
+    border-top: 0;
+  }
+  .mobile-nav__practicas a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    font-size: var(--step-0);
+    font-weight: 600;
+    text-decoration-color: var(--color-red);
   }
   .mobile-nav__sign {
     margin-top: auto;

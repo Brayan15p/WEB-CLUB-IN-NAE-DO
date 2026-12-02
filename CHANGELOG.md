@@ -34,6 +34,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - "Pregúntanos por WhatsApp" en lugar de "Por confirmar";
   - cinturón negro con el grado en las fichas de maestros;
   - sección del nombre equilibrada en escritorio.
+- Preparación de lanzamiento (paso 12):
+  - todos los enlaces sueltos miden al menos 44 px de alto (WCAG 2.5.8 con margen);
+  - ninguna página se desborda a 360 px, con una prueba que lo vigila;
+  - el menú del celular trae Maestros, Cómo llegar y Preguntas frecuentes;
+  - la foto de encabezado de las páginas internas pesa menos en el celular;
+  - kit de pruebas con usuarios (`docs/research/PRUEBAS_CON_USUARIOS.md`);
+  - evaluación MASTER §28 con evidencia: 73/100 (`docs/engineering/EVALUACION_LANZAMIENTO.md`).
 
 ### Retirado
 - Dos fotos de grupo, por decisión de la dirección del club.

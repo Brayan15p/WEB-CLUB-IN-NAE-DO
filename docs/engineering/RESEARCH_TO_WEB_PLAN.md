@@ -56,7 +56,7 @@ flowchart LR
 | Prestigio discreto (*quiet luxury*) | Cifras verificables sin adjetivos; estándares publicados | 🟡 | 2 (estándares de examen) |
 | Ciencia honesta | "Lo que dice la investigación" con citas | ✅ | — |
 | Ética: sin dark patterns | Sin escasez falsa, temporizadores ni pop-ups | ✅ | — |
-| Hipótesis H1–H6 | Pruebas de 5 segundos, tree test, A/B del formulario | ⏳ usuarios reales | 4 |
+| Hipótesis H1–H6 | Pruebas de 5 segundos, tree test, A/B del formulario | 🟡 kit listo (`docs/research/PRUEBAS_CON_USUARIOS.md`) · ⏳ aplicarlo con usuarios reales | 4 |
 
 ### 3.2 Marca (`BRAND_STRATEGY.md`, `CREATIVE_DIRECTION.md`)
 

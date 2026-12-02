@@ -19,12 +19,13 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="site-footer__h">Visítanos</h2>
       <address>
-        <a href={enlaceMapa}>
-          {contacto.direccion}<br />
-          {contacto.localidad && <>{contacto.localidad} · </>}{club.ciudad}, Colombia
+        <a class="tap" href={enlaceMapa}>
+          <span>
+            {contacto.direccion}<br />
+            {contacto.localidad && <>{contacto.localidad} · </>}{club.ciudad}, Colombia
+          </span>
         </a>
-        <br />
-        <a href={`tel:${contacto.telefonoE164}`}>{contacto.telefono}</a>
+        <a class="tap" href={`tel:${contacto.telefonoE164}`}>{contacto.telefono}</a>
       </address>
     </div>
 
@@ -122,25 +123,24 @@ const year = new Date().getFullYear();
     color: var(--color-stone-light);
   }
   address {
+    display: grid;
+    justify-items: start;
     font-style: normal;
-    line-height: 1.9;
   }
   .site-footer__list {
     padding: 0;
     list-style: none;
   }
-  .site-footer__list a {
-    display: inline-block;
-    padding-block: 0.35rem;
+  .site-footer__list a,
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
   }
   .site-footer__links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-5);
-  }
-  .site-footer__links a {
-    display: inline-block;
-    padding-block: 0.35rem;
   }
   .site-footer__legal {
     display: flex;

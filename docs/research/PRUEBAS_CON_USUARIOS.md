@@ -1,0 +1,95 @@
+# Pruebas con usuarios: kit listo para aplicar
+
+> Objetivo: validar con personas reales lo que la investigación dejó como hipótesis (PSYCHOLOGY §10, H1–H6) y cumplir los criterios de UX del marco de evaluación (MASTER §28: tree test ≥ 80 %, tareas clave < 60 s).
+> Costo: cero. Se hace por videollamada o en persona, con el link de la preview de Vercel. No requiere herramientas pagas.
+> Privacidad: no se graba la cara ni la voz sin permiso. Si participa un menor, el acudiente está presente y autoriza (Ley 1581/2012). En el repositorio solo se guardan resultados agregados, nunca nombres.
+
+## 1. A quién invitar
+
+| Grupo | Cuántos | Cómo conseguirlos |
+|---|---|---|
+| Madres y padres que **no** conocen el club | 5–8 | Conocidos de las familias del club, junta de acción comunal del barrio |
+| Jóvenes de 15 a 25 años que **no** entrenan aquí | 5–8 | Amigos de los alumnos jóvenes |
+| Alumnos o familias actuales | 3–5 | Grupo de WhatsApp del club (sirve para comparar) |
+
+Con 5 personas por grupo se encuentra la mayoría de los problemas de uso (Nielsen y Landauer, 1993). Lo ideal para H1 y H6 es n ≥ 15 por grupo, pero 5 ya da señales.
+
+## 2. Prueba de 5 segundos (H1, primera impresión)
+
+1. Abre la portada en el celular de la persona. Que la mire **5 segundos** y luego bloquea la pantalla.
+2. Pregunta, sin ayudar:
+   - "¿Qué es este lugar?"
+   - "¿Para quién crees que es?"
+   - "Del 1 al 7, ¿qué tan serio o confiable te pareció?"
+   - "¿Qué recuerdas?"
+3. Anota las respuestas tal cual.
+
+**Éxito:** ≥ 80 % dice "club / escuela de Taekwondo o artes marciales" y la confiabilidad promedio es ≥ 5,5 de 7.
+
+## 3. Tree test: ¿encuentran las cosas? (H2)
+
+Se hace **sin diseño**: solo con el menú escrito en un papel o en una nota, para medir la estructura y no la estética. Para cada tarea, la persona dice dónde haría clic.
+
+**Árbol (estructura real del sitio al 2026-12-02):**
+```
+Menú principal
+├── Taekwondo (Niños · Jóvenes y adultos · Competencia)
+├── Hapkido
+├── Defensa personal
+├── Estructura Vital
+├── El club (Filosofía e historia · Maestros · DO JANG)
+└── [Botón] Clase de prueba
+En el menú del celular, además: Maestros · Cómo llegar · Preguntas frecuentes
+Pie de página: Horarios y precios · Cómo llegar · Preguntas frecuentes · Tratamiento de datos
+```
+**Riesgo conocido a medir:** "Horarios y precios" solo aparece en el pie de página, porque la página sigue vacía hasta que el club entregue los datos. La tarea 2 mide si la gente lo encuentra. Si el acierto queda por debajo de 80 %, la página pasa al menú cuando tenga datos.
+
+| # | Tarea (léela tal cual) | Respuesta correcta |
+|---|---|---|
+| 1 | "Tu hijo de 8 años quiere empezar. ¿Dónde miras si hay un grupo para él?" | Taekwondo → Niños |
+| 2 | "¿Dónde averiguas cuánto cuesta?" | Pie → Horarios y precios (o Preguntas frecuentes) |
+| 3 | "Quieres probar una clase antes de pagar. ¿Dónde vas?" | Clase de prueba |
+| 4 | "Te interesa aprender a defenderte en la calle. ¿Dónde miras?" | Defensa personal (o Hapkido) |
+| 5 | "Quieres saber quién enseña y qué grado tiene." | El club → Maestros |
+| 6 | "¿Dónde ves si el club está avalado por alguna entidad?" | El club → Filosofía e historia |
+| 7 | "No sabes cómo llegar al dojang." | Cómo llegar (menú del celular o pie) |
+
+**Éxito:** ≥ 80 % de acierto en el **primer** clic de cada tarea. Si una tarea queda por debajo de 80 %, se cambia el nombre del menú y se repite con otras personas.
+
+## 4. Tareas reales en el celular (< 60 s)
+
+Con la web real, en el celular de la persona. Cronometra cada tarea.
+
+| Tarea | Meta |
+|---|---|
+| "Pide una clase de prueba para ti o tu hijo." (hasta que se abra WhatsApp con el mensaje) | < 60 s |
+| "Encuentra la dirección y abre el mapa." | < 45 s |
+| "Encuentra qué grado tiene el maestro de Hapkido." | < 60 s |
+
+Anota también **dónde dudó** la persona. Esa duda vale más que el tiempo.
+
+## 5. Percepción de marca en jóvenes (H6)
+
+Después de navegar 2 minutos, que califiquen de 1 a 7 (adaptado de la escala de *brand coolness* de Warren et al., 2019):
+
+| Pregunta | 1 | 7 |
+|---|---|---|
+| ¿Cómo se ve? | Aburrido | Llamativo |
+| ¿Para quién parece? | Para niños | Para alguien como yo |
+| ¿Cómo lo sientes? | Genérico | Auténtico |
+| ¿Se lo mostrarías a un amigo? | No | Sí |
+
+**Éxito:** promedio ≥ 5 en "Para alguien como yo" y en "Auténtico".
+
+## 6. Cómo registrar resultados
+
+Una hoja de cálculo con una fila por persona y por tarea, con estas columnas: grupo, tarea, acierto (sí/no), tiempo y comentario textual. **Sin nombres.** El resumen agregado (porcentajes y citas anónimas) se guarda en `docs/research/RESULTADOS_PRUEBAS.md` y alimenta el siguiente ciclo de diseño.
+
+## 7. Qué hacemos con los resultados
+
+| Si pasa esto… | Hacemos esto |
+|---|---|
+| Tarea del tree test < 80 % | Renombrar o mover la opción del menú y volver a probar |
+| Prueba de 5 s: no entienden qué es | Ajustar el titular o la foto de la portada |
+| Jóvenes: "Para niños" | Más presencia de jóvenes y competencia en la portada |
+| Tarea > 60 s | Revisar el camino y acortar pasos |

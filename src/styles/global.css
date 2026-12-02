@@ -315,6 +315,14 @@
     }
   }
 
+  /* Objetivos táctiles ≥ 44 px (MASTER §28 · Móvil) en enlaces sueltos. Los enlaces dentro del
+     texto corrido conservan su tamaño (WCAG 2.5.8 los exceptúa). */
+  .tap,
+  a:has(> .arrow) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
   .arrow::after {
     content: '→';
     display: inline-block;

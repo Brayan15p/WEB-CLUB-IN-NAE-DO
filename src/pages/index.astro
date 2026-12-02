@@ -275,7 +275,7 @@ const breadcrumb = {
               {m.valor.titulo}
               <Verificacion verificado={m.verificado} fuente={m.fuente} />
             </p>
-            <h3 class="teacher__name"><a href={`/maestros/${m.valor.slug}/`}>{m.valor.nombre}</a></h3>
+            <h3 class="teacher__name"><a class="tap" href={`/maestros/${m.valor.slug}/`}>{m.valor.nombre}</a></h3>
             <p class="teacher__grades">{m.valor.grados.slice(0, 3).join(' · ')}</p>
             <p class="teacher__role muted">{m.valor.rol}</p>
           </li>

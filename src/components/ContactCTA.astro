@@ -24,9 +24,9 @@ const cta = enlaceContacto(mensaje);
         {cta.canal === 'whatsapp' ? 'Escríbenos por WhatsApp' : 'Agenda tu clase de prueba'}
       </a>
       <p class="final-cta__meta">
-        <a href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a>
+        <a class="tap" href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a>
         <br />
-        <a href={enlaceMapa}>{direccionCompleta}</a>
+        <a class="tap" href={enlaceMapa}>{direccionCompleta}</a>
       </p>
     </div>
   </div>
