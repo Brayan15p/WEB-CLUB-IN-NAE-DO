@@ -4,6 +4,9 @@ import '@fontsource-variable/big-shoulders-display/wght';
 import '@fontsource-variable/schibsted-grotesk/wght';
 import '@fontsource-variable/newsreader/wght';
 import '../styles/global.css';
+// Precarga de las fuentes de primer pintado (latín): evita el salto de diseño (CLS) del titular gigante.
+import fuenteDisplay from '@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url';
+import fuenteTexto from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { club } from '../data/club';
@@ -65,6 +68,8 @@ const schemas = [organization, ...jsonLd];
     <link rel="canonical" href={canonical.href} />
     {noindex && <meta name="robots" content="noindex" />}
 
+    <link rel="preload" href={fuenteDisplay} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuenteTexto} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#231F20" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

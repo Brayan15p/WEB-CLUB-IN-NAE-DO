@@ -1,0 +1,58 @@
+import { test, expect } from '@playwright/test';
+
+test('menú móvil: abre, navega con teclado y cierra con Esc', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Solo en móvil');
+  await page.goto('/');
+  const toggle = page.locator('summary.mobile-nav__toggle');
+  await toggle.click();
+  const panel = page.locator('.mobile-nav__panel');
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole('link', { name: 'Taekwondo' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(toggle).toBeFocused();
+});
+
+test('el enlace "Saltar al contenido" es el primer foco y lleva al contenido', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Saltar al contenido' });
+  await expect(skip).toBeFocused();
+  await skip.press('Enter');
+  await expect(page).toHaveURL(/#contenido$/);
+});
+
+test('CTA de clase de prueba lleva a WhatsApp con mensaje', async ({ page }) => {
+  await page.goto('/clase-de-prueba/');
+  const href = await page.getByRole('link', { name: /Escribir por WhatsApp/ }).getAttribute('href');
+  expect(href).toMatch(/^https:\/\/wa\.me\/57\d{10}\?text=/);
+});
+
+test('preguntas frecuentes: el acordeón abre y cierra sin JavaScript', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:4321/preguntas-frecuentes/');
+  const primera = page.locator('.faq details').first();
+  await primera.locator('summary').click();
+  await expect(primera).toHaveAttribute('open', '');
+  await ctx.close();
+});
+
+test('movimiento reducido: el taegeuk no se anima', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:4321/');
+  const anim = await page.locator('.hero__taegeuk').evaluate((el) => getComputedStyle(el).animationName);
+  expect(anim).toBe('none');
+  await ctx.close();
+});
+
+test('sin JavaScript de framework en el cliente (presupuesto JS)', async ({ page }) => {
+  const scripts: number[] = [];
+  page.on('response', async (r) => {
+    if (r.request().resourceType() === 'script') scripts.push((await r.body()).length);
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const total = scripts.reduce((a, b) => a + b, 0);
+  expect(total).toBeLessThan(50 * 1024);
+});

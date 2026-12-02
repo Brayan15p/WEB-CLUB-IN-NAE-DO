@@ -10,6 +10,8 @@ Fase 0 (investigación) terminada. El club autorizó empezar la construcción el
 ## Comandos
 - `npm run dev`: servidor local.
 - `npm run build`: `astro check` (tipos) más el build estático en `dist/`.
+- `npm test`: pruebas Playwright (axe, SEO, enlaces, interacción) sobre el build. Ejecutar `npm run build` antes.
+- `npx @lhci/cli@0.16.1 autorun`: Lighthouse CI con los presupuestos de `lighthouserc.json`.
 - `npm run preview`: sirve `dist/`. Con `PUBLIC_REVIEW=1 npm run build` se muestran las marcas "Sin verificar".
 
 ## Código

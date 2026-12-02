@@ -1,0 +1,55 @@
+# Calidad automática en cada PR y en main (BUILD_PLAN paso 8).
+# 1) Tipos + build  2) Playwright: accesibilidad (axe WCAG 2.2 AA), SEO, enlaces, interacción
+# 3) Lighthouse CI con presupuestos de rendimiento. Los reportes quedan como artefactos privados.
+name: Calidad
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tipos y build
+        run: npm run build
+
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Pruebas (accesibilidad, SEO, enlaces, interacción)
+        run: npm run test:ci
+
+      - name: Lighthouse CI (presupuestos de rendimiento)
+        run: npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.json
+
+      - name: Guardar reportes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-calidad
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/reportes/
+          retention-days: 14
+          if-no-files-found: ignore
