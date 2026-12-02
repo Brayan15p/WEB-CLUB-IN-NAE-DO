@@ -77,11 +77,15 @@ gitGraph
 - [ ] Enlaces de WhatsApp y teléfono probados.
 - [ ] `QUALITY_CHECKLIST.md`, secciones A–G.
 
-## 7. Protecciones (configurar en GitHub; el agente no tiene permiso)
+## 7. Protecciones
+
+**Automático (ya activo):** el workflow `Flujo de ramas` falla si un PR a `main` no viene de `qa` o de `hotfix/*`, o si un PR a `qa` no viene de `dev`, `hotfix/*` o `main` (este último para el back-merge).
+
+**Manual (configurar en GitHub; el agente no tiene permiso para escribir la configuración del repositorio):**
 
 En **Settings → Rules → Rulesets** (o **Branches → Branch protection rules**), para `main`, `qa` y `dev`:
 - Exigir pull request antes de fusionar.
-- Exigir el check `calidad` en verde.
+- Exigir el check `calidad` en verde (y `flujo-ramas` en `main` y `qa`).
 - Bloquear force push y borrado.
 - En `main`: exigir que la rama esté al día, y opcionalmente una aprobación.
 
