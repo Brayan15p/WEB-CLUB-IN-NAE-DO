@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Essentials from '../components/Essentials.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { club, enlaceContacto, enlaceMapa } from '../data/club';
+import { fotos } from '../data/fotos';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const crumbs = [{ href: '/sede/', label: 'Sede' }];
+const { contacto } = club;
+const wa = enlaceContacto('Hola, ¿me pueden indicar cómo llegar a la sede de IN NAE DO?');
+const waze = `https://waze.com/ul?ll=${contacto.geo.lat},${contacto.geo.lng}&navigate=yes`;
+---
+<BaseLayout
+  title={`Sede en ${contacto.localidad ?? 'Bogotá'}: cómo llegar al dojang`}
+  description={`El dojang de IN NAE DO está en ${contacto.direccion}, ${contacto.localidad}, Bogotá (código postal ${contacto.codigoPostal}). Teléfono ${contacto.telefono}.`}
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="El club · Sede"
+    title="El dojang"
+    lede="Aquí se entrena. Estas son las indicaciones para llegar."
+    ko="도장"
+    koMeaning="dojang: el lugar donde se practica el camino"
+    crumbs={crumbs}
+    foto={fotos.grupoDojang}
+  />
+
+  <section class="section" aria-labelledby="como-llegar">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="como-llegar" class="section-title">Cómo llegar</h2>
+        <address class="address">
+          <span class="address__street">{contacto.direccion}</span>
+          <span>{contacto.localidad} · {club.ciudad}, Colombia</span>
+          <span class="muted">Código postal {contacto.codigoPostal}</span>
+        </address>
+        <div class="map-links">
+          <a class="btn btn--primary" href={enlaceMapa}>Abrir en Google Maps</a>
+          <a class="btn btn--ghost" href={waze}>Abrir en Waze</a>
+        </div>
+        {/* TODO(club): referencias para llegar (transporte público, parqueadero, entrada al dojang) y foto de la fachada. */}
+        <p>
+          ¿Tienes dudas para llegar? <a href={wa.href}>Escríbenos</a> o llama al
+          {' '}<a href={`tel:${contacto.telefonoE164}`}>{contacto.telefono}</a>.
+        </p>
+      </div>
+      <Essentials
+        title="Datos de la sede"
+        items={[
+          { label: 'Dirección', value: contacto.direccion },
+          { label: 'Localidad', value: contacto.localidad },
+          { label: 'Teléfono', value: contacto.telefono },
+          { label: 'Horario de atención', value: null },
+        ]}
+      />
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .address {
+    display: grid;
+    gap: var(--space-1);
+    font-style: normal;
+    font-size: var(--step-1);
+  }
+  .address__street {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .map-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block: var(--space-5) !important;
+  }
+</style>

@@ -6,7 +6,12 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://innaedo.com',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Páginas con noindex mientras les faltan datos del club (BUILD_PLAN paso 6).
+      filter: (page) => !page.includes('/horarios-y-precios/'),
+    }),
+  ],
   build: {
     // HTML-first: CSS crítico en línea cuando es pequeño.
     inlineStylesheets: 'auto',

@@ -50,11 +50,12 @@
 | 3 | **Inicio** | Hero tipográfico con el logo, significado de 인내도, entradas por audiencia, credenciales, maestros, Estructura Vital, manifiesto y CTA final | Pasa la checklist B y el manifiesto Anti-Slop. Funciona sin fotos. | ✅ (falta fotografía) |
 | 4 | **Programas** | `/taekwondo/` (con las secciones niños, jóvenes y adultos, y competencia), `/hapkido/`, `/defensa-personal/` (con FAQ) y `/estructura-vital/`. Además, migas de pan con JSON-LD, ficha "Lo esencial" y llamado a la acción contextual. | Cada página responde edad, horario, maestro y siguiente paso. Lo que falta aparece como "Por confirmar". | ✅ (faltan edades y horarios del club) |
 | 5 | **El club** | `/el-club/`: filosofía en palabras del club, hitos documentados, registros, 13 afiliaciones, emblema y sede. `/maestros/` y una ficha por maestro en `/maestros/{slug}/`, con JSON-LD `ProfilePage`/`Person`. | Cada dato muestra su fuente. Los no verificados se marcan en desarrollo. | ✅ (falta la historia narrada y las fotos) |
-| 6 | **Práctico** | `/horarios-y-precios/`, `/sede/`, `/preguntas-frecuentes/`, `/clase-de-prueba/` | Agendar una clase de prueba por WhatsApp en menos de 60 s desde el móvil | ⏳ (requiere datos del club) |
+| 6 | **Práctico** | `/clase-de-prueba/` (3 pasos y WhatsApp), `/sede/` (Google Maps y Waze), `/preguntas-frecuentes/` (FAQ + JSON-LD), `/horarios-y-precios/` (tabla con `noindex` y fuera del sitemap hasta tener datos) | Agendar una clase de prueba por WhatsApp en menos de 60 s desde el móvil | ✅ (faltan horarios, precios y edades) |
 | 7 | **Legal** | `/tratamiento-de-datos/` y `/privacidad/` | Borradores revisados por un abogado antes del lanzamiento | ⏳ |
 | 8 | **Calidad automatizada** | Playwright + axe + Lighthouse CI en GitHub Actions | Pipeline en verde con los presupuestos de rendimiento | ⏳ |
 | 9 | **Formulario de clase de prueba** | Endpoint serverless con validación, anti-spam y casilla de autorización no premarcada | Pruebas E2E del flujo completo | ⏳ (requiere elegir hosting) |
 | 10 | **DO JANG** | Colección editorial y 4–6 piezas fundacionales con autor | Autor, fecha y fuentes en cada pieza | ⏳ |
+| 10b | **Fotos del club y liquid glass** | 12 fotos reales con candado de consentimiento de menores. Header de vidrio, hero con foto, mosaico Comunidad y fotos en encabezados internos. | 0 imágenes de stock o generadas con IA. Fotos con menores ocultas sin consentimiento. | ✅ |
 | 11 | **Fotografía e identidad visual** | Sesión fotográfica (CREATIVE_DIRECTION §4) integrada | 0 imágenes de stock o generadas con IA | ⏳ (requiere el club) |
 | 12 | **Preview y lanzamiento** | Despliegue de preview, redirecciones 301 desde innaedo.com y checklist H | Puntaje ≥ 85/100 en el framework (MASTER §28) | ⏳ |
 
