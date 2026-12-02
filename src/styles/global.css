@@ -114,6 +114,48 @@
   .prose {
     max-width: var(--measure);
   }
+  .section-head {
+    margin-bottom: var(--space-7);
+  }
+  .section-title {
+    margin-top: var(--space-3);
+    font-size: var(--step-4);
+  }
+  /* Bloque de contenido de página interna: texto + ficha lateral */
+  .split {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 60rem) {
+    .split {
+      grid-template-columns: minmax(0, 7fr) minmax(16rem, 4fr);
+      gap: var(--space-9);
+    }
+  }
+  .prose h3 {
+    margin-top: var(--space-7);
+    font-size: var(--step-2);
+  }
+  .prose ul {
+    padding-inline-start: 1.2em;
+  }
+  .prose li + li {
+    margin-top: var(--space-2);
+  }
+  .prose li::marker {
+    color: var(--color-red);
+  }
+  .lead {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+  .note {
+    padding: var(--space-4) var(--space-5);
+    border-inline-start: 3px solid var(--color-blue);
+    background: var(--color-paper);
+    font-size: var(--step--1);
+  }
   .prose > * + * {
     margin-top: var(--space-4);
   }

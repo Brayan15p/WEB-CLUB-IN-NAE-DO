@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Verificacion from '../components/Verificacion.astro';
+import ContactCTA from '../components/ContactCTA.astro';
 import { club, enlaceContacto } from '../data/club';
 import mark from '../assets/brand/taegeuk-mark.png';
 
@@ -11,28 +12,28 @@ const programas = [
     disciplina: 'Taekwondo',
     titulo: 'Niños',
     texto: 'La base: coordinación, respeto y constancia. El progreso se ve, cinturón a cinturón.',
-    mensaje: 'Hola, quiero información sobre Taekwondo para niños.',
+    href: '/taekwondo/#ninos',
   },
   {
     n: '02',
     disciplina: 'Taekwondo',
     titulo: 'Jóvenes y adultos',
     texto: 'Técnica, formas (poomsae) y combate (kyorugi), para quien empieza y para quien vuelve.',
-    mensaje: 'Hola, quiero información sobre Taekwondo para jóvenes y adultos.',
+    href: '/taekwondo/#jovenes-y-adultos',
   },
   {
     n: '03',
     disciplina: 'Taekwondo',
     titulo: 'Competencia',
     texto: 'Preparación para torneos con un club afiliado a la Liga de Taekwondo de Bogotá.',
-    mensaje: 'Hola, quiero información sobre el equipo de competencia.',
+    href: '/taekwondo/#competencia',
   },
   {
     n: '04',
     disciplina: 'Hapkido',
     titulo: 'Hapkido y defensa personal',
     texto: 'Luxaciones, proyecciones y control. Defensa personal que se apoya en la técnica, no en la fuerza.',
-    mensaje: 'Hola, quiero información sobre Hapkido y defensa personal.',
+    href: '/hapkido/',
   },
 ];
 
@@ -119,7 +120,6 @@ const breadcrumb = {
       </header>
       <ol class="programs__list" role="list">
         {programas.map((p) => {
-          const link = enlaceContacto(p.mensaje);
           return (
             <li class="program">
               <span class="program__n" aria-hidden="true">{p.n}</span>
@@ -128,8 +128,8 @@ const breadcrumb = {
                 <h3 class="program__title">{p.titulo}</h3>
                 <p class="program__text">{p.texto}</p>
               </div>
-              <a class="program__link" href={link.href}>
-                <span class="arrow">Pedir información</span>
+              <a class="program__link" href={p.href}>
+                <span class="arrow">Ver el programa</span>
                 <span class="visually-hidden"> sobre {p.disciplina} — {p.titulo}</span>
               </a>
             </li>
@@ -206,9 +206,10 @@ const breadcrumb = {
           La formación en IN NAE DO va más allá de la técnica.
         </p>
         <p>
-          Incluye el estudio filosófico e histórico del Taekwondo y el Hapkido, guiado por Estructura Vital:
-          el programa pedagógico propio del club, creado por el Sensei José Mauricio Rodríguez.
+          Estructura Vital es el programa pedagógico propio del club, orientado al bienestar integral de la persona.
+          Lo creó el Sensei José Mauricio Rodríguez.
         </p>
+        <p><a href="/estructura-vital/"><span class="arrow">Conocer Estructura Vital</span></a></p>
       </div>
     </div>
   </section>
@@ -228,17 +229,7 @@ const breadcrumb = {
   </section>
 
   <!-- 8 · CTA FINAL ─────────────────────────────────────────── -->
-  <section id="clase-de-prueba" class="final-cta" aria-labelledby="final-title">
-    <div class="container final-cta__inner">
-      <h2 id="final-title" class="final-cta__title">Pisa el tatami.<br />Lo demás llega con el tiempo.</h2>
-      <div class="final-cta__side">
-        <p>Escríbenos y te contamos horarios, qué llevar y cómo es tu primera clase.</p>
-        <a class="btn btn--ghost final-cta__btn" href={cta.href}>
-          Agenda tu clase de prueba
-        </a>
-      </div>
-    </div>
-  </section>
+  <ContactCTA />
 </BaseLayout>
 
 <style>
@@ -325,14 +316,6 @@ const breadcrumb = {
     letter-spacing: 0.1em;
   }
 
-  /* ── Encabezados de sección ── */
-  .section-head {
-    margin-bottom: var(--space-7);
-  }
-  .section-title {
-    margin-top: var(--space-3);
-    font-size: var(--step-4);
-  }
 
   /* ── Significado ── */
   .meaning {
@@ -576,39 +559,4 @@ const breadcrumb = {
     color: var(--color-red);
   }
 
-  /* ── CTA final: rojo del logo con corte diagonal ── */
-  .final-cta {
-    background: var(--color-red);
-    color: #fff;
-    padding-block: calc(var(--section) + 3vw) var(--section);
-    clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
-    --focus-ring: #fff;
-  }
-  .final-cta__inner {
-    display: grid;
-    gap: var(--space-6);
-  }
-  @media (min-width: 60rem) {
-    .final-cta__inner {
-      grid-template-columns: 3fr 2fr;
-      align-items: end;
-    }
-  }
-  .final-cta__title {
-    font-size: var(--step-4);
-    font-weight: 900;
-  }
-  .final-cta__side p {
-    max-width: 36ch;
-    margin-bottom: var(--space-5);
-    font-size: var(--step-1);
-    line-height: 1.4;
-  }
-  .final-cta__btn {
-    color: #fff;
-  }
-  .final-cta__btn:hover {
-    background: #fff;
-    color: var(--color-red-text);
-  }
 </style>

@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Essentials from '../components/Essentials.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { club, enlaceContacto, direccionCompleta } from '../data/club';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const crumbs = [{ href: '/defensa-personal/', label: 'Defensa personal' }];
+const link = enlaceContacto('Hola, quiero información sobre las clases de defensa personal en IN NAE DO.');
+
+// Preguntas frecuentes visibles (sin rich result desde 2026; útiles para personas y asistentes de IA).
+const preguntas = [
+  {
+    q: '¿Necesito estar en forma para empezar?',
+    a: 'No. La condición física se construye entrenando. La técnica de Hapkido está pensada para que la fuerza no sea lo principal.',
+  },
+  {
+    q: '¿Me voy a lastimar?',
+    // TODO(club): confirmar con los maestros la progresión de seguridad.
+    a: 'Aprender a caer y a cuidar al compañero es parte del entrenamiento. Las técnicas se practican de forma progresiva y controlada, bajo la guía de los maestros.',
+  },
+  {
+    q: '¿Un curso de defensa personal garantiza que salga ileso de una agresión?',
+    a: 'No, y desconfía de quien lo prometa. Lo que el entrenamiento da es técnica, criterio para decidir y la confianza que viene de haber practicado.',
+  },
+  {
+    q: '¿Hay grupos solo para mujeres?',
+    a: null, // TODO(club): confirmar si existe o se abrirá un grupo específico.
+  },
+];
+---
+<BaseLayout
+  title="Defensa personal en Bogotá basada en Hapkido"
+  description={`Clases de defensa personal en Bogotá (${club.contacto.localidad}) basadas en Hapkido y Taekwondo: liberaciones, controles, caídas y distancia. Técnica antes que fuerza, con maestros certificados.`}
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="Entrenar · Defensa personal"
+    title="Defensa personal"
+    lede="Técnica real, practicada con control. Para ganar recursos, criterio y confianza, no para buscar pelea."
+    crumbs={crumbs}
+  />
+
+  <section class="section" aria-labelledby="enfoque">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="enfoque" class="section-title">Nuestro enfoque</h2>
+        <p class="lead">La defensa personal de IN NAE DO nace del Hapkido y del Taekwondo, no de una moda.</p>
+        <p>
+          Del <a href="/hapkido/">Hapkido</a> vienen las liberaciones de agarres, las luxaciones y los controles, y saber
+          caer. Del <a href="/taekwondo/">Taekwondo</a>, la distancia, los desplazamientos y la capacidad de reaccionar
+          rápido.
+        </p>
+        <h3>Lo que aprendes</h3>
+        <ul>
+          <li>Salir de agarres de muñeca, ropa y cuello.</li>
+          <li>Controlar y neutralizar sin depender de la fuerza.</li>
+          <li>Caer sin lastimarte.</li>
+          <li>Manejar la distancia y moverte con intención.</li>
+        </ul>
+        <p class="note">
+          Ningún entrenamiento garantiza salir ileso de una agresión. La primera defensa siempre es evitar, alejarse y
+          pedir ayuda. Lo que sí hace el entrenamiento es darte opciones cuando no hay otra salida.
+        </p>
+        <p><a class="btn btn--primary" href={link.href}>Pide información</a></p>
+      </div>
+      <Essentials
+        items={[
+          { label: 'Dónde', value: direccionCompleta },
+          { label: 'Base técnica', value: 'Hapkido y Taekwondo' },
+          { label: 'Edades', value: null },
+          { label: 'Horario', value: null },
+          { label: 'Primer paso', value: 'Clase de prueba' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section faq" aria-labelledby="faq-title">
+    <div class="container">
+      <h2 id="faq-title" class="section-title">Preguntas frecuentes</h2>
+      <div class="faq__list">
+        {preguntas.filter((p) => p.a).map((p) => (
+          <details>
+            <summary>{p.q}</summary>
+            <p>{p.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA mensaje="Hola, quiero agendar una clase de prueba de defensa personal en IN NAE DO." />
+</BaseLayout>
+
+<style>
+  .prose .btn {
+    margin-top: var(--space-4);
+  }
+  .faq {
+    border-top: var(--border);
+  }
+  .faq__list {
+    max-width: var(--measure);
+    margin-top: var(--space-6);
+    border-top: 2px solid var(--fg);
+  }
+  details {
+    border-bottom: var(--border);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    font-weight: 650;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1;
+    color: var(--color-red);
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  details p {
+    padding-bottom: var(--space-5);
+  }
+</style>

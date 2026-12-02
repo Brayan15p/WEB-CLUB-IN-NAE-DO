@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Essentials from '../components/Essentials.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { club } from '../data/club';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const crumbs = [{ href: '/estructura-vital/', label: 'Estructura Vital' }];
+const creador = club.maestros.find((m) => m.valor.rol.includes('Estructura Vital'));
+
+/*
+ * DECISIÓN PENDIENTE (club): innaedo.com describe Estructura Vital como programa "pedagógico y terapéutico"
+ * que integra medicina tradicional, medicina bioenergética, psicología transpersonal y neurociencias.
+ * Son afirmaciones de salud (YMYL): no se publican hasta que el club defina el enfoque y su respaldo
+ * (CLAUDE.md #3). Mientras tanto la página describe el programa de forma neutral.
+ */
+---
+<BaseLayout
+  title="Estructura Vital: el método de formación integral de IN NAE DO"
+  description="Estructura Vital es el programa pedagógico propio del Club IN NAE DO, orientado al bienestar integral de la persona y creado por el Sensei José Mauricio Rodríguez."
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="El método"
+    title="Estructura Vital"
+    lede="El programa pedagógico propio de IN NAE DO. La técnica es el comienzo: lo que se forma es la persona."
+    crumbs={crumbs}
+  />
+
+  <section class="section" aria-labelledby="ev-que-es">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="ev-que-es" class="section-title">Qué es</h2>
+        <p class="lead">
+          Un programa pedagógico orientado al bienestar integral de la persona, en cuerpo, mente y emociones.
+        </p>
+        <p>
+          Estructura Vital acompaña la práctica de Taekwondo y Hapkido en IN NAE DO. Lo creó el
+          {creador ? ` ${creador.valor.titulo} ${creador.valor.nombre}` : ' equipo del club'}, practicante de Aikidō
+          ({creador?.valor.grados.join(', ')}).
+        </p>
+        <!-- TODO(club): explicación del creador. Cómo se trabaja en clase, con qué frecuencia y qué observa el alumno. -->
+        <p class="note">
+          Estructura Vital es un programa formativo complementario a la práctica marcial. No sustituye la atención
+          médica ni psicológica.
+        </p>
+      </div>
+      <Essentials
+        title="Ficha"
+        items={[
+          { label: 'Creador', value: creador ? `${creador.valor.titulo} ${creador.valor.nombre}` : null },
+          { label: 'Aplica a', value: 'Taekwondo y Hapkido' },
+          { label: 'Cómo se trabaja', value: null },
+        ]}
+      />
+    </div>
+  </section>
+
+  <ContactCTA
+    title="Conócelo desde adentro."
+    text="La mejor forma de entender Estructura Vital es entrenar. Escríbenos y agenda tu clase de prueba."
+    mensaje="Hola, quiero saber más sobre Estructura Vital y agendar una clase de prueba en IN NAE DO."
+  />
+</BaseLayout>

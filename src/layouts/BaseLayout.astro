@@ -38,14 +38,19 @@ const organization = {
   url: club.url,
   logo: new URL(og.src, Astro.site).href,
   email: club.contacto.email,
+  telephone: club.contacto.telefonoE164,
+  geo: { '@type': 'GeoCoordinates', latitude: club.contacto.geo.lat, longitude: club.contacto.geo.lng },
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${club.contacto.geo.lat},${club.contacto.geo.lng}`,
   taxID: club.nit.valor,
   sport: ['Taekwondo', 'Hapkido'],
   sameAs: [club.contacto.instagram, club.contacto.facebook],
   address: {
     '@type': 'PostalAddress',
+    streetAddress: club.contacto.direccion,
     addressLocality: club.ciudad,
+    addressRegion: 'Bogotá, D.C.',
+    postalCode: club.contacto.codigoPostal,
     addressCountry: club.pais,
-    ...(club.contacto.direccion ? { streetAddress: club.contacto.direccion } : {}),
   },
 };
 const schemas = [organization, ...jsonLd];

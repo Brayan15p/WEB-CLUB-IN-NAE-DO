@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Essentials from '../components/Essentials.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { club, enlaceContacto, direccionCompleta } from '../data/club';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const crumbs = [{ href: '/hapkido/', label: 'Hapkido' }];
+const maestrosHkd = club.maestros
+  .filter((m) => m.valor.grados.some((g) => g.includes('Hapkido')))
+  .map((m) => `${m.valor.titulo} ${m.valor.nombre}`)
+  .join(' · ');
+const rdHapkido = club.credenciales.find((c) => c.valor.titulo.includes('Hapkido'));
+const link = enlaceContacto('Hola, quiero información sobre las clases de Hapkido en IN NAE DO.');
+---
+<BaseLayout
+  title="Hapkido en Bogotá: arte marcial coreano y defensa personal"
+  description={`Clases de Hapkido en Bogotá (${club.contacto.localidad}): luxaciones, proyecciones y defensa personal donde la técnica pesa más que la fuerza. Club con reconocimiento deportivo del IDRD para Hapkido.`}
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="Entrenar · Hapkido"
+    title="Hapkido"
+    lede="Arte marcial coreano de defensa personal. No gana el más fuerte: gana quien mejor usa el movimiento, la respiración y el momento."
+    ko="합기도"
+    koMeaning="hap, unión · ki, energía · do, camino"
+    crumbs={crumbs}
+  />
+
+  <section class="section" aria-labelledby="que-es">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="que-es" class="section-title">Qué es</h2>
+        <p class="lead">
+          Un arte híbrido, físico y energético, en el que la fuerza por sí sola no es el requisito principal.
+        </p>
+        <p>
+          Lo que más importa en Hapkido es el movimiento del propio cuerpo, la respiración, la flexibilidad, la
+          sensibilidad y la velocidad de acción. El entrenamiento es vigoroso y exigente, y busca formar a una
+          persona capaz de defenderse a sí misma y a los suyos.
+        </p>
+        <h3>Lo que se entrena</h3>
+        <ul>
+          <li><strong>Luxaciones y controles:</strong> neutralizar sin necesidad de golpear.</li>
+          <li><strong>Proyecciones y caídas:</strong> derribar y, sobre todo, aprender a caer sin lastimarse.</li>
+          <li><strong>Liberaciones:</strong> salir de agarres y sujeciones.</li>
+          <li><strong>Golpes y patadas:</strong> la base de percusión que comparte con el Taekwondo.</li>
+        </ul>
+        <h3>Origen</h3>
+        <p>
+          Al Hapkido se le llamó inicialmente <em>Yu Kwon Sool</em>. Su fundador fue el Gran Maestro Choi Yong-sul
+          (1904–1986), quien reunió bajo un solo sistema técnicas de artes tradicionales coreanas, chinas y japonesas.
+          Con los años, distintos maestros recuperaron su filosofía: la armonía con la sociedad, con la familia y con
+          uno mismo.
+        </p>
+        <p class="note">
+          Texto basado en la presentación del Hapkido que publica el club en innaedo.com.
+        </p>
+        <p><a class="btn btn--primary" href={link.href}>Pide información de Hapkido</a></p>
+      </div>
+      <Essentials
+        items={[
+          { label: 'Dónde', value: direccionCompleta },
+          { label: 'Maestro', value: maestrosHkd || null },
+          { label: 'Respaldo', value: rdHapkido ? `Reconocimiento deportivo IDRD · ${rdHapkido.valor.detalle}` : null },
+          { label: 'Edades', value: null },
+          { label: 'Horario', value: null },
+          { label: 'Primer paso', value: 'Clase de prueba' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section section--ink" aria-labelledby="hkd-dp">
+    <div class="container">
+      <p class="eyebrow">Relacionado</p>
+      <h2 id="hkd-dp" class="section-title">Hapkido es la base de nuestra defensa personal</h2>
+      <p class="prose bridge">
+        Si lo que buscas es saber reaccionar ante un agarre o una agresión, empieza por aquí.
+        <a href="/defensa-personal/"><span class="arrow">Ver defensa personal</span></a>
+      </p>
+    </div>
+  </section>
+
+  <ContactCTA mensaje="Hola, quiero agendar una clase de prueba de Hapkido en IN NAE DO." />
+</BaseLayout>
+
+<style>
+  .prose .btn {
+    margin-top: var(--space-4);
+  }
+  .bridge {
+    margin-top: var(--space-5);
+    font-size: var(--step-1);
+  }
+  .bridge a {
+    display: inline-block;
+    margin-top: var(--space-3);
+    font-weight: 700;
+  }
+</style>

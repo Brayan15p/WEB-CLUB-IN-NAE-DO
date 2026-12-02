@@ -1,0 +1,111 @@
+---
+/** Encabezado editorial de página interna: migas, eyebrow, h1, bajada y sello coreano opcional. */
+interface Crumb {
+  href: string;
+  label: string;
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  /** Palabra coreana del sello, p. ej. 태권도. */
+  ko?: string;
+  /** Traducción del sello, obligatoria si hay `ko` (CLAUDE.md: coreano siempre traducido). */
+  koMeaning?: string;
+  crumbs: Crumb[];
+}
+const { eyebrow, title, lede, ko, koMeaning, crumbs } = Astro.props;
+---
+<header class="page-header">
+  <div class="container">
+    <nav aria-label="Migas de pan" class="crumbs">
+      <ol role="list">
+        <li><a href="/">Inicio</a></li>
+        {crumbs.map((c, i) => (
+          <li>
+            {i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="page-header__grid">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="page-header__title">{title}</h1>
+        <p class="page-header__lede">{lede}</p>
+      </div>
+      {ko && (
+        <figure class="page-header__seal">
+          <span class="page-header__ko" lang="ko">{ko}</span>
+          <figcaption>{koMeaning}</figcaption>
+        </figure>
+      )}
+    </div>
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: var(--space-6) var(--space-9);
+    border-bottom: var(--border);
+  }
+  .crumbs ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    margin-bottom: var(--space-7);
+    list-style: none;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-inline-end: var(--space-2);
+  }
+  .crumbs a,
+  .crumbs [aria-current] {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+  .page-header__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: end;
+  }
+  @media (min-width: 60rem) {
+    .page-header__grid {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .page-header__title {
+    margin-block: var(--space-3) var(--space-5);
+    font-size: var(--step-5);
+    font-weight: 900;
+    line-height: 0.86;
+  }
+  .page-header__lede {
+    max-width: 40ch;
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+  .page-header__seal {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+  }
+  .page-header__ko {
+    padding: 0.4em 0.5em;
+    background: var(--color-red);
+    color: #fff;
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .page-header__seal figcaption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+</style>

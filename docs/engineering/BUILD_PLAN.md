@@ -16,14 +16,26 @@
 | Stack | Astro 7 (SSG) + TypeScript estricto + CSS con tokens | TECHNICAL_ARCHITECTURE §2 |
 | Datos del club | Se toman de innaedo.com con `fuente` y `verificado: false` hasta recibir documentos | CLAUDE.md, regla 1 |
 
-**Datos que el club debe entregar** (todos aparecen como `TODO(club)` en `src/data/club.ts`):
-- Dirección y sede.
-- Número de WhatsApp.
-- Horarios y precios.
-- Copias de las resoluciones y certificados de grado.
-- Autorización de publicación de cada maestro.
+**Recibido del club (2026-12-02):**
+- Dirección: Transversal 82B # 83A-47, código postal 111021.
+- Teléfono: +57 321 319 7029.
+- Aval de los maestros para publicar su información.
+- El club no tiene el logo en vector.
+
+**Datos que el club aún debe entregar** (aparecen como `TODO(club)` o como "Por confirmar"):
+- Confirmar que el +57 321 319 7029 tiene WhatsApp.
+- Confirmar la localidad (Engativá).
+- Edades, horarios y precios de cada grupo.
+- Copias de las resoluciones y de la vigencia de las afiliaciones.
 - Fotografías reales con sus consentimientos.
-- Logo en vector (SVG o AI/PDF). Hoy solo hay PNG de 1000×750.
+- Cómo se trabaja Estructura Vital en clase.
+- Si existe o se abrirá un grupo de defensa personal solo para mujeres.
+
+**Logo sin vector:** se puede vectorizar el PNG actual (con trazado automático y retoque) o redibujarlo. Queda pendiente de decisión. Mientras tanto se usa el PNG, que se optimiza a WebP.
+
+**Decisión pendiente sobre Estructura Vital:** innaedo.com la presenta como programa "pedagógico y terapéutico" que integra medicina tradicional, medicina bioenergética, psicología transpersonal y neurociencias. Eso son afirmaciones de salud. La web nueva la describe de forma neutral, con un aviso de que no reemplaza atención médica ni psicológica, hasta que el club defina el enfoque y su respaldo.
+
+**Coherencia del nombre del club en internet (SEO local):** en los mapas de Bing el club figura como "Club Innaedo de Taekwondo". Conviene unificar con el nombre que se elija (MASTER §31-4) en Google Business Profile, Bing, Apple y el IDRD.
 
 **Observación de marca:** el logo combina el taegeuk coreano con una katana japonesa. Puede leerse como guiño a la formación en Aikidō del equipo, pero conviene que el club confirme su significado para contarlo bien en "El club / filosofía". No se modifica.
 
@@ -34,7 +46,7 @@
 | 1 | **Cimientos** | Proyecto Astro, TypeScript estricto, tokens de diseño, fuentes autoalojadas, logo optimizado, favicon, robots.txt y sitemap | `npm run build` sin errores. Nada de JavaScript en el cliente. | ✅ |
 | 2 | **Layout base** | `BaseLayout`: SEO, Open Graph, JSON-LD, skip link, header con CTA, menú móvil accesible, footer con NAP y página 404 | Navegable con teclado, `lang="es-CO"` y un único `h1` por página | ✅ |
 | 3 | **Inicio** | Hero tipográfico con el logo, significado de 인내도, entradas por audiencia, credenciales, maestros, Estructura Vital, manifiesto y CTA final | Pasa la checklist B y el manifiesto Anti-Slop. Funciona sin fotos. | ✅ (falta fotografía) |
-| 4 | **Programas** | `/taekwondo/` (niños, jóvenes y adultos, competencia), `/hapkido/`, `/defensa-personal/` y `/estructura-vital/` | Cada página responde edad, horario, maestro y siguiente paso | ⏳ |
+| 4 | **Programas** | `/taekwondo/` (con las secciones niños, jóvenes y adultos, y competencia), `/hapkido/`, `/defensa-personal/` (con FAQ) y `/estructura-vital/`. Además, migas de pan con JSON-LD, ficha "Lo esencial" y llamado a la acción contextual. | Cada página responde edad, horario, maestro y siguiente paso. Lo que falta aparece como "Por confirmar". | ✅ (faltan edades y horarios del club) |
 | 5 | **El club** | `/el-club/` (historia y filosofía), `/maestros/`, `/el-club/credenciales/` | Cada dato muestra su fuente. Los no verificados se marcan en desarrollo. | ⏳ |
 | 6 | **Práctico** | `/horarios-y-precios/`, `/sede/`, `/preguntas-frecuentes/`, `/clase-de-prueba/` | Agendar una clase de prueba por WhatsApp en menos de 60 s desde el móvil | ⏳ (requiere datos del club) |
 | 7 | **Legal** | `/tratamiento-de-datos/` y `/privacidad/` | Borradores revisados por un abogado antes del lanzamiento | ⏳ |

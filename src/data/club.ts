@@ -25,6 +25,12 @@ const WEB_ACTUAL = (path = ''): Fuente => ({
   consultado: '2026-12-02',
 });
 
+/** Información confirmada directamente por la dirección del club. */
+const CLUB_DIRECTO = (detalle: string): Fuente => ({
+  ref: `Confirmado por la dirección del club: ${detalle}`,
+  consultado: '2026-12-02',
+});
+
 export const club = {
   nombre: 'IN NAE DO',
   nombreLegal: 'Club IN NAE DO', // TODO(club): razón social exacta según personería jurídica
@@ -104,8 +110,8 @@ export const club = {
         grados: ['6.º Dan Kukkiwon', '6.º Dan Federación Colombiana de Taekwondo', '6.º Dan GTTF'],
         rol: 'International Instructor Master · Examinador Poom/Dan',
       },
-      fuente: WEB_ACTUAL('equipo-humano/'),
-      verificado: false, // TODO(club): certificados + autorización de publicación
+      fuente: CLUB_DIRECTO('aval de publicación de los maestros (datos de innaedo.com/equipo-humano/)'),
+      verificado: true,
     },
     {
       valor: {
@@ -114,8 +120,8 @@ export const club = {
         grados: ['7.º Dan Federación Colombiana de Taekwondo', '7.º Dan GTTF', '4.º Dan Kukkiwon', '2.º Dan Hapkido (GHA)'],
         rol: 'Maestro de Taekwondo y Hapkido',
       },
-      fuente: WEB_ACTUAL('equipo-humano/'),
-      verificado: false,
+      fuente: CLUB_DIRECTO('aval de publicación de los maestros (datos de innaedo.com/equipo-humano/)'),
+      verificado: true,
     },
     {
       valor: {
@@ -124,8 +130,8 @@ export const club = {
         grados: ['3.º Dan Aikidō'],
         rol: 'Creador de Estructura Vital',
       },
-      fuente: WEB_ACTUAL('equipo-humano/'),
-      verificado: false,
+      fuente: CLUB_DIRECTO('aval de publicación de los maestros (datos de innaedo.com/equipo-humano/)'),
+      verificado: true,
     },
     {
       valor: {
@@ -134,8 +140,8 @@ export const club = {
         grados: ['3.º Dan Kukkiwon', '3.º Dan Federación Colombiana de Taekwondo'],
         rol: 'Asistente de instrucción',
       },
-      fuente: WEB_ACTUAL('equipo-humano/'),
-      verificado: false,
+      fuente: CLUB_DIRECTO('aval de publicación de los maestros (datos de innaedo.com/equipo-humano/)'),
+      verificado: true,
     },
   ] satisfies Dato<{ nombre: string; titulo: string; grados: string[]; rol: string }>[],
 
@@ -143,11 +149,18 @@ export const club = {
     email: 'Clubinnaedo@gmail.com',
     instagram: 'https://www.instagram.com/club_tkd_innaedo/',
     facebook: 'https://www.facebook.com/clubinnaedo/',
-    /** TODO(club): número de WhatsApp en formato internacional sin signos, p. ej. 573001234567. */
-    whatsapp: null as string | null,
-    /** TODO(club): dirección exacta de la sede. Listado IDRD sugiere Engativá (no verificado). */
-    direccion: null as string | null,
-    localidad: null as string | null,
+    /** Teléfono confirmado por el club (2026-12-02). */
+    telefono: '+57 321 319 7029',
+    telefonoE164: '+573213197029',
+    /** TODO(club): confirmar que este número recibe WhatsApp. */
+    whatsapp: '573213197029' as string | null,
+    direccion: 'Transversal 82B # 83A-47' as string | null,
+    codigoPostal: '111021',
+    /** TODO(club): confirmar localidad. Código postal 1110xx y listado IDRD apuntan a Engativá. */
+    localidad: 'Engativá' as string | null,
+    /** Coordenadas del listado de mapas (Bing) del club. */
+    geo: { lat: 4.705209, lng: -74.097038 },
+    fuente: CLUB_DIRECTO('dirección y teléfono'),
   },
 } as const;
 
@@ -162,3 +175,15 @@ export function enlaceContacto(mensaje: string): { href: string; canal: 'whatsap
     canal: 'email',
   };
 }
+
+/** Enlace a mapas con las coordenadas de la sede. */
+export const enlaceMapa = `https://www.google.com/maps/search/?api=1&query=${club.contacto.geo.lat},${club.contacto.geo.lng}`;
+
+/** Dirección en una línea, para textos y metadatos. */
+export const direccionCompleta = [
+  club.contacto.direccion,
+  club.contacto.localidad,
+  `${club.ciudad}, Colombia`,
+]
+  .filter(Boolean)
+  .join(' · ');

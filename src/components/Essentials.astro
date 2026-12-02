@@ -1,0 +1,58 @@
+---
+/**
+ * Ficha "Lo esencial" de un programa (responde: para quién, cuándo, con quién, primer paso).
+ * Un valor `null` se muestra como "Por confirmar": nunca se inventa (CLAUDE.md #1).
+ */
+interface Item {
+  label: string;
+  value: string | null;
+}
+interface Props {
+  items: Item[];
+  title?: string;
+}
+const { items, title = 'Lo esencial' } = Astro.props;
+---
+<aside class="essentials" aria-label={title}>
+  <p class="essentials__title">{title}</p>
+  <dl>
+    {items.map((i) => (
+      <div class="essentials__row">
+        <dt>{i.label}</dt>
+        <dd class={i.value ? '' : 'essentials__pending'}>{i.value ?? 'Por confirmar'}</dd>
+      </div>
+    ))}
+  </dl>
+</aside>
+
+<style>
+  .essentials {
+    align-self: start;
+    border-top: 2px solid var(--color-red);
+    font-size: var(--step--1);
+  }
+  .essentials__title {
+    padding-block: var(--space-3);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .essentials__row {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-top: var(--border);
+  }
+  dt {
+    color: var(--fg-muted);
+  }
+  dd {
+    font-weight: 600;
+  }
+  .essentials__pending {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+</style>
