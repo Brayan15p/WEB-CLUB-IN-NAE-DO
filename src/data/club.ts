@@ -62,6 +62,7 @@ export const club = {
     {
       valor: {
         titulo: 'Personería jurídica',
+        fecha: '2017-11-28',
         detalle: 'Resolución n.º 585 del 28 de noviembre de 2017',
         entidad: 'Secretaría de Cultura, Recreación y Deporte de Bogotá',
       },
@@ -71,6 +72,7 @@ export const club = {
     {
       valor: {
         titulo: 'Reconocimiento deportivo · Taekwondo',
+        fecha: '2022-06-21',
         detalle: 'Resolución n.º 646 del 21 de junio de 2022',
         entidad: 'IDRD',
       },
@@ -80,6 +82,7 @@ export const club = {
     {
       valor: {
         titulo: 'Reconocimiento deportivo · Hapkido',
+        fecha: '2019-10-29',
         detalle: 'Resolución n.º 642 del 29 de octubre de 2019',
         entidad: 'IDRD',
       },
@@ -87,63 +90,146 @@ export const club = {
       fuente: WEB_ACTUAL(),
       verificado: false,
     },
-  ] satisfies Dato<{ titulo: string; detalle: string; entidad: string }>[],
+  ] satisfies Dato<{ titulo: string; fecha: string; detalle: string; entidad: string }>[],
 
   afiliaciones: {
     valor: [
-      'Kukkiwon',
-      'Liga de Taekwondo de Bogotá',
-      'Global Traditional Taekwondo Federation (GTTF)',
-      'Cheong Kyum Hapkido (CKWF)',
-      'Global Hapkido Association',
+      'Kukkiwon — World Taekwondo Headquarters',
+      'KMS — Kukkiwon Membership System',
+      'KMS América Latina',
+      'Liga de Taekwondo de Bogotá D.C.',
+      'TMSC — Taekwondo Masters Society Colombia',
+      'GTTF — Global Traditional Taekwondo Federation',
       'World Taekwondo Chang Moo Kwan',
+      'Chang Moo Kwan Colombia',
+      'WCTU — World Combative Taekwondo Union',
+      'CKWF — Cheong Kyum Hapkido World Federation',
+      'International Culture Athlete Promotion Association',
+      'Police Martial Arts Training Institute',
+      'DOmunidad Marcial Iberoamericana',
     ],
-    fuente: WEB_ACTUAL('membresias-o-afiliaciones/'),
+    fuente: WEB_ACTUAL(),
     verificado: false, // TODO(club): confirmar vigencia de cada afiliación
   } satisfies Dato<string[]>,
 
+  /** Filosofía, en palabras del club (portada de innaedo.com). */
+  filosofia: {
+    valor:
+      'Nuestro Dojang y Club IN NAE DO, «Camino de la perseverancia», se caracteriza por estar enfocado en contribuir a la formación integral con la práctica de las artes marciales, con un estudio filosófico e histórico del Taekwondo y el Hapkido a través de su pensum académico de formación física y mental de su programa pedagógico denominado Estructura Vital.',
+    fuente: WEB_ACTUAL(),
+    verificado: true,
+  } satisfies Dato<string>,
+
+  /**
+   * Maestros. Datos de innaedo.com/equipo-humano/ con aval de publicación de los maestros (2026-12-02).
+   * `pendientes`: datos publicados en la web actual que NO se muestran hasta tener respaldo documental
+   * (títulos académicos y médicos: afirmaciones de salud/YMYL, CLAUDE.md #1 y #3).
+   */
   maestros: [
     {
       valor: {
+        slug: 'elkin-eduardo-puerto-ramos',
         nombre: 'Elkin Eduardo Puerto Ramos',
         titulo: 'Sabom Nim',
+        tituloKo: '사범님',
+        tituloEs: 'maestro',
+        disciplinas: ['Taekwondo'],
         grados: ['6.º Dan Kukkiwon', '6.º Dan Federación Colombiana de Taekwondo', '6.º Dan GTTF'],
-        rol: 'International Instructor Master · Examinador Poom/Dan',
+        rol: 'Maestro de Taekwondo',
+        formacion: [
+          'International Instructor Master 3.ª clase — Kukkiwon (World Taekwondo Academy)',
+          'International Poom/Dan Examiner 3.ª clase — Kukkiwon (World Taekwondo Academy)',
+          'Foreign Global Master Training — Taekwondowon, Muju, Corea del Sur',
+          'Miembro KMS (Kukkiwon Membership System)',
+          'Afiliado a USA Taekwondo',
+        ],
+        pendientes: [] as string[],
       },
       fuente: CLUB_DIRECTO('aval de publicación de los maestros (datos de innaedo.com/equipo-humano/)'),
       verificado: true,
     },
     {
       valor: {
+        slug: 'j-dennison-montiel-diaz',
         nombre: 'J. Dennison Montiel Díaz',
         titulo: 'Sabom Nim',
-        grados: ['7.º Dan Federación Colombiana de Taekwondo', '7.º Dan GTTF', '4.º Dan Kukkiwon', '2.º Dan Hapkido (GHA)'],
+        tituloKo: '사범님',
+        tituloEs: 'maestro',
+        disciplinas: ['Taekwondo', 'Hapkido'],
+        grados: [
+          '7.º Dan Federación Colombiana de Taekwondo',
+          '7.º Dan GTTF',
+          '5.º Dan World Taekwondo Chang Moo Kwan',
+          '4.º Dan Kukkiwon',
+          '2.º Dan Hapkido — Global Hapkido Association',
+        ],
         rol: 'Maestro de Taekwondo y Hapkido',
+        formacion: [
+          'International Instructor Master 3.ª clase — Kukkiwon (World Taekwondo Academy)',
+          'International Poom/Dan Examiner 3.ª clase — Kukkiwon (World Taekwondo Academy)',
+          'Maestro avalado y oficial del Special Purpose Committee — GTTF',
+          '7.º Dan — Concilio de Maestros de las Artes Marciales de España e Iberoamérica',
+          'Referee internacional — Global Hapkido Association',
+          '2.º Dan Hapkido — Black Belt International Association',
+        ],
+        pendientes: [] as string[],
       },
       fuente: CLUB_DIRECTO('aval de publicación de los maestros (datos de innaedo.com/equipo-humano/)'),
       verificado: true,
     },
     {
       valor: {
+        slug: 'jose-mauricio-rodriguez',
         nombre: 'José Mauricio Rodríguez',
         titulo: 'Sensei',
-        grados: ['3.º Dan Aikidō'],
+        tituloKo: '',
+        tituloEs: 'maestro (en japonés)',
+        disciplinas: ['Aikidō', 'Iaidō', 'Estructura Vital'],
+        grados: ['3.º Dan Aikidō — Iwama Ryu Shuren-kay', '2.º Dan Iaidō', '1.º Dan Taekwondo — Federación Colombiana de Taekwondo'],
         rol: 'Creador de Estructura Vital',
+        formacion: ['Creador del sistema educativo Estructura Vital'],
+        // TODO(club): respaldo documental (diplomas, tarjeta profesional) antes de publicar títulos académicos y de salud.
+        pendientes: [
+          'Psicólogo — Universidad Nacional',
+          'Doctorados y títulos en medicina y psicología transpersonal publicados en innaedo.com',
+        ] as string[],
       },
       fuente: CLUB_DIRECTO('aval de publicación de los maestros (datos de innaedo.com/equipo-humano/)'),
       verificado: true,
     },
     {
       valor: {
+        slug: 'dylan-keith-montiel-parra',
         nombre: 'Dylan Keith Montiel Parra',
-        titulo: 'Instructor asistente',
-        grados: ['3.º Dan Kukkiwon', '3.º Dan Federación Colombiana de Taekwondo'],
-        rol: 'Asistente de instrucción',
+        titulo: 'Busabeom Nim',
+        tituloKo: '부사범님',
+        tituloEs: 'asistente de maestro',
+        disciplinas: ['Taekwondo'],
+        grados: [
+          '3.º Dan Kukkiwon',
+          '3.º Dan Federación Colombiana de Taekwondo',
+          '3.º Dan World Taekwondo Chang Moo Kwan',
+          '4.º Dan Club IN NAE DO',
+        ],
+        rol: 'Asistente de maestro',
+        formacion: [] as string[],
+        pendientes: [] as string[],
       },
       fuente: CLUB_DIRECTO('aval de publicación de los maestros (datos de innaedo.com/equipo-humano/)'),
       verificado: true,
     },
-  ] satisfies Dato<{ nombre: string; titulo: string; grados: string[]; rol: string }>[],
+  ] satisfies Dato<{
+    slug: string;
+    nombre: string;
+    titulo: string;
+    tituloKo: string;
+    tituloEs: string;
+    disciplinas: string[];
+    grados: string[];
+    rol: string;
+    formacion: string[];
+    pendientes: string[];
+  }>[],
 
   contacto: {
     email: 'Clubinnaedo@gmail.com',

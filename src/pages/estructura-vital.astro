@@ -18,7 +18,7 @@ const creador = club.maestros.find((m) => m.valor.rol.includes('Estructura Vital
 ---
 <BaseLayout
   title="Estructura Vital: el método de formación integral de IN NAE DO"
-  description="Estructura Vital es el programa pedagógico propio del Club IN NAE DO, orientado al bienestar integral de la persona y creado por el Sensei José Mauricio Rodríguez."
+  description="Estructura Vital es el programa pedagógico propio del Club IN NAE DO: formación física y mental con estudio filosófico e histórico del Taekwondo y el Hapkido. Creado por el Sensei José Mauricio Rodríguez."
   jsonLd={[breadcrumbJsonLd(crumbs)]}
 >
   <PageHeader
@@ -33,12 +33,13 @@ const creador = club.maestros.find((m) => m.valor.rol.includes('Estructura Vital
       <div class="prose">
         <h2 id="ev-que-es" class="section-title">Qué es</h2>
         <p class="lead">
-          Un programa pedagógico orientado al bienestar integral de la persona, en cuerpo, mente y emociones.
+          Un programa pedagógico de formación integral: el cuerpo se entrena en el tatami; la mente, también.
         </p>
         <p>
-          Estructura Vital acompaña la práctica de Taekwondo y Hapkido en IN NAE DO. Lo creó el
-          {creador ? ` ${creador.valor.titulo} ${creador.valor.nombre}` : ' equipo del club'}, practicante de Aikidō
-          ({creador?.valor.grados.join(', ')}).
+          Es el pensum académico de formación física y mental del club: acompaña la práctica de Taekwondo y Hapkido
+          con el estudio filosófico e histórico de ambas artes. Lo creó el
+          {creador ? ` ${creador.valor.titulo} ${creador.valor.nombre}` : ' equipo del club'}
+          {creador && <>({creador.valor.grados[0]})</>}.
         </p>
         <!-- TODO(club): explicación del creador. Cómo se trabaja en clase, con qué frecuencia y qué observa el alumno. -->
         <p class="note">

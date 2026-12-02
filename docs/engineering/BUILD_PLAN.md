@@ -33,6 +33,8 @@
 
 **Logo sin vector:** se puede vectorizar el PNG actual (con trazado automático y retoque) o redibujarlo. Queda pendiente de decisión. Mientras tanto se usa el PNG, que se optimiza a WebP.
 
+**Títulos académicos sin publicar:** innaedo.com lista para el Sensei José Mauricio Rodríguez títulos de psicología, doctorados y títulos en medicina. Son afirmaciones de salud y profesiones reguladas, así que se guardan en `pendientes` y no se publican hasta que el club entregue los diplomas o la tarjeta profesional. Los grados marciales sí se publican, con el aval del maestro.
+
 **Decisión pendiente sobre Estructura Vital:** innaedo.com la presenta como programa "pedagógico y terapéutico" que integra medicina tradicional, medicina bioenergética, psicología transpersonal y neurociencias. Eso son afirmaciones de salud. La web nueva la describe de forma neutral, con un aviso de que no reemplaza atención médica ni psicológica, hasta que el club defina el enfoque y su respaldo.
 
 **Coherencia del nombre del club en internet (SEO local):** en los mapas de Bing el club figura como "Club Innaedo de Taekwondo". Conviene unificar con el nombre que se elija (MASTER §31-4) en Google Business Profile, Bing, Apple y el IDRD.
@@ -47,7 +49,7 @@
 | 2 | **Layout base** | `BaseLayout`: SEO, Open Graph, JSON-LD, skip link, header con CTA, menú móvil accesible, footer con NAP y página 404 | Navegable con teclado, `lang="es-CO"` y un único `h1` por página | ✅ |
 | 3 | **Inicio** | Hero tipográfico con el logo, significado de 인내도, entradas por audiencia, credenciales, maestros, Estructura Vital, manifiesto y CTA final | Pasa la checklist B y el manifiesto Anti-Slop. Funciona sin fotos. | ✅ (falta fotografía) |
 | 4 | **Programas** | `/taekwondo/` (con las secciones niños, jóvenes y adultos, y competencia), `/hapkido/`, `/defensa-personal/` (con FAQ) y `/estructura-vital/`. Además, migas de pan con JSON-LD, ficha "Lo esencial" y llamado a la acción contextual. | Cada página responde edad, horario, maestro y siguiente paso. Lo que falta aparece como "Por confirmar". | ✅ (faltan edades y horarios del club) |
-| 5 | **El club** | `/el-club/` (historia y filosofía), `/maestros/`, `/el-club/credenciales/` | Cada dato muestra su fuente. Los no verificados se marcan en desarrollo. | ⏳ |
+| 5 | **El club** | `/el-club/`: filosofía en palabras del club, hitos documentados, registros, 13 afiliaciones, emblema y sede. `/maestros/` y una ficha por maestro en `/maestros/{slug}/`, con JSON-LD `ProfilePage`/`Person`. | Cada dato muestra su fuente. Los no verificados se marcan en desarrollo. | ✅ (falta la historia narrada y las fotos) |
 | 6 | **Práctico** | `/horarios-y-precios/`, `/sede/`, `/preguntas-frecuentes/`, `/clase-de-prueba/` | Agendar una clase de prueba por WhatsApp en menos de 60 s desde el móvil | ⏳ (requiere datos del club) |
 | 7 | **Legal** | `/tratamiento-de-datos/` y `/privacidad/` | Borradores revisados por un abogado antes del lanzamiento | ⏳ |
 | 8 | **Calidad automatizada** | Playwright + axe + Lighthouse CI en GitHub Actions | Pipeline en verde con los presupuestos de rendimiento | ⏳ |

@@ -9,9 +9,9 @@ interface Props {
   title: string;
   lede: string;
   /** Palabra coreana del sello, p. ej. 태권도. */
-  ko?: string;
+  ko?: string | undefined;
   /** Traducción del sello, obligatoria si hay `ko` (CLAUDE.md: coreano siempre traducido). */
-  koMeaning?: string;
+  koMeaning?: string | undefined;
   crumbs: Crumb[];
 }
 const { eyebrow, title, lede, ko, koMeaning, crumbs } = Astro.props;

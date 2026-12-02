@@ -2,18 +2,16 @@
 import Logo from './Logo.astro';
 import { enlaceContacto } from '../data/club';
 
-/**
- * Navegación + CTA persistente (MASTER §13).
- * Provisional: "El club" apunta al inicio hasta construir /el-club/ (BUILD_PLAN paso 5).
- */
+/** Navegación + CTA persistente (MASTER §13). */
 const items = [
   { href: '/taekwondo/', label: 'Taekwondo' },
   { href: '/hapkido/', label: 'Hapkido' },
   { href: '/defensa-personal/', label: 'Defensa personal' },
   { href: '/estructura-vital/', label: 'Estructura Vital' },
-  { href: '/#el-club', label: 'El club' },
+  { href: '/el-club/', label: 'El club' },
 ];
 const actual = Astro.url.pathname;
+const activo = (href: string) => actual === href || (href === '/el-club/' && actual.startsWith('/maestros/'));
 const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
 ---
 <header class="site-header">
@@ -25,7 +23,7 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     <nav aria-label="Principal" class="site-nav">
       <ul class="site-nav__list" role="list">
         {items.map((i) => (
-          <li><a href={i.href} aria-current={actual === i.href ? 'page' : undefined}>{i.label}</a></li>
+          <li><a href={i.href} aria-current={activo(i.href) ? 'page' : undefined}>{i.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -41,7 +39,7 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
         <nav aria-label="Principal (móvil)">
           <ul role="list">
             {items.map((i) => (
-              <li><a href={i.href} aria-current={actual === i.href ? 'page' : undefined}>{i.label}</a></li>
+              <li><a href={i.href} aria-current={activo(i.href) ? 'page' : undefined}>{i.label}</a></li>
             ))}
           </ul>
         </nav>

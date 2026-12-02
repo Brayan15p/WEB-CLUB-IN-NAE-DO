@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { club } from '../../data/club';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const crumbs = [{ href: '/maestros/', label: 'Maestros' }];
+const lista = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Maestros de IN NAE DO',
+  itemListElement: club.maestros.map((m, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/maestros/${m.valor.slug}/`, club.url).href,
+    name: m.valor.nombre,
+  })),
+};
+---
+<BaseLayout
+  title="Maestros de Taekwondo y Hapkido en Bogotá"
+  description="Conoce a los maestros de IN NAE DO: grados Kukkiwon, Federación Colombiana de Taekwondo y Global Hapkido Association, con formación como instructores y examinadores internacionales."
+  jsonLd={[breadcrumbJsonLd(crumbs), lista]}
+>
+  <PageHeader
+    eyebrow="El club · Maestros"
+    title="Quién te enseña"
+    lede="Grados que se pueden comprobar y años de tatami. Estos son los maestros que te acompañan en el camino."
+    ko="사범님"
+    koMeaning="sabom nim: maestro"
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container">
+      <ol class="roster" role="list">
+        {club.maestros.map((m, i) => (
+          <li class="roster__item">
+            <span class="roster__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="roster__body">
+              <p class="roster__title">
+                {m.valor.titulo}
+                {m.valor.tituloKo && <> · <span lang="ko">{m.valor.tituloKo}</span></>}
+              </p>
+              <h2 class="roster__name">
+                <a href={`/maestros/${m.valor.slug}/`}>{m.valor.nombre}</a>
+              </h2>
+              <p class="roster__role">{m.valor.rol}</p>
+              <ul class="roster__grades" role="list">
+                {m.valor.grados.map((g) => <li>{g}</li>)}
+              </ul>
+            </div>
+            <a class="roster__link" href={`/maestros/${m.valor.slug}/`} aria-hidden="true" tabindex="-1">
+              <span class="arrow">Ver ficha</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="roster__note muted">
+        Información publicada con el aval de cada maestro. Las fotografías se suman tras la sesión fotográfica del club.
+      </p>
+    </div>
+  </section>
+
+  <ContactCTA mensaje="Hola, quiero agendar una clase de prueba en IN NAE DO." />
+</BaseLayout>
+
+<style>
+  .roster {
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--fg);
+  }
+  .roster__item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-7);
+    border-bottom: var(--border);
+  }
+  @media (min-width: 60rem) {
+    .roster__item {
+      grid-template-columns: 6rem 1fr auto;
+      align-items: start;
+    }
+  }
+  .roster__n {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-red);
+  }
+  .roster__title {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .roster__name {
+    margin-block: var(--space-2) var(--space-2);
+    font-size: var(--step-4);
+  }
+  .roster__name a {
+    text-decoration: none;
+  }
+  .roster__name a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 3px;
+  }
+  .roster__role {
+    color: var(--fg-muted);
+  }
+  .roster__grades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-top: var(--space-4);
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+  }
+  .roster__link {
+    grid-column: 2;
+    font-weight: 700;
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+  @media (min-width: 60rem) {
+    .roster__link {
+      grid-column: 3;
+    }
+  }
+  .roster__note {
+    margin-top: var(--space-5);
+    font-size: var(--step--1);
+  }
+</style>

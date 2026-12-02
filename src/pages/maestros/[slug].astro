@@ -1,0 +1,166 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Essentials from '../../components/Essentials.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { club } from '../../data/club';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import { personaJsonLd } from '../../lib/personas';
+
+export const getStaticPaths = (() =>
+  club.maestros.map((m) => ({ params: { slug: m.valor.slug }, props: { maestro: m } }))) satisfies GetStaticPaths;
+
+const { maestro } = Astro.props;
+const m = maestro.valor;
+const crumbs = [
+  { href: '/maestros/', label: 'Maestros' },
+  { href: `/maestros/${m.slug}/`, label: m.nombre },
+];
+const otros = club.maestros.filter((o) => o.valor.slug !== m.slug);
+const rutas: Record<string, string> = {
+  Taekwondo: '/taekwondo/',
+  Hapkido: '/hapkido/',
+  'Estructura Vital': '/estructura-vital/',
+};
+const programas = m.disciplinas.flatMap((label) => (rutas[label] ? [{ label, href: rutas[label] }] : []));
+---
+<BaseLayout
+  title={`${m.titulo} ${m.nombre}`}
+  description={`${m.titulo} ${m.nombre}, ${m.rol.toLowerCase()} en IN NAE DO (Bogotá). ${m.grados.slice(0, 2).join(' · ')}.`}
+  jsonLd={[breadcrumbJsonLd(crumbs), personaJsonLd(m)]}
+>
+  <PageHeader
+    eyebrow={`Maestros · ${m.titulo}`}
+    title={m.nombre}
+    lede={m.rol}
+    ko={m.tituloKo || undefined}
+    koMeaning={m.tituloKo ? `${m.titulo.toLowerCase()}: ${m.tituloEs}` : undefined}
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <h2 class="section-title">Grados</h2>
+        <ul class="grades" role="list">
+          {m.grados.map((g) => <li>{g}</li>)}
+        </ul>
+        {m.formacion.length > 0 && (
+          <>
+            <h2 class="section-title">Formación y reconocimientos</h2>
+            <ul>
+              {m.formacion.map((f) => <li>{f}</li>)}
+            </ul>
+          </>
+        )}
+        {/* TODO(club): reseña en primera persona del maestro (años de práctica, cómo enseña, una frase propia). */}
+        <p class="note">Información publicada con el aval del maestro.</p>
+      </div>
+      <Essentials
+        title="Ficha"
+        items={[
+          { label: 'Título', value: `${m.titulo} (${m.tituloEs})` },
+          { label: 'Disciplinas', value: m.disciplinas.join(' · ') },
+          { label: 'Club', value: club.nombre },
+          { label: 'Foto', value: null },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section section--ink">
+    <div class="container">
+      <p class="eyebrow">Equipo</p>
+      <h2 class="section-title">Los otros maestros</h2>
+      <ul class="others" role="list">
+        {otros.map((o) => (
+          <li>
+            <a href={`/maestros/${o.valor.slug}/`}>
+              <span class="others__title">{o.valor.titulo}</span>
+              <span class="others__name">{o.valor.nombre}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {programas.length > 0 && (
+        <p class="others__programs">
+          Entrena con {m.titulo.toLowerCase() === 'sensei' ? 'el Sensei' : 'el maestro'}:
+          {programas.map((p, i) => (
+            <>{i > 0 ? ' · ' : ' '}<a href={p.href}>{p.label}</a></>
+          ))}
+        </p>
+      )}
+    </div>
+  </section>
+
+  <ContactCTA mensaje={`Hola, quiero agendar una clase de prueba en IN NAE DO con ${m.titulo} ${m.nombre}.`} />
+</BaseLayout>
+
+<style>
+  .grades {
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--fg);
+  }
+  .grades li {
+    padding-block: var(--space-3);
+    border-bottom: var(--border);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .grades li + li {
+    margin-top: 0;
+  }
+  .prose .section-title {
+    font-size: var(--step-3);
+  }
+  .prose .section-title + * {
+    margin-top: var(--space-5);
+  }
+  .prose * + .section-title {
+    margin-top: var(--space-8);
+  }
+  .others {
+    display: grid;
+    gap: 0 var(--space-6);
+    margin-top: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .others {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .others a {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-top: 1px solid #f4f1ea40;
+    text-decoration: none;
+  }
+  .others a:hover .others__name {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+  }
+  .others__title {
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-stone-light);
+  }
+  .others__name {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .others__programs {
+    margin-top: var(--space-6);
+  }
+</style>

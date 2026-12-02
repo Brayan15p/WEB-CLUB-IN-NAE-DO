@@ -149,6 +149,7 @@ const breadcrumb = {
         <p class="credentials__lede">
           El prestigio no se declara: se documenta. Estos son los registros que respaldan al club.
         </p>
+        <p class="more"><a href="/el-club/"><span class="arrow">Filosofía, historia y afiliaciones</span></a></p>
       </header>
       <dl class="credentials__list">
         {club.credenciales.map((c) => (
@@ -168,7 +169,7 @@ const breadcrumb = {
             Afiliaciones
             <Verificacion verificado={club.afiliaciones.verificado} fuente={club.afiliaciones.fuente} />
           </dt>
-          <dd><span class="credential__detail">{club.afiliaciones.valor.join(' · ')}</span></dd>
+          <dd><span class="credential__detail">{club.afiliaciones.valor.slice(0, 4).join(' · ')} y {club.afiliaciones.valor.length - 4} más</span></dd>
         </div>
       </dl>
     </div>
@@ -188,12 +189,13 @@ const breadcrumb = {
               {m.valor.titulo}
               <Verificacion verificado={m.verificado} fuente={m.fuente} />
             </p>
-            <h3 class="teacher__name">{m.valor.nombre}</h3>
-            <p class="teacher__grades">{m.valor.grados.join(' · ')}</p>
+            <h3 class="teacher__name"><a href={`/maestros/${m.valor.slug}/`}>{m.valor.nombre}</a></h3>
+            <p class="teacher__grades">{m.valor.grados.slice(0, 3).join(' · ')}</p>
             <p class="teacher__role muted">{m.valor.rol}</p>
           </li>
         ))}
       </ul>
+      <p class="more"><a href="/maestros/"><span class="arrow">Conoce a los maestros</span></a></p>
     </div>
   </section>
 
@@ -206,8 +208,8 @@ const breadcrumb = {
           La formación en IN NAE DO va más allá de la técnica.
         </p>
         <p>
-          Estructura Vital es el programa pedagógico propio del club, orientado al bienestar integral de la persona.
-          Lo creó el Sensei José Mauricio Rodríguez.
+          Incluye el estudio filosófico e histórico del Taekwondo y el Hapkido, dentro de Estructura Vital: el
+          pensum de formación física y mental propio del club, creado por el Sensei José Mauricio Rodríguez.
         </p>
         <p><a href="/estructura-vital/"><span class="arrow">Conocer Estructura Vital</span></a></p>
       </div>
@@ -498,6 +500,23 @@ const breadcrumb = {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent-text);
+  }
+  .teacher__name a {
+    text-decoration: none;
+  }
+  .teacher__name a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 3px;
+  }
+  .more {
+    margin-top: var(--space-6);
+    font-weight: 700;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
   }
   .teacher__name {
     margin-block: var(--space-2) var(--space-3);
