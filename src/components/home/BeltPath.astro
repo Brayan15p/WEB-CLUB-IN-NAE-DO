@@ -1,0 +1,132 @@
+---
+/**
+ * El camino del cinturón: la meta visible (SDT: competencia; Bandura: autoeficacia; PSYCHOLOGY §3).
+ * Etapas generales del Taekwondo, no la secuencia exacta del club (TODO(club): colores y tiempos propios).
+ */
+const etapas = [
+  {
+    cinta: 'blanco',
+    titulo: 'Cinturón blanco',
+    subtitulo: 'El primer día',
+    texto: 'Aprendes el saludo, las posturas y a moverte en el tatami. Nadie llega sabiendo.',
+  },
+  {
+    cinta: 'colores',
+    titulo: 'Cinturones de color',
+    subtitulo: 'Grados geup',
+    texto: 'Cada examen es una meta concreta: técnica, formas y combate controlado. El progreso se ve.',
+  },
+  {
+    cinta: 'negro',
+    titulo: 'Cinturón negro',
+    subtitulo: 'Poom y Dan',
+    texto: 'La certificación del arte. El club cuenta con maestros examinadores Poom/Dan de Kukkiwon.',
+  },
+  {
+    cinta: 'maestro',
+    titulo: 'Enseñar',
+    subtitulo: 'El camino continúa',
+    texto: 'Quien sabe, enseña. El equipo del club incluye un asistente de maestro (busabeom nim) que acompaña las clases.',
+  },
+];
+---
+<section class="section belt" aria-labelledby="belt-title">
+  <div class="container">
+    <header class="section-head belt__head">
+      <p class="eyebrow">El camino</p>
+      <h2 id="belt-title" class="section-title">Del blanco al negro, un paso a la vez</h2>
+      <p class="belt__lede">El cinturón no se regala ni se compra: se gana volviendo a clase.</p>
+    </header>
+    <ol class="belt__path" role="list">
+      {etapas.map((e, i) => (
+        <li class="belt__step reveal">
+          <span class={`belt__swatch belt__swatch--${e.cinta}`} aria-hidden="true"></span>
+          <span class="belt__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="belt__title">{e.titulo}</h3>
+          <p class="belt__sub">{e.subtitulo}</p>
+          <p class="belt__text">{e.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .belt__lede {
+    margin-top: var(--space-4);
+    max-width: 40ch;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+  .belt__path {
+    position: relative;
+    display: grid;
+    gap: var(--space-7);
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 60rem) {
+    .belt__path {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-5);
+    }
+    /* Línea metálica que une las etapas */
+    .belt__path::before {
+      content: '';
+      position: absolute;
+      top: 11px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--metal);
+    }
+  }
+  .belt__step {
+    position: relative;
+  }
+  .belt__swatch {
+    display: block;
+    width: 100%;
+    max-width: 9rem;
+    height: 24px;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 4px 10px -4px rgb(0 0 0 / 0.35);
+  }
+  .belt__swatch--blanco {
+    background: #fbfaf7;
+    border: 1px solid var(--color-line-strong);
+  }
+  .belt__swatch--colores {
+    background: linear-gradient(90deg, #f2c200 0 25%, #2e9a4a 25% 50%, var(--color-blue) 50% 75%, var(--color-red) 75%);
+  }
+  .belt__swatch--negro {
+    background: var(--color-ink);
+  }
+  .belt__swatch--maestro {
+    background: linear-gradient(90deg, var(--color-ink) 0 70%, var(--color-red) 70%);
+  }
+  .belt__n {
+    display: block;
+    margin-top: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 900;
+    color: var(--color-red);
+  }
+  .belt__title {
+    margin-top: var(--space-2);
+    font-size: var(--step-2);
+  }
+  .belt__sub {
+    margin-top: var(--space-1);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .belt__text {
+    margin-top: var(--space-3);
+    max-width: 30ch;
+  }
+</style>

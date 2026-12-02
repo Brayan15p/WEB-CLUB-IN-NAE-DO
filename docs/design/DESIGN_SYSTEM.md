@@ -131,3 +131,23 @@ El club pidió una estética **"metálica y liquid glass"**. Esto reemplaza la p
 - Las fotos están en `src/assets/fotos/`, sin EXIF, y se registran en `src/data/fotos.ts`.
 - Cada foto lleva `menores: boolean`. Las fotos con menores solo se renderizan cuando `CONSENTIMIENTO_MENORES = true`, es decir, cuando el club confirma por escrito la autorización de los acudientes. Para revisar el diseño en local: `FOTOS_REVISION=1 npm run build`.
 - Nunca se asocian nombres a fotos de menores. El texto alternativo describe la escena, no identifica a las personas.
+
+## 13. Inicio v2: arquitectura emocional aplicada (2026-12-02)
+
+Orden de secciones según la arquitectura emocional (PSYCHOLOGY §7):
+
+| # | Sección | Componente | Emoción | Principio |
+|---|---|---|---|---|
+| 1 | Hero con foto real y panel de vidrio | `index.astro` | Descubrimiento | Juicio en 50 ms (Lindgaard 2006) |
+| 2 | Franja de cifras verificables | `home/ProofBar` | Confianza | Evidencia antes que adjetivo |
+| 3 | Banda cinética 인내 · 도 | `home/Marquee` | Identidad | Único momento cinético; código de marca |
+| 4 | Significado del nombre | `index.astro` | Curiosidad | Brecha de información (Loewenstein) |
+| 5 | Programas tipo revista, una entrada por necesidad | `index.astro` | Identificación | Information scent (Pirolli & Card) |
+| 6 | El camino del cinturón | `home/BeltPath` | Aspiración | Autoeficacia y yo posible |
+| 7 | Rituales del dojang | `home/Rituals` | Pertenencia | Rituales (Hobson 2018) |
+| 8 | Mosaico Comunidad | `index.astro` | Pertenencia | Prueba social real |
+| 9 | Credenciales y maestros | `index.astro` | Admiración y confianza | Credibilidad (Fogg 2003) |
+| 10 | Lo que dice la investigación | `home/Evidence` | Confianza (padres) | Honestidad y E-E-A-T |
+| 11 | Estructura Vital, manifiesto y CTA | `index.astro`, `ContactCTA` | Acción | Regla pico-final |
+
+Movimiento: aparición al hacer scroll solo con CSS (`.reveal`, `animation-timeline: view()`) y sin JavaScript. Se desactiva con `prefers-reduced-motion`. La línea de corte diagonal (`.cut-top`) marca las transiciones de sección.

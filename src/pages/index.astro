@@ -6,12 +6,19 @@ import ContactCTA from '../components/ContactCTA.astro';
 import { club, enlaceContacto } from '../data/club';
 import mark from '../assets/brand/taegeuk-mark.png';
 import { fotos, primeraPublicable, publicable } from '../data/fotos';
+import ProofBar from '../components/home/ProofBar.astro';
+import Marquee from '../components/home/Marquee.astro';
+import BeltPath from '../components/home/BeltPath.astro';
+import Rituals from '../components/home/Rituals.astro';
+import Evidence from '../components/home/Evidence.astro';
 
 const programas = [
   {
     n: '01',
     disciplina: 'Taekwondo',
     titulo: 'Niños',
+    para: 'Busco algo bueno para mi hijo o hija',
+    foto: fotos.ninosDojang,
     texto: 'La base: coordinación, respeto y constancia. El progreso se ve, cinturón a cinturón.',
     href: '/taekwondo/#ninos',
   },
@@ -19,6 +26,8 @@ const programas = [
     n: '02',
     disciplina: 'Taekwondo',
     titulo: 'Jóvenes y adultos',
+    para: 'Quiero empezar, o volver',
+    foto: fotos.cinturonesNegros,
     texto: 'Técnica, formas (poomsae) y combate (kyorugi), para quien empieza y para quien vuelve.',
     href: '/taekwondo/#jovenes-y-adultos',
   },
@@ -26,6 +35,8 @@ const programas = [
     n: '03',
     disciplina: 'Taekwondo',
     titulo: 'Competencia',
+    para: 'Quiero competir',
+    foto: fotos.combate,
     texto: 'Preparación para torneos con un club afiliado a la Liga de Taekwondo de Bogotá.',
     href: '/taekwondo/#competencia',
   },
@@ -33,13 +44,15 @@ const programas = [
     n: '04',
     disciplina: 'Hapkido',
     titulo: 'Hapkido y defensa personal',
+    para: 'Quiero saber defenderme',
+    foto: fotos.ceremonia,
     texto: 'Luxaciones, proyecciones y control. Defensa personal que se apoya en la técnica, no en la fuerza.',
     href: '/hapkido/',
   },
 ];
 
 const heroFoto = primeraPublicable(fotos.certificados, fotos.cinturonesNegros);
-const galeria = [fotos.grupoDojang, fotos.ninosDojang, fotos.combate, fotos.ceremonia, fotos.grupoKms, fotos.gala].filter(publicable);
+const galeria = [fotos.grupoDojang, fotos.grupoKms, fotos.filaCinturones, fotos.gala, fotos.grupoComunidad, fotos.seminario].filter(publicable);
 const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
 
 const breadcrumb = {
@@ -101,6 +114,10 @@ const breadcrumb = {
     </div>
   </section>
 
+  <!-- 1b · PRUEBA + BANDA CINÉTICA ──────────────────────────── -->
+  <ProofBar />
+  <Marquee />
+
   <!-- 2 · SIGNIFICADO ───────────────────────────────────────── -->
   <section class="section meaning" aria-labelledby="meaning-title">
     <div class="container">
@@ -126,7 +143,7 @@ const breadcrumb = {
     </div>
   </section>
 
-  <!-- 3 · ENTRENAR ──────────────────────────────────────────── -->
+  <!-- 3 · ENTRENAR: formato revista, una entrada por necesidad ── -->
   <section id="entrenar" class="section programs" aria-labelledby="programs-title">
     <div class="container">
       <header class="section-head">
@@ -134,19 +151,34 @@ const breadcrumb = {
         <h2 id="programs-title" class="section-title">Elige por dónde empezar</h2>
       </header>
       <ol class="programs__list" role="list">
-        {programas.map((p) => {
+        {programas.map((p, i) => {
+          const foto = publicable(p.foto) ? p.foto : undefined;
           return (
-            <li class="program">
-              <span class="program__n" aria-hidden="true">{p.n}</span>
+            <li class:list={['program', 'reveal', { 'program--flip': i % 2 === 1 }]}>
+              {foto && (
+                <figure class="program__photo">
+                  <Picture
+                    src={foto.src}
+                    alt={foto.alt}
+                    formats={['avif', 'webp']}
+                    widths={[400, 700, 1000]}
+                    sizes="(max-width: 60rem) 100vw, 50vw"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
               <div class="program__body">
+                <p class="program__para">{p.para}</p>
+                <span class="program__n" aria-hidden="true">{p.n}</span>
                 <p class="program__disc">{p.disciplina}</p>
                 <h3 class="program__title">{p.titulo}</h3>
                 <p class="program__text">{p.texto}</p>
+                <a class="btn btn--ghost program__link" href={p.href}>
+                  <span class="arrow">Ver el programa</span>
+                  <span class="visually-hidden"> {p.disciplina}: {p.titulo}</span>
+                </a>
               </div>
-              <a class="program__link" href={p.href}>
-                <span class="arrow">Ver el programa</span>
-                <span class="visually-hidden"> sobre {p.disciplina} — {p.titulo}</span>
-              </a>
             </li>
           );
         })}
@@ -158,7 +190,13 @@ const breadcrumb = {
     </div>
   </section>
 
-  <!-- 3b · COMUNIDAD: fotos reales del club ─────────────────── -->
+  <!-- 3a · EL CAMINO DEL CINTURÓN ───────────────────────────── -->
+  <BeltPath />
+
+  <!-- 3b · RITUALES ──────────────────────────────────────────── -->
+  <Rituals />
+
+  <!-- 3c · COMUNIDAD: fotos reales del club ─────────────────── -->
   {galeria.length > 0 && (
     <section class="section community" aria-labelledby="community-title">
       <div class="container">
@@ -217,7 +255,7 @@ const breadcrumb = {
             Afiliaciones
             <Verificacion verificado={club.afiliaciones.verificado} fuente={club.afiliaciones.fuente} />
           </dt>
-          <dd><span class="credential__detail">{club.afiliaciones.valor.slice(0, 4).join(' · ')} y {club.afiliaciones.valor.length - 4} más</span></dd>
+          <dd><span class="credential__detail">{club.afiliaciones.valor.map((a) => a.split(' — ')[0]).filter((a) => ['Kukkiwon', 'Liga de Taekwondo de Bogotá D.C.', 'GTTF', 'CKWF'].includes(a)).join(' · ')} y {club.afiliaciones.valor.length - 4} más</span></dd>
         </div>
       </dl>
     </div>
@@ -246,6 +284,9 @@ const breadcrumb = {
       <p class="more"><a href="/maestros/"><span class="arrow">Conoce a los maestros</span></a></p>
     </div>
   </section>
+
+  <!-- 5b · CIENCIA HONESTA PARA PADRES ─────────────────────── -->
+  <Evidence />
 
   <!-- 6 · ESTRUCTURA VITAL ──────────────────────────────────── -->
   <section id="estructura-vital" class="section method" aria-labelledby="method-title">
@@ -541,33 +582,69 @@ const breadcrumb = {
     }
   }
 
-  /* ── Programas: lista editorial, no tarjetas ── */
+  /* ── Programas: formato revista con foto, alternando lados ── */
   .programs__list {
+    display: grid;
+    gap: var(--space-9);
     padding: 0;
     list-style: none;
-    border-top: 2px solid var(--fg);
   }
   .program {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--space-2) var(--space-5);
-    padding-block: var(--space-6);
-    border-bottom: var(--border);
+    gap: var(--space-5);
+    align-items: center;
   }
   @media (min-width: 60rem) {
     .program {
-      grid-template-columns: 6rem 1fr auto;
-      align-items: end;
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-8);
+    }
+    .program--flip .program__photo {
+      order: 2;
+    }
+    .program--flip {
+      grid-template-columns: 5fr 7fr;
     }
   }
+  .program__photo {
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    box-shadow: var(--glass-shadow);
+    aspect-ratio: 4 / 3;
+  }
+  .program__photo :global(picture),
+  .program__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-settle);
+  }
+  .program:hover .program__photo :global(img) {
+    transform: scale(1.03);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .program:hover .program__photo :global(img) {
+      transform: none;
+    }
+  }
+  .program__para {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-style: italic;
+    color: var(--fg-muted);
+  }
   .program__n {
+    display: block;
+    margin-top: var(--space-4);
     font-family: var(--font-display);
-    font-size: var(--step-3);
-    font-weight: 800;
-    line-height: 1;
+    font-size: var(--step-4);
+    font-weight: 900;
+    line-height: 0.9;
     color: var(--color-red);
   }
   .program__disc {
+    margin-top: var(--space-3);
     font-size: var(--step--1);
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -575,28 +652,18 @@ const breadcrumb = {
     color: var(--fg-muted);
   }
   .program__title {
-    font-size: var(--step-3);
+    margin-top: var(--space-1);
+    font-size: var(--step-4);
   }
   .program__text {
-    max-width: 44ch;
+    max-width: 40ch;
     margin-top: var(--space-3);
   }
   .program__link {
-    grid-column: 2;
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-min);
-    font-weight: 700;
-    color: var(--accent-text);
-    text-decoration: none;
-  }
-  @media (min-width: 60rem) {
-    .program__link {
-      grid-column: 3;
-    }
+    margin-top: var(--space-5);
   }
   .programs__todo {
-    margin-top: var(--space-5);
+    margin-top: var(--space-8);
     font-size: var(--step--1);
   }
 

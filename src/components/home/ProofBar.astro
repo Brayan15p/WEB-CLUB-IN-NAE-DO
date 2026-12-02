@@ -1,0 +1,88 @@
+---
+/**
+ * Franja de prueba: solo cifras que salen de los datos del club (src/data/club.ts), nunca adjetivos.
+ * Principio: "evidencia antes que adjetivo" (PSYCHOLOGY §4, BRAND §6).
+ */
+import { club } from '../../data/club';
+
+const maxDan = Math.max(
+  ...club.maestros.flatMap((m) => m.valor.grados.map((g) => Number.parseInt(g, 10)).filter(Number.isFinite)),
+);
+const anioPersoneria = club.credenciales.find((c) => c.valor.titulo.includes('Personería'))?.valor.fecha.slice(0, 4);
+const disciplinasRD = club.credenciales.filter((c) => c.valor.titulo.includes('Reconocimiento deportivo')).length;
+
+const cifras = [
+  { valor: `${maxDan}.º`, unidad: 'Dan', texto: 'máximo grado del equipo de maestros' },
+  { valor: String(disciplinasRD), unidad: 'disciplinas', texto: 'con reconocimiento deportivo del IDRD' },
+  { valor: String(club.afiliaciones.valor.length), unidad: 'afiliaciones', texto: 'nacionales e internacionales, entre ellas Kukkiwon' },
+  { valor: anioPersoneria ?? '', unidad: '', texto: 'año de la personería jurídica del club' },
+];
+---
+<section class="proof" aria-label="El club en cifras">
+  <div class="container">
+    <dl class="proof__list">
+      {cifras.map((c) => (
+        <div class="proof__item">
+          <dt class="visually-hidden">{c.texto}</dt>
+          <dd>
+            <span class="proof__value metal-text">{c.valor}</span>
+            {c.unidad && <span class="proof__unit">{c.unidad}</span>}
+            <span class="proof__text">{c.texto}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .proof {
+    position: relative;
+    background: var(--color-ink);
+    color: var(--color-dobok);
+    padding-block: var(--space-7);
+  }
+  .proof::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--metal);
+  }
+  .proof__list {
+    display: grid;
+    gap: var(--space-6) var(--space-5);
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 60rem) {
+    .proof__list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .proof__item + .proof__item {
+      border-inline-start: 1px solid #f4f1ea26;
+      padding-inline-start: var(--space-5);
+    }
+  }
+  .proof__item dd {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .proof__value {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 900;
+    line-height: 0.9;
+  }
+  .proof__unit {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .proof__text {
+    max-width: 24ch;
+    font-size: var(--step--1);
+    color: var(--color-stone-light);
+  }
+</style>

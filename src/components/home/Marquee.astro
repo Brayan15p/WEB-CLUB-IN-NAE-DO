@@ -1,0 +1,76 @@
+---
+/**
+ * Único momento de tipografía cinética del sitio (DESIGN_SYSTEM §8; MASTER §12 "una sola vez").
+ * Decorativo: las palabras ya están en el contenido, por eso aria-hidden. Se detiene con
+ * prefers-reduced-motion y al pasar el cursor.
+ */
+const palabras = [
+  { ko: '인내', es: 'Perseverancia' },
+  { ko: '도', es: 'Camino' },
+  { ko: '태권도', es: 'Taekwondo' },
+  { ko: '합기도', es: 'Hapkido' },
+  { ko: '예의', es: 'Cortesía' },
+];
+const secuencia = [...palabras, ...palabras];
+---
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {secuencia.map((p) => (
+      <span class="marquee__item">
+        <span lang="ko" class="marquee__ko">{p.ko}</span>
+        <span class="marquee__es">{p.es}</span>
+        <span class="marquee__dot">●</span>
+      </span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--color-line);
+    background: var(--color-dobok);
+    padding-block: var(--space-4);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    gap: var(--space-6);
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+  .marquee__item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    white-space: nowrap;
+  }
+  .marquee__ko {
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--color-red);
+  }
+  .marquee__es {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .marquee__dot {
+    font-size: var(--step--1);
+    color: var(--color-blue);
+  }
+</style>
