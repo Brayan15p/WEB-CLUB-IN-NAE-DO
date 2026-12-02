@@ -1,4 +1,4 @@
-# Calidad automática en cada PR y en main (BUILD_PLAN paso 8).
+# Calidad automática en cada PR y en las ramas main, qa y dev (BUILD_PLAN paso 8; GIT_WORKFLOW.md).
 # 1) Tipos + build  2) Playwright: accesibilidad (axe WCAG 2.2 AA), SEO, enlaces, interacción
 # 3) Lighthouse CI con presupuestos de rendimiento. Los reportes quedan como artefactos privados.
 name: Calidad
@@ -6,7 +6,7 @@ name: Calidad
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, qa, dev]
 
 permissions:
   contents: read

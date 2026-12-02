@@ -46,6 +46,8 @@ Fase 0 (investigación) terminada. El club autorizó empezar la construcción el
 - **Analítica:** sin cookies.
 
 ## Flujo de trabajo
+- Ramas: `feat/*` → PR a `dev` (integración) → PR a `qa` (validación del club) → PR a `main` (producción). Nunca commits directos a esas tres. Detalle en `docs/engineering/GIT_WORKFLOW.md`.
+- Commits con Conventional Commits en español. SemVer y `CHANGELOG.md` en cada release a `main`.
 - Cada cambio de UI se revisa con `docs/QUALITY_CHECKLIST.md`, secciones A–F.
 - Las URLs van en español. Antes del lanzamiento hay que mantener el mapa de redirecciones 301 desde innaedo.com.
 - No metas en el repo ningún dato personal real ni secretos.
