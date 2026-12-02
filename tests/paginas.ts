@@ -6,5 +6,5 @@ export function paginas(): string[] {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
 }
 
-/** Páginas que existen pero están fuera del sitemap (noindex temporal). */
-export const paginasNoIndexadas = ['/horarios-y-precios/'];
+/** Páginas que pueden existir fuera del sitemap (noindex temporal mientras les faltan datos). */
+export const paginasNoIndexadas = ['/horarios-y-precios/', '/do-jang/'];

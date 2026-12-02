@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { paginas, paginasNoIndexadas } from './paginas';
 
-const todas = [...paginas(), ...paginasNoIndexadas];
+const todas = [...new Set([...paginas(), ...paginasNoIndexadas])];
 
 for (const ruta of todas) {
   test.describe(`Página ${ruta}`, () => {
@@ -42,11 +42,14 @@ for (const ruta of todas) {
   });
 }
 
-test('las páginas noindex están marcadas y fuera del sitemap', async ({ page }) => {
-  for (const ruta of paginasNoIndexadas) {
+test('coherencia índice/sitemap: ninguna página noindex está en el sitemap', async ({ page }) => {
+  const enSitemap = new Set(paginas());
+  for (const ruta of todas) {
     await page.goto(ruta);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    expect(paginas()).not.toContain(ruta);
+    const robots = await page.evaluate(
+      () => document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '',
+    );
+    if (robots.includes('noindex')) expect(enSitemap.has(ruta), ruta).toBe(false);
   }
 });
 

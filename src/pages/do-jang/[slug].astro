@@ -1,0 +1,165 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { club } from '../../data/club';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import { piezas, minutosLectura, formatoFecha } from '../../lib/dojang';
+
+export const getStaticPaths = (async () =>
+  (await piezas()).map((p) => ({ params: { slug: p.id }, props: { pieza: p } }))) satisfies GetStaticPaths;
+
+const { pieza } = Astro.props;
+const { Content } = await render(pieza);
+const d = pieza.data;
+const url = new URL(`/do-jang/${pieza.id}/`, club.url).href;
+const crumbs = [
+  { href: '/do-jang/', label: 'DO JANG' },
+  { href: `/do-jang/${pieza.id}/`, label: d.titulo },
+];
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.titulo,
+  description: d.bajada,
+  inLanguage: 'es-CO',
+  datePublished: d.fecha.toISOString(),
+  dateModified: (d.actualizado ?? d.fecha).toISOString(),
+  author: { '@type': 'Organization', name: d.autor, url: club.url },
+  publisher: { '@id': `${club.url}/#club` },
+  mainEntityOfPage: url,
+  articleSection: d.categoria,
+  citation: d.fuentes.map((f) => f.url ?? f.titulo),
+};
+---
+<BaseLayout title={d.titulo} description={d.bajada} jsonLd={[breadcrumbJsonLd(crumbs), article]} noindex={d.borrador}>
+  <article class="article">
+    <header class="container article__head">
+      <nav aria-label="Migas de pan" class="crumbs">
+        <a href="/">Inicio</a> / <a href="/do-jang/">DO JANG</a>
+      </nav>
+      {d.borrador && (
+        <p class="draft" role="note">Borrador en revisión por los maestros. No está publicado.</p>
+      )}
+      <p class="article__cat">{d.categoria}</p>
+      <h1 class="article__title">{d.titulo}</h1>
+      <p class="article__lede">{d.bajada}</p>
+      <p class="article__meta">
+        Por {d.autor}
+        {d.revisadoPor && <> · Revisado por {d.revisadoPor}</>}
+        {' · '}<time datetime={d.fecha.toISOString()}>{formatoFecha.format(d.fecha)}</time>
+        {' · '}{minutosLectura(pieza.body ?? '')} min de lectura
+      </p>
+    </header>
+    <div class="container">
+      <div class="prose article__body">
+        <Content />
+      </div>
+      <aside class="sources" aria-labelledby="fuentes">
+        <h2 id="fuentes">Fuentes</h2>
+        <ol>
+          {d.fuentes.map((f) => (
+            <li>{f.url ? <a href={f.url} rel="noopener">{f.titulo}</a> : f.titulo}</li>
+          ))}
+        </ol>
+        <p class="muted"><a href="/do-jang/politica-editorial/">Cómo escribimos y verificamos</a></p>
+      </aside>
+    </div>
+  </article>
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .article__head {
+    padding-block: var(--space-6) var(--space-7);
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+  .crumbs {
+    margin-bottom: var(--space-6);
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+  .crumbs a {
+    display: inline-block;
+    padding-block: 0.6rem;
+  }
+  .draft {
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px dashed var(--color-red-text);
+    color: var(--color-red-text);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .article__cat {
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .article__title {
+    margin-block: var(--space-3) var(--space-5);
+    font-size: var(--step-4);
+    text-transform: none;
+    line-height: 0.98;
+  }
+  .article__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+  .article__meta {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: var(--border);
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+  .article__body {
+    max-width: 44rem;
+    margin-inline: auto;
+    font-size: var(--step-0);
+    line-height: 1.65;
+  }
+  .article__body :global(h2) {
+    margin-top: var(--space-8);
+    font-size: var(--step-3);
+  }
+  .article__body :global(h3) {
+    margin-top: var(--space-6);
+    font-size: var(--step-2);
+  }
+  .article__body :global(ol),
+  .article__body :global(ul) {
+    padding-inline-start: 1.3em;
+  }
+  .article__body :global(li + li) {
+    margin-top: var(--space-2);
+  }
+  .article__body :global(strong) {
+    font-weight: 700;
+  }
+  .sources {
+    max-width: 44rem;
+    margin: var(--space-8) auto var(--space-9);
+    padding-top: var(--space-5);
+    border-top: 2px solid var(--fg);
+    font-size: var(--step--1);
+  }
+  .sources h2 {
+    margin-bottom: var(--space-3);
+    font-size: var(--step-1);
+  }
+  .sources ol {
+    padding-inline-start: 1.3em;
+  }
+  .sources li + li {
+    margin-top: var(--space-2);
+  }
+  .sources a {
+    word-break: break-word;
+  }
+</style>

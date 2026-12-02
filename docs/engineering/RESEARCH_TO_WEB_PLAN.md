@@ -83,7 +83,7 @@ flowchart LR
 | Fichas de maestro con foto | ⏳ fotos | 3 |
 | Archivo histórico interactivo (referente: FC Porto Memorial) | ⏳ archivo | 3 |
 | Calendario de eventos con RSVP (referente: Strava) | ⏳ eventos | 2 |
-| Revista editorial con taxonomía (referente: Patagonia Stories) | 🔨 | 1 |
+| Revista editorial con taxonomía (referente: Patagonia Stories) | ✅ | — |
 | Documental por temporada (referente: Salomon) | ⏳ | 3 |
 | Objeto 3D (cinturón 360°) | ❌ Experimento de bajo valor y alto costo en móvil | — |
 
@@ -93,19 +93,19 @@ flowchart LR
 |---|---|---|
 | Arquitectura de URLs en español, títulos y descripciones únicos | ✅ | — |
 | JSON-LD: SportsClub, Person, BreadcrumbList, FAQPage, ItemList | ✅ | — |
-| JSON-LD: Article (DO JANG) y Event (eventos) | 🔨 Article / ⏳ Event | 1 / 2 |
+| JSON-LD: Article (DO JANG) y Event (eventos) | ✅ Article / ⏳ Event | — / 2 |
 | `openingHoursSpecification` | ⏳ horarios | 2 |
-| Redirecciones 301 desde innaedo.com | 🔨 | 1 |
+| Redirecciones 301 desde innaedo.com | ✅ `vercel.json` + prueba | — |
 | Sitemap y robots con política de bots de IA | ✅ | — |
-| Topic clusters del DO JANG | 🔨 | 1 (3 piezas fundacionales) |
-| RSS del DO JANG | 🔨 | 1 |
+| Topic clusters del DO JANG | 🟡 3 borradores | 1 |
+| RSS del DO JANG | ✅ | — |
 | `llms.txt` (experimental, bajo costo) | 🔨 | 1 |
 | Google Business Profile, Bing Places, Apple Business Connect | ⏳ cuenta del club | Lanzamiento |
 | Search Console y Bing Webmaster (AI Performance) | ⏳ cuenta del club | Lanzamiento |
 | Mismo nombre en todas partes (hoy Bing dice "Club Innaedo de Taekwondo") | ⏳ decisión del nombre | Lanzamiento |
 | Reseñas reales enlazadas | ⏳ GBP | 2 |
 | Backlinks: Liga, IDRD, Kukkiwon, colegios, juntas de acción comunal, prensa | ⏳ relaciones | 4 |
-| Guía citable "Artes marciales y niños: lo que dice la evidencia" | 🔨 (borrador DO JANG) | 1 |
+| Guía citable "Artes marciales y niños: lo que dice la evidencia" | 🟡 borrador | 1 (revisión) |
 | Prueba mensual en asistentes de IA | ⏳ después del lanzamiento | 4 |
 
 ### 3.5 Ingeniería y calidad (`TECHNICAL_ARCHITECTURE.md`, `QUALITY_CHECKLIST.md`)
