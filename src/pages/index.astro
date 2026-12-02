@@ -53,6 +53,10 @@ const programas = [
 
 const heroFoto = primeraPublicable(fotos.certificados, fotos.cinturonesNegros);
 const galeria = [fotos.grupoDojang, fotos.grupoKms, fotos.filaCinturones, fotos.gala, fotos.grupoComunidad, fotos.seminario].filter(publicable);
+// Afiliaciones más reconocibles, por su nombre corto (antes de " — ").
+const afiliacionesClave = club.afiliaciones.valor
+  .map((a) => a.split(' — ')[0] ?? a)
+  .filter((a) => ['Kukkiwon', 'Liga de Taekwondo de Bogotá D.C.', 'GTTF', 'CKWF'].includes(a));
 const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
 
 const breadcrumb = {
@@ -255,7 +259,7 @@ const breadcrumb = {
             Afiliaciones
             <Verificacion verificado={club.afiliaciones.verificado} fuente={club.afiliaciones.fuente} />
           </dt>
-          <dd><span class="credential__detail">{club.afiliaciones.valor.map((a) => a.split(' — ')[0]).filter((a) => ['Kukkiwon', 'Liga de Taekwondo de Bogotá D.C.', 'GTTF', 'CKWF'].includes(a)).join(' · ')} y {club.afiliaciones.valor.length - 4} más</span></dd>
+          <dd><span class="credential__detail">{afiliacionesClave.join(' · ')} y {club.afiliaciones.valor.length - afiliacionesClave.length} más</span></dd>
         </div>
       </dl>
     </div>
