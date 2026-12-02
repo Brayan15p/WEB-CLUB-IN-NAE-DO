@@ -179,7 +179,7 @@ const breadcrumb = {
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption class="glass glass--dark">{f.pie}</figcaption>
+                <figcaption>{f.pie}</figcaption>
               </figure>
             </li>
           ))}
@@ -469,7 +469,13 @@ const breadcrumb = {
       transform: none;
     }
   }
+  /* Leyendas: vidrio "sin desenfoque" (tinta translúcida + brillo). 6 backdrop-filter en una vista
+     eran el mayor costo de render del inicio en móviles lentos (DESIGN_SYSTEM §11: máx. ~4 por vista). */
   .mosaic figcaption {
+    border: 1px solid var(--glass-dark-border);
+    background: rgb(28 25 26 / 0.72);
+    color: #fff;
+    box-shadow: var(--glass-specular);
     position: absolute;
     left: var(--space-3);
     bottom: var(--space-3);

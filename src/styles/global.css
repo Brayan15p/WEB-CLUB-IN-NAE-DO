@@ -66,7 +66,9 @@
     text-transform: uppercase;
     text-wrap: balance;
   }
-  p {
+  /* text-wrap: pretty es costoso en layout (Chrome): solo en bajadas y citas, no en todo párrafo. */
+  .lead,
+  .prose > p:first-of-type {
     text-wrap: pretty;
   }
   a {

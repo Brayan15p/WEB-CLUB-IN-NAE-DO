@@ -9,7 +9,7 @@
         "http://localhost/clase-de-prueba/",
         "http://localhost/el-club/"
       ],
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--no-sandbox --headless=new"
       }
