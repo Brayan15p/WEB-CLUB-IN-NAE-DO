@@ -1,0 +1,26 @@
+---
+import { legal } from '../data/legal';
+const formato = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const mostrarBorrador = !legal.revisadoPorAbogado && (import.meta.env.DEV || import.meta.env.PUBLIC_REVIEW === '1');
+---
+<p class="legal-meta">
+  Versión {legal.version}
+  {legal.vigencia && <> · Vigente desde el <time datetime={legal.vigencia}>{formato.format(new Date(legal.vigencia))}</time></>}
+</p>
+{mostrarBorrador && (
+  <p class="legal-draft" role="note">Borrador para revisión jurídica. No publicar sin revisión de un abogado.</p>
+)}
+<style>
+  .legal-meta {
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+  .legal-draft {
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px dashed var(--color-red-text);
+    color: var(--color-red-text);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+</style>

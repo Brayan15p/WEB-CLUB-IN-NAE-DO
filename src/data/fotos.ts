@@ -21,11 +21,12 @@ import grupoComunidad from '../assets/fotos/grupo-familias.jpg';
 import combate from '../assets/fotos/combate-entrenamiento.jpg';
 
 /**
- * TODO(club): poner en `true` SOLO cuando el club confirme por escrito que tiene la autorización de
- * los acudientes de todos los menores que aparecen en estas fotos.
- * Para revisión local del diseño: `FOTOS_REVISION=1 npm run build` (no usar para publicar).
+ * Autorización de los acudientes de los menores que aparecen en estas fotos: CONFIRMADA por la
+ * dirección del club el 2026-12-02. El club conserva la prueba de cada autorización (Decreto 1377/2013,
+ * art. 8). Si una familia revoca su autorización, retirar la foto afectada (no basta con apagar esto).
+ * Para fotos nuevas: confirmar la autorización antes de agregarlas al registro.
  */
-export const CONSENTIMIENTO_MENORES = false;
+export const CONSENTIMIENTO_MENORES = true;
 
 const REVISION_LOCAL = typeof process !== 'undefined' && process.env['FOTOS_REVISION'] === '1';
 

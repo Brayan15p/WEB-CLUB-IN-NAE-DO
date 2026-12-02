@@ -69,7 +69,10 @@ const year = new Date().getFullYear();
 
   <div class="container site-footer__legal">
     <p>© {year} {club.nombreLegal} · NIT {club.nit.valor}</p>
-    <p class="muted">Política de tratamiento de datos: en preparación (BUILD_PLAN paso 7).</p>
+    <p class="site-footer__links">
+      <a href="/tratamiento-de-datos/">Tratamiento de datos</a>
+      <a href="/privacidad/">Aviso de privacidad</a>
+    </p>
   </div>
 </footer>
 
@@ -126,6 +129,15 @@ const year = new Date().getFullYear();
     list-style: none;
   }
   .site-footer__list a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+  .site-footer__links a {
     display: inline-block;
     padding-block: 0.35rem;
   }

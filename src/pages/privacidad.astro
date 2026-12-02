@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LegalNote from '../components/LegalNote.astro';
+import { club, direccionCompleta } from '../data/club';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+const crumbs = [{ href: '/privacidad/', label: 'Aviso de privacidad' }];
+const { contacto } = club;
+---
+<BaseLayout
+  title="Aviso de privacidad"
+  description="Aviso de privacidad del Club IN NAE DO: quién trata tus datos, para qué, tus derechos y dónde consultar la política completa."
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader
+    eyebrow="Legal"
+    title="Aviso de privacidad"
+    lede="La versión corta: quién trata tus datos, para qué y cuáles son tus derechos."
+    crumbs={crumbs}
+  />
+  <section class="section">
+    <div class="container prose legal">
+      <LegalNote />
+      <h2>Responsable</h2>
+      <p>
+        {club.nombreLegal}, NIT {club.nit.valor}, con domicilio en {direccionCompleta}. Correo
+        {' '}<a href={`mailto:${contacto.email}`}>{contacto.email}</a>, teléfono
+        {' '}<a href={`tel:${contacto.telefonoE164}`}>{contacto.telefono}</a>.
+      </p>
+      <h2>Para qué usamos tus datos</h2>
+      <p>
+        Para responder tus consultas, agendar clases, gestionar inscripciones, exámenes y certificaciones, velar
+        por la seguridad durante la práctica, informarte sobre el club y, con autorización, publicar imágenes de
+        sus actividades.
+      </p>
+      <h2>Datos sensibles y de menores</h2>
+      <p>
+        No estás obligado a entregar datos sensibles, como los de salud. Los datos de niños, niñas y adolescentes
+        se tratan con autorización de su acudiente y respetando su interés superior.
+      </p>
+      <h2>Tus derechos</h2>
+      <p>
+        Conocer, actualizar, rectificar y suprimir tus datos, revocar la autorización, pedir prueba de ella, saber
+        cómo se usan y quejarte ante la Superintendencia de Industria y Comercio (Ley 1581 de 2012, art. 8).
+      </p>
+      <h2>Política completa</h2>
+      <p>
+        Lee la <a href="/tratamiento-de-datos/">política de tratamiento de datos personales</a>. Allí está el
+        procedimiento para consultas y reclamos.
+      </p>
+      <h2>Cookies</h2>
+      <p>Este sitio no usa cookies de analítica ni de publicidad.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal h2 {
+    margin-top: var(--space-7);
+    font-size: var(--step-2);
+  }
+</style>
