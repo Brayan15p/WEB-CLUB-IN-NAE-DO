@@ -25,6 +25,7 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     <a href="/" class="site-header__brand" aria-label="IN NAE DO — inicio">
       <Logo height={56} />
     </a>
+    <span class="site-header__progress" aria-hidden="true"></span>
 
     <nav aria-label="Principal" class="site-nav">
       <ul class="site-nav__list" role="list">
@@ -76,7 +77,9 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
 </script>
 
 <style>
-  /* Cápsula de vidrio flotante (DESIGN_SYSTEM §11) */
+  /* Cápsula de vidrio de tinta con filo de metal (DESIGN_SYSTEM §11 y §15).
+     Antes era vidrio claro: sobre fotos oscuras se veía gris lechoso. La tinta al 78 % o más mantiene
+     el texto blanco en AA sobre cualquier fondo, y el logo va en su propia placa de papel. */
   .site-header {
     position: sticky;
     top: 0;
@@ -90,41 +93,102 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     align-items: center;
     gap: var(--space-5);
     height: 100%;
-    padding-inline: var(--space-4) var(--space-3);
+    padding-inline: var(--space-2) var(--space-3);
     pointer-events: auto;
     position: relative;
     isolation: isolate;
+    color: #fff;
+    --focus-ring: #fff;
   }
   /* El vidrio va en un pseudo-elemento: si estuviera en el contenedor, su backdrop-filter
      se convertiría en el bloque contenedor del panel móvil (position: fixed) y lo pintaría mal. */
-  .site-header__inner::before {
+  .site-header__inner::before,
+  .site-header__inner::after {
     content: '';
     position: absolute;
     inset: 0;
-    z-index: -1;
-    border: 1px solid var(--glass-light-border);
     border-radius: var(--radius-glass);
-    background: var(--glass-light-bg);
-    box-shadow: var(--glass-specular), var(--glass-shadow);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
+  }
+  .site-header__inner::before {
+    z-index: -2;
+    background:
+      radial-gradient(120% 140% at 12% -40%, rgb(255 255 255 / 0.16), transparent 55%),
+      linear-gradient(180deg, rgb(46 41 42 / 0.8), rgb(18 15 16 / 0.86));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      inset 0 -1px 0 rgb(0 0 0 / 0.4),
+      0 18px 40px -18px rgb(0 0 0 / 0.65),
+      0 2px 6px -2px rgb(0 0 0 / 0.3);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+  }
+  /* Filo de metal: plata que termina en el rojo y el azul del taegeuk del logo. */
+  .site-header__inner::after {
+    z-index: -1;
+    padding: 1px;
+    background: linear-gradient(100deg, #ffffff 0%, #9aa1ab 18%, #f2f4f7 34%, #6f7680 55%, var(--color-red) 80%, var(--color-blue) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0.85;
+    pointer-events: none;
   }
   @media (prefers-reduced-transparency: reduce) {
     .site-header__inner::before {
-      background: var(--color-dobok);
+      background: var(--color-ink);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .site-header__inner::before {
-      background: rgb(250 248 244 / 0.96);
+      background: rgb(28 25 26 / 0.97);
     }
   }
+  /* Progreso de lectura: una línea roja que avanza hacia el azul mientras bajas. */
+  .site-header__progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header__progress {
+        display: block;
+        position: absolute;
+        inset: auto var(--space-5) 0;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, var(--color-red), #ff5a61 50%, #5b7fd6);
+        transform-origin: 0 50%;
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: progreso;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+  @keyframes progreso {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  /* Placa de papel para el logo: su tinta oscura necesita fondo claro (no se modifica el logo). */
   .site-header__brand {
     display: block;
     flex-shrink: 0;
     margin-inline-end: auto;
+    padding: 4px 10px;
+    border-radius: 15px;
+    background: linear-gradient(165deg, #ffffff 0%, #f6f3ee 55%, #e4e0d9 100%);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgb(0 0 0 / 0.12),
+      0 0 0 1px rgb(255 255 255 / 0.35),
+      0 8px 18px -8px rgb(0 0 0 / 0.7);
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  .site-header__brand:hover {
+    transform: translateY(-1px);
   }
   .site-header__brand :global(img) {
     height: 50px;
@@ -147,13 +211,30 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     text-transform: uppercase;
     text-decoration: none;
   }
-  .site-nav a[aria-current='page'] {
-    box-shadow: inset 0 -3px 0 var(--color-red);
+  .site-nav a {
+    position: relative;
+    color: #f4f1ea;
   }
-  .site-nav a:hover {
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
+  /* Subrayado de acero que se desliza; el rojo marca la página actual. */
+  .site-nav a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.55rem;
+    height: 2px;
+    background: var(--metal-on-dark);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  .site-nav a:hover::after {
+    transform: scaleX(1);
+  }
+  .site-nav a[aria-current='page'] {
+    color: #fff;
+  }
+  .site-nav a[aria-current='page']::after {
+    background: #ff3b44;
+    transform: scaleX(1);
   }
 
   /* Móvil */
@@ -187,8 +268,11 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
+    .site-header__brand {
+      padding: 3px 7px;
+    }
     .site-header__brand :global(img) {
-      height: 44px;
+      height: 42px;
     }
   }
   @media (max-width: 19rem) {

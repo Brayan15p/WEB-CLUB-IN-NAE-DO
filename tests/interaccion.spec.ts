@@ -68,3 +68,34 @@ test('el botón de clase de prueba se ve en el encabezado sin abrir el menú (ta
   const desborde = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(desborde).toBe(false);
 });
+
+test('scroll: las animaciones ligadas al scroll están vivas (y el minificador no las rompió)', async ({ page }) => {
+  await page.goto('/');
+  const timelines = await page.evaluate(() => {
+    const tipo = (sel: string) =>
+      document.querySelector(sel)?.getAnimations().map((a) => a.timeline?.constructor.name) ?? [];
+    return {
+      katana: tipo('.katana__hoja'),
+      tinta: tipo('.tinta__trazo'),
+      progreso: tipo('.site-header__progress'),
+      seccion: tipo('.section-head'),
+    };
+  });
+  expect(timelines.katana).toContain('ViewTimeline');
+  expect(timelines.tinta).toContain('ViewTimeline');
+  expect(timelines.progreso).toContain('ScrollTimeline');
+  expect(timelines.seccion).toContain('ViewTimeline');
+});
+
+test('scroll con movimiento reducido: todo se ve completo y quieto', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:4321/');
+  const activas = await page.evaluate(() =>
+    ['.katana__hoja', '.tinta__trazo', '.section-head', '.revela-3d', '.revela-corte'].flatMap(
+      (sel) => [...document.querySelectorAll(sel)].flatMap((el) => el.getAnimations()),
+    ).length,
+  );
+  expect(activas).toBe(0);
+  await ctx.close();
+});

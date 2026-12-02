@@ -114,8 +114,9 @@ El club pidió una estética **"metálica y liquid glass"**. Esto reemplaza la p
 
 | Elemento | Dónde se usa | Dónde no se usa |
 |---|---|---|
-| **Vidrio claro** (`.glass`) | Header flotante en cápsula | Bloques de texto largo |
-| **Vidrio oscuro** (`.glass--dark`) | Paneles sobre fotos (hero), pies de foto, menú móvil, botón `.btn--glass` | Fondos lisos, donde el vidrio no aporta nada |
+| **Vidrio de tinta con filo de metal** | Header flotante en cápsula (desde §15; antes era vidrio claro). El logo va en su propia placa de papel | Bloques de texto largo |
+| **Vidrio claro** (`.glass`) | Paneles puntuales sobre fondo claro | Header (sobre fotos oscuras se veía gris lechoso, §15); bloques de texto largo |
+| **Vidrio oscuro** (`.glass--dark`) | Paneles sobre fotos (hero), menú móvil, botón `.btn--glass`. Los pies de foto pasaron a la `.placa` (§15) | Fondos lisos, donde el vidrio no aporta nada |
 | **Rojo líquido** (`--red-liquid`) | Botón principal (y el sello sobre la foto de la portada) | Superficies grandes; sellos sobre fondo liso, porque parecerían botones (§14) |
 | **Metal** (`--metal`, `--metal-on-dark`, `.metal-text`, `.metal-line`) | Líneas de acento, anillos de los sellos, detalles en secciones de tinta | Texto de lectura |
 
@@ -165,3 +166,24 @@ Revisión con capturas a 360, 390 y 1440 px de ancho. Cada cambio responde a un 
 | En escritorio, "Por qué nos llamamos así" dejaba media pantalla vacía | La ecuación ocupa la columna ancha y la explicación va a la derecha, con filete rojo. El "=" viaja junto al resultado al bajar de línea | Equilibrio visual; brecha de curiosidad |
 
 Lección: un elemento decorativo con forma de control (pastilla con sombra o barra con tirador) se lee como control. Antes de aprobar un adorno, hay que preguntarse si alguien intentaría tocarlo.
+
+## 15. Tercera ronda (2026-12-02): metal, tinta, katana y scroll
+
+Pedido del club: "se ve barato", más metal y vidrio con color, pies de foto más bonitos, que la web se descubra con el scroll, objetos en 3D que se muevan y algo de samurái.
+
+| Problema o pedido | Solución | Por qué así |
+|---|---|---|
+| El header de vidrio claro se veía gris lechoso sobre las fotos oscuras | Cápsula de **vidrio de tinta** (78–86 %) con filo de metal que termina en el rojo y el azul del taegeuk. El logo va en una **placa de papel** con brillo (no se modifica el logo). El subrayado de navegación es de acero y rojo en la página actual | Contraste AA con texto blanco sobre cualquier fondo. El logo tiene tinta oscura y necesita fondo claro |
+| Pies de foto en cápsula, poco cuidados | **Placa** (`.placa`): tinta casi opaca, filete rojo a la izquierda, filo de metal arriba, corte diagonal a la derecha, serif itálica y número de acero (01, 02…) en el mosaico | Ficha de museo: lo editorial se lee como archivo, no como botón |
+| "Que la web se vaya descubriendo con el scroll" | Títulos que suben, fotos de programas que entran con el **corte diagonal**, mosaico que se **endereza en 3D**, barra de progreso roja→azul en el header, foto de portada que se acerca al salir | Solo CSS (scroll-driven animations), 0 KB de JS. Nunca sobre la imagen LCP |
+| "Objetos en 3D que se muevan" | **La katana del logo** (`Katana`): sale de la empuñadura, gira de canto a plano en perspectiva y la recorre un destello de acero. Geometría calculada: curvatura (sori), punta (kissaki), línea de temple (hamon) y trenzado del mango como en el logo | 3D con `perspective` de CSS, sin WebGL ni librerías (CLAUDE.md #6: sin 3D en el camino crítico) |
+| "Meter samuráis" | **Tinta y sol rojo** (`TintaSol`): 인내도 a pincel, en vertical como un rollo colgante, sobre un sol rojo de borde de tinta que sube mientras la tinta "se pinta" de arriba abajo | Ver la nota de abajo |
+
+**Nota sobre los samuráis.** Las ilustraciones de referencia que envió el club **no se usan**:
+1. **Derechos.** Son obras de terceros: una lleva la firma de su autor y la otra circula como ilustración de stock. Publicarlas sin licencia es un riesgo legal, y el manifiesto Anti-Slop prohíbe imágenes de stock.
+2. **Coherencia.** El samurái es japonés y el club enseña artes coreanas. Lo que sí es del club es la **katana del logo** y el **trazo de pincel del taegeuk**: el sitio toma su lenguaje samurái de ahí y lo escribe en coreano.
+3. **Si el club quiere una figura de guerrero**, la ruta correcta es encargar una ilustración original. Puede ser un guerrero *hwarang* (la tradición guerrera coreana) o los propios maestros en tinta a partir de fotos reales, con cesión de derechos por escrito.
+
+**Créditos.** La caligrafía de `TintaSol` son los contornos de tres sílabas de *Nanum Brush Script* (© 2010 NHN Corporation, diseño de Sandoll Communications), con licencia SIL Open Font License 1.1. Se convirtieron a trazados SVG: no se descarga ninguna fuente.
+
+**Lección técnica.** El minificador de CSS une `animation` con `animation-timeline` en un solo shorthand, y Chrome lo descarta: **ninguna animación con scroll funcionaba**, incluido el `.reveal` anterior. Ahora se escriben con propiedades largas (`animation-name`, `animation-timeline`…), y una prueba (`tests/interaccion.spec.ts`) verifica que las líneas de tiempo existen y que con movimiento reducido no hay ninguna.

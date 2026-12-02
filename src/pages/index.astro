@@ -6,6 +6,8 @@ import ContactCTA from '../components/ContactCTA.astro';
 import { club, enlaceContacto } from '../data/club';
 import { fotos, primeraPublicable, publicable } from '../data/fotos';
 import ProofBar from '../components/home/ProofBar.astro';
+import Katana from '../components/Katana.astro';
+import TintaSol from '../components/TintaSol.astro';
 import Marquee from '../components/home/Marquee.astro';
 import BeltPath from '../components/home/BeltPath.astro';
 import Rituals from '../components/home/Rituals.astro';
@@ -115,6 +117,7 @@ const breadcrumb = {
   <!-- 1b · PRUEBA + BANDA CINÉTICA ──────────────────────────── -->
   <ProofBar />
   <Marquee />
+  <Katana />
 
   <!-- 2 · SIGNIFICADO ───────────────────────────────────────── -->
   <section class="section meaning" aria-labelledby="meaning-title">
@@ -140,6 +143,9 @@ const breadcrumb = {
         En coreano, <span lang="ko">인내</span> es la paciencia que aguanta y sigue. <span lang="ko">도</span> es el camino.
         No prometemos atajos: prometemos el camino y la compañía para recorrerlo.
       </p>
+      <div class="meaning__tinta">
+        <TintaSol />
+      </div>
     </div>
   </section>
 
@@ -156,7 +162,7 @@ const breadcrumb = {
           return (
             <li class:list={['program', 'reveal', { 'program--flip': i % 2 === 1 }]}>
               {foto && (
-                <figure class="program__photo">
+                <figure class="program__photo revela-corte">
                   <Picture
                     src={foto.src}
                     alt={foto.alt}
@@ -206,7 +212,7 @@ const breadcrumb = {
         </header>
         <ul class="mosaic" role="list">
           {galeria.map((f, i) => (
-            <li class={`mosaic__item mosaic__item--${i + 1}`}>
+            <li class={`mosaic__item mosaic__item--${i + 1} revela-3d`}>
               <figure>
                 <Picture
                   src={f.src}
@@ -217,7 +223,7 @@ const breadcrumb = {
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption>{f.pie}</figcaption>
+                <figcaption class="placa"><span class="placa__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{f.pie}</figcaption>
               </figure>
             </li>
           ))}
@@ -466,6 +472,25 @@ const breadcrumb = {
     }
   }
 
+  /* Al salir de la portada, la foto se acerca un poco: profundidad sin tocar el LCP (empieza quieta). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__frame :global(img) {
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: hero-zoom;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+  @keyframes hero-zoom {
+    to {
+      transform: scale(1.12) translateY(3%);
+    }
+  }
+
   /* ── Comunidad: mosaico editorial (no grilla de tarjetas iguales) ── */
   .mosaic {
     display: grid;
@@ -486,9 +511,13 @@ const breadcrumb = {
     .mosaic__item--5 { grid-column: span 3; }
     .mosaic__item--6 { grid-column: span 6; grid-row: span 2; }
   }
-  .mosaic__item--1 {
-    grid-column: span 2;
-    grid-row: span 2;
+  /* Celular: la primera foto ocupa las dos columnas. (Antes esta regla iba después del bloque de
+     escritorio y lo anulaba: dejaba un hueco arriba a la derecha.) */
+  @media (max-width: 47.99rem) {
+    .mosaic__item--1 {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
   }
   .mosaic__item,
   .mosaic figure {
@@ -518,22 +547,13 @@ const breadcrumb = {
       transform: none;
     }
   }
-  /* Leyendas: vidrio "sin desenfoque" (tinta translúcida + brillo). 6 backdrop-filter en una vista
-     eran el mayor costo de render del inicio en móviles lentos (DESIGN_SYSTEM §11: máx. ~4 por vista). */
+  /* Leyendas: placa de tinta con corte diagonal (global .placa, DESIGN_SYSTEM §15). Sin desenfoque:
+     6 backdrop-filter en una vista eran el mayor costo de render del inicio en móviles lentos. */
   .mosaic figcaption {
-    border: 1px solid var(--glass-dark-border);
-    background: rgb(28 25 26 / 0.72);
-    color: #fff;
-    box-shadow: var(--glass-specular);
     position: absolute;
-    left: var(--space-3);
-    bottom: var(--space-3);
-    max-width: calc(100% - 2 * var(--space-3));
-    padding: 0.45em 0.9em;
-    border-radius: var(--radius-pill);
-    font-size: var(--step--1);
-    font-weight: 600;
-    line-height: 1.3;
+    left: 0;
+    bottom: var(--space-4);
+    max-width: calc(100% - var(--space-4));
   }
 
   /* ── Significado ── */
@@ -594,15 +614,28 @@ const breadcrumb = {
     }
   }
   /* Escritorio: la ecuación ocupa la columna ancha y la explicación equilibra la derecha. */
+  /* Tinta y sol: en el celular cierra la sección; en escritorio cuelga a la derecha como un rollo. */
+  .meaning__tinta {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-7);
+    --tinta-alto: min(26rem, 70vh);
+  }
   @media (min-width: 64rem) {
     .meaning__grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) auto;
       grid-template-areas:
-        'titulo titulo'
-        'ecuacion nota';
-      column-gap: var(--space-9);
+        'titulo titulo tinta'
+        'ecuacion ecuacion tinta'
+        'nota . tinta';
+      column-gap: var(--space-8);
       align-items: center;
+    }
+    .meaning__tinta {
+      grid-area: tinta;
+      margin: 0 var(--space-6) 0 0;
+      --tinta-alto: 34rem;
     }
     .meaning__grid > .eyebrow {
       grid-area: titulo;

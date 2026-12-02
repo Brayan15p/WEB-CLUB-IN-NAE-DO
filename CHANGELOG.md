@@ -42,5 +42,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - kit de pruebas con usuarios (`docs/research/PRUEBAS_CON_USUARIOS.md`);
   - evaluación MASTER §28 con evidencia: 73/100 (`docs/engineering/EVALUACION_LANZAMIENTO.md`).
 
+- Tercera ronda de diseño (DESIGN_SYSTEM §15):
+  - header de vidrio de tinta con filo de metal, con el logo en placa de papel;
+  - pies de foto en placa con corte diagonal;
+  - katana del logo que se desenvaina en 3D con el scroll;
+  - 인내도 a pincel sobre un sol rojo;
+  - la web se descubre con el scroll (solo CSS);
+  - barra de progreso de lectura.
+
+### Corregido
+- Las animaciones ligadas al scroll no funcionaban: el minificador las convertía en una declaración que Chrome descarta. Hay una prueba que lo vigila.
+- El mosaico de Comunidad dejaba un hueco en escritorio porque una regla del celular anulaba la de escritorio.
+
 ### Retirado
 - Dos fotos de grupo, por decisión de la dirección del club.
