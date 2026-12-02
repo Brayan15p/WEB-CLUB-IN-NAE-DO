@@ -7,7 +7,6 @@
  * Nunca se asocian nombres a las fotos de menores.
  */
 import type { ImageMetadata } from 'astro';
-import dojangGrupoBanderas from '../assets/fotos/dojang-grupo-banderas.jpg';
 import cinturonesNegros from '../assets/fotos/cinturones-negros.jpg';
 import filaCinturones from '../assets/fotos/fila-cinturones-amarillos.jpg';
 import ninosDojang from '../assets/fotos/ninos-dojang.jpg';
@@ -30,6 +29,12 @@ export const CONSENTIMIENTO_MENORES = true;
 
 const REVISION_LOCAL = typeof process !== 'undefined' && process.env['FOTOS_REVISION'] === '1';
 
+/**
+ * EXCLUSIONES: por decisión de la dirección del club (2026-12-02), hay personas que no deben aparecer
+ * en ninguna foto del sitio. Antes de agregar una foto nueva, confirmar con el club que no aparecen.
+ * La lista de personas excluidas NO se guarda en el repositorio.
+ */
+
 export type Foto = {
   src: ImageMetadata;
   alt: string;
@@ -39,12 +44,6 @@ export type Foto = {
 };
 
 export const fotos = {
-  dojangGrupoBanderas: {
-    src: dojangGrupoBanderas,
-    alt: 'Grupo de practicantes de IN NAE DO con dobok, de pie y sentados sobre el tatami, con las banderas de Colombia y Corea, el estandarte de Kukkiwon y el del club al fondo',
-    pie: 'El dojang, con las banderas que nos acompañan.',
-    menores: true,
-  },
   cinturonesNegros: {
     src: cinturonesNegros,
     alt: 'Practicantes adultos de cinturón negro y cinturón amarillo en fila sobre el tatami, junto a una maestra con dobok negro',
