@@ -13,7 +13,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "playwright test",
-    "test:ci": "playwright test --trace off"
+    "test:ci": "playwright test --trace off",
+    "test:visual": "docker run --rm --ipc=host -e PW_IMAGEN_OFICIAL=1 -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.63.0-noble npx playwright test tests/visual.spec.ts --trace off",
+    "test:visual:actualizar": "npm run test:visual -- --update-snapshots=all"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",

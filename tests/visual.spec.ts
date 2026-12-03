@@ -6,13 +6,19 @@ import { test, expect, type Page } from '@playwright/test';
  * guardadas en tests/visual.spec.ts-snapshots/. Si un cambio altera el diseño sin querer, falla.
  *
  * - Con movimiento reducido: sin saludo de entrada ni animaciones de scroll, la captura es estable.
- * - Las capturas de referencia se toman en Ubuntu 24.04 con el mismo Chromium y las mismas fuentes que el CI
- *   (`runs-on: ubuntu-24.04` en .github/workflows/ci.yml). Otro sistema renderiza el texto distinto.
+ * - Solo corre dentro de la imagen oficial de Playwright (mcr.microsoft.com/playwright:v1.63.0-noble),
+ *   la misma aquí y en el CI (job `visual`). Fuera de ella el sistema renderiza el texto distinto
+ *   (fuentes, hinting, antialiasing) y la comparación no vale, así que se omite con un aviso.
+ *   Correr: `npm run build && npm run test:visual`. Requiere Docker.
  * - Tolerancia de 0,1 % de píxeles: con 1 % no se detectaba un índice con números duplicados
  *   (≈ 2.600 píxeles distintos en escritorio). Sigue absorbiendo el ruido del antialiasing.
- * - Cambio de diseño intencional: `npx playwright test tests/visual.spec.ts --update-snapshots=all`
- *   (sin `=all` solo reescribe las que fallan), revisar las imágenes nuevas y subirlas en el mismo commit.
+ * - Cambio de diseño intencional: `npm run test:visual:actualizar` (usa `--update-snapshots=all`; sin `=all`
+ *   solo reescribe las que fallan), revisar las imágenes nuevas y subirlas en el mismo commit.
  */
+test.skip(
+  !process.env['PW_IMAGEN_OFICIAL'],
+  'La regresión visual solo vale dentro de la imagen oficial de Playwright: npm run test:visual (el CI la corre en el job "visual").',
+);
 test.use({ reducedMotion: 'reduce' });
 
 async function preparar(page: Page, ruta: string) {
