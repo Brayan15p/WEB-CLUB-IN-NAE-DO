@@ -96,6 +96,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Pruebas nuevas para el saludo (una vez por sesión, sin bloquear clics y sin movimiento reducido) y para las líneas de tiempo de la escena y el manifiesto.
 
 ### Corregido
+- Astro borraba el espacio entre un texto y un enlace separados por un salto de línea. El formulario decía "según supolítica de tratamiento de datos" y `/hapkido/` decía "por aquí.Ver defensa personal". Ahora una prueba revisa todas las plantillas.
 - Las animaciones ligadas al scroll no funcionaban: el minificador las convertía en una declaración que Chrome descarta. Hay una prueba que lo vigila.
 - El mosaico de Comunidad dejaba un hueco en escritorio porque una regla del celular anulaba la de escritorio.
 - El texto del saludo de entrada aparecía y se iba con un fundido, y durante esas décimas de segundo no cumplía el contraste AA. Ahora entra y sale con un recorte, así que siempre se ve con su contraste completo. Una prueba lo mide congelando la animación en varios instantes.

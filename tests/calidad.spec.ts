@@ -191,3 +191,25 @@ test('regla de medios: detecta lo que incumple y deja pasar lo correcto', async 
     expect(fallas.some((f) => f.startsWith(esperada)), esperada).toBe(true);
   }
 });
+
+/**
+ * Astro borra el espacio cuando un texto termina en un salto de línea y la línea siguiente empieza con
+ * un enlace o un énfasis: "según su⏎<a>política</a>" se publica como "según supolítica". Pasó en el
+ * formulario y en /hapkido/. Arreglo: terminar la línea con {' '}.
+ */
+test('espacios: ningún texto queda pegado a un enlace o énfasis por un salto de línea', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const archivos = (readdirSync('src', { recursive: true }) as string[]).filter((f) => f.endsWith('.astro'));
+  const pegados: string[] = [];
+  for (const archivo of archivos) {
+    const lineas = readFileSync(join('src', archivo), 'utf8').split('\n').map((l) => l.trim());
+    lineas.forEach((l, i) => {
+      const sig = lineas[i + 1] ?? '';
+      const textoAntes = /[\p{L}\p{N},.;:)]$/u.test(l) && !l.startsWith('//') && !l.startsWith('*') && !l.startsWith('/*');
+      if (textoAntes && /^(<(a|i|em|span|strong|abbr|b)[\s>])/.test(sig)) pegados.push(`${archivo}:${i + 1}: …${l.slice(-30)}⏎${sig.slice(0, 30)}`);
+      if (/<\/(a|i|em|span|strong|abbr|b)>$/.test(l) && /^[\p{L}\p{N}(]/u.test(sig)) pegados.push(`${archivo}:${i + 1}: …${l.slice(-30)}⏎${sig.slice(0, 30)}`);
+    });
+  }
+  expect(pegados).toEqual([]);
+});
