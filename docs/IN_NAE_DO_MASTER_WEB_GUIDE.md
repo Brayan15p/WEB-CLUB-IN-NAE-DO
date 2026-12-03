@@ -697,7 +697,7 @@ Leyenda:
 4. **Grafía oficial del nombre:** IN NAE DO / In Nae Do / Innaedo.
 5. **Datos que se publican:** dirección exacta, precios (exactos o rango) y horarios.
 6. **Datos de los maestros:** confirmar grados y entregar respaldos; autorizar la publicación de su foto y su biografía.
-7. **Relato histórico del Taekwondo:** corregir la incoherencia ITF frente a Kukkiwon/WT.
+7. **Relato histórico del Taekwondo:** corregir la incoherencia ITF frente a Kukkiwon/WT. Propuesta del 2026-12-03: contarlo en línea Kukkiwon con linaje Chang Moo Kwan, según las afiliaciones que declara el club (ver `research/KOREAN_MARTIAL_HERITAGE.md` §1). Pendiente la confirmación de un maestro.
 8. **Política sobre bots de entrenamiento de IA:** permitirlos (recomendado) o bloquearlos.
 9. **CMS de la fase 2:** Sanity (más cómodo para editores) o Decap (gratis y basado en git).
 10. **Hosting:** Cloudflare o Netlify.

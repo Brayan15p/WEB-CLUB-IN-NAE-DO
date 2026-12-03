@@ -1,0 +1,176 @@
+# Experiencia inmersiva de historia: guion y storyboard
+
+**Fecha:** 2026-12-03 · **Estado:** PROPUESTA (fase 1), escrita para la **dirección C, Gil 길** (`KOREAN_MARTIAL_ART_DIRECTION.md` §4). **No modifica producción.**
+**Datos:** cada hecho viene de `docs/research/KOREAN_MARTIAL_HERITAGE.md` con su marca de certeza: documentado, discutido o mito.
+
+---
+
+## 1. La página
+
+| Campo | Definición |
+|---|---|
+| URL | `/historia/`, en español (MASTER). Título SEO propuesto: "Historia del Taekwondo y el Hapkido: de Corea a Bogotá · IN NAE DO" |
+| Objetivo | Que la persona entienda **de dónde viene lo que va a entrenar**, que confíe en un club que cuenta la verdad, y que termine en "Clase de prueba" |
+| Públicos | Padres (confianza y profundidad), adultos curiosos, jóvenes (energía) y buscadores con preguntas como "origen del taekwondo" o "historia del hapkido" (SEO/AEO) |
+| Extensión | 6 capítulos y unas 1.400 palabras de relato. **Se puede leer en 6 minutos o recorrer en 60 segundos** con el índice y los titulares |
+| Arquitectura | HTML real con un `<h2>` por capítulo y anclas. El índice está fijo en escritorio y plegable en móvil. Sin scroll secuestrado |
+| Línea del camino | Un trazo de tinta en el carril izquierdo (24 px en móvil, 64 px en escritorio) que avanza con la lectura y conecta los capítulos. Ver LIVING_INK §2, "Trazo" |
+| Notas y fuentes | Cada fecha lleva un superíndice que abre la nota con su fuente. Hay una sección final "Fuentes" con todas, y cada hecho discutido lleva la etiqueta visible **"En discusión"** |
+
+### 1.1 Numeración de capítulos con trigramas
+
+Los capítulos se numeran con los trigramas de las formas **Taegeuk** (1 a 6), que todo alumno de Kukkiwon aprende en orden. El significado de cada trigrama acompaña el tema del capítulo.
+
+| Cap. | Trigrama | Significado tradicional | Tema |
+|---|---|---|---|
+| I | 건 *geon* ☰ | Cielo, el comienzo | El nombre: 인내도 |
+| II | 태 *tae* ☱ | Lago, la alegría | Antes del nombre: juegos y manuales de Corea |
+| III | 리 *ri* ☲ | Fuego | Los kwan: la forja de la posguerra |
+| IV | 진 *jin* ☳ | Trueno | Un nombre, una casa, un deporte |
+| V | 손 *son* ☴ | Viento | El mundo, y el Hapkido |
+| VI | 감 *gam* ☵ | Agua, la constancia | Bogotá, y tú |
+
+`TODO(club)`: un maestro confirma los significados que se enseñan en el club. El de Il Jang (geon, cielo) está verificado; los otros se confirman con el texto de Kukkiwon.
+
+---
+
+## 2. Storyboard
+
+Formato de cada cuadro: **qué se ve** en móvil (M) y escritorio (E), **qué se mueve**, **texto** (borrador, voz de marca), **recurso** y su origen, y **qué pasa sin movimiento**.
+
+### Capítulo I · 건 · El nombre
+
+| Cuadro | Detalle |
+|---|---|
+| **I.1 Apertura** | **M/E:** papel hanji y mucho aire. Arriba, pequeño: "HISTORIA". En el centro, 인내도 en caligrafía (contornos de Nanum Brush Script, como `TintaSol`), en vertical en escritorio y en horizontal en móvil. Debajo, el titular en Big Shoulders: **"La perseverancia es un camino."** (*pendiente de aprobación*, BRAND §3). |
+| Movimiento | La caligrafía se pinta con el scroll; en el último trazo se estampa el sello rojo. El titular (LCP) **no se anima**. |
+| Texto | "인내 (*in-nae*) es perseverancia: aguantar y seguir. 도 (*do*) es camino. Nuestro nombre no habla de ganar. Habla de volver." |
+| Recurso | Código (OFL) · sello en código. |
+| Sin movimiento | La caligrafía y el sello aparecen completos. |
+| **I.2 El pacto con el lector** | **M/E:** dos columnas cortas (una sola en móvil): "Lo que está documentado" y "Lo que se discute". |
+| Texto | "Esta es la historia del Taekwondo y el Hapkido contada con fuentes. Donde los historiadores no se ponen de acuerdo, te lo decimos." |
+| Por qué | Es la promesa que distingue al club: **la honestidad como prestigio** (PSYCHOLOGY §9). |
+
+### Capítulo II · 태 · Antes del nombre
+
+| Cuadro | Detalle |
+|---|---|
+| **II.1 Los juegos del pueblo** | **E:** a la izquierda, *Ssireum* de Kim Hong-do en marco de museo con su ficha; a la derecha, el relato. **M:** la imagen a todo el ancho y la ficha debajo. |
+| Movimiento | La obra entra con un revelado de pincel (480 ms); la ficha, con respiración. |
+| Texto | "Mucho antes de que existiera la palabra *Taekwondo*, en Corea ya se luchaba por deporte y por fiesta. A finales del siglo XVIII, el pintor Kim Hong-do dibujó un combate de ssireum rodeado de público." |
+| Recurso | Archivo: Museo Nacional de Corea, **licencia por verificar** (ASSETS §2). |
+| Sin licencia | El texto se queda y la imagen se sustituye por una ficha tipográfica grande ("SSIREUM · 씨름 · Kim Hong-do · s. XVIII") con enlace a la obra en el museo. |
+| **II.2 El manual del rey** | **M/E:** dos o tres grabados del capítulo de gwonbeop del *Muyedobotongji* en secuencia horizontal (en móvil, carrusel con scroll nativo y *snap*; nunca automático). |
+| Texto | "En 1790, el rey Jeongjo encargó un manual ilustrado con 24 disciplinas de combate. Su capítulo de mano vacía tomó técnicas de un tratado chino: Corea siempre aprendió de sus vecinos y las hizo suyas." |
+| Recurso | Archivo con licencia por verificar. |
+| **II.3 El taekkyeon** | **M/E:** cita grande del *Daekwaedo* (1846), ampliando el detalle del taekkyeon. Nota sobre Song Deok-gi. |
+| Texto | "El taekkyeon, un arte de piernas ágil y rítmico, sobrevivió al siglo XX casi solo gracias a un maestro: Song Deok-gi (1893–1987). Hoy es Patrimonio Inmaterial de la Humanidad (UNESCO, 2011). Es patrimonio de Corea por derecho propio, aunque no es el origen técnico del Taekwondo." |
+| Etiqueta | La última frase lleva una nota que explica el mito (HERITAGE §5.4). |
+| **II.4 Mapa** | **M/E:** el mapa de la península en tinta sobre hanji (ASSETS §4.1), con los lugares de los capítulos II a VI. Al tocar un lugar se abre su ficha; la lista en texto queda debajo. |
+| Movimiento | La costa se dibuja con el scroll (trazo); los puntos se estampan como sellos pequeños. |
+| Sin JS | Los puntos son enlaces a la lista. |
+
+### Capítulo III · 리 · Los kwan (1944–1955)
+
+**Transición.** El papel se oscurece: de hanji a meok. Es el paso de lo que fue a lo que se forjó.
+
+| Cuadro | Detalle |
+|---|---|
+| **III.1 La forja** | **M/E:** fondo meok y un titular enorme: **"1944"**. Debajo, el relato. La línea del camino se vuelve blanca. |
+| Texto | "Corea salía de 35 años de ocupación japonesa. Varios coreanos que habían aprendido karate en Japón abrieron escuelas en Seúl: los *kwan*. De ahí nació el Taekwondo moderno." |
+| Etiqueta | **"En discusión":** "Algunos autores sostienen un origen coreano más antiguo; la investigación académica más sólida documenta la base en el karate." Con nota y fuente. |
+| **III.2 Nuestro linaje** | **M/E:** un solo dato destacado en una ficha: "YMCA Kwon Bop Bu (1946) → Chang Moo Kwan (c. 1953)". Debajo, el texto. |
+| Texto | "Yoon Byung-in fundó en 1946 una escuela en la YMCA de Seúl. Cuando él desapareció en la guerra, su alumno Lee Nam-suk la llamó **Chang Moo Kwan**. Hoy el club está afiliado a World Taekwondo Chang Moo Kwan." |
+| Condición | **Solo si el club lo aprueba** (HERITAGE §6.1). Si no, este cuadro desaparece. |
+| Recurso | Solo tipografía, sin fotos con derechos. |
+
+### Capítulo IV · 진 · Un nombre, una casa, un deporte
+
+| Cuadro | Detalle |
+|---|---|
+| **IV.1 El nombre** | **M/E:** 태권도 enorme en tinta blanca y su traducción: "Tae, el pie · Kwon, el puño · Do, el camino". Año: **1955**. |
+| Texto | "En 1955 el arte recibió el nombre de Taekwondo. Se atribuye al general Choi Hong-hi; otros pioneros reclamaron la idea." |
+| **IV.2 La casa** | **M/E:** cronología corta, con sello en cada fecha: 1972 Kukkiwon · 1973 Federación Mundial · 1988 Seúl (exhibición) · 2000 Sídney (olímpico). |
+| Texto | "El 30 de noviembre de 1972 abrió en Seúl el **Kukkiwon**, la sede mundial que certifica los grados Poom y Dan. Es la institución que avala a los maestros de IN NAE DO." |
+| Nota | Una línea neutral: "En 1966 Choi Hong-hi fundó la ITF, que sigue otro camino técnico." |
+| Movimiento | Un sello por fecha al entrar a la vista (220 ms, escalonado de 60 ms). |
+
+### Capítulo V · 손 · El mundo, y el Hapkido
+
+| Cuadro | Detalle |
+|---|---|
+| **V.1 Del dojang al estadio** | **M/E:** foto del club en competencia (cuando exista; con consentimiento si hay menores), revelada con pincel. |
+| Texto | "Desde Sídney 2000, el Taekwondo es deporte olímpico. En 2018, Corea lo declaró por ley su arte marcial nacional." |
+| **V.2 La otra mitad: Hapkido** | **M/E:** cambia la composición: menos aire, dos columnas que se cruzan (la distancia corta). 합기도 con su traducción. |
+| Texto | "El Hapkido se enseñó por primera vez en Daegu, en 1948. Su fundador, Choi Yong-sul, decía haber aprendido en Japón con un maestro de aiki-jūjutsu; los registros de esa escuela no lo confirman. Lo que no está en duda es el arte que dejó: controlar sin oponerse." |
+| Etiqueta | **"En discusión"**, con nota. |
+
+### Capítulo VI · 감 · Bogotá, y tú
+
+**Transición clave: herencia → presente.** Un **revelado de pincel** convierte la última obra de archivo en la foto del dojang del club. Es la única vez que el archivo y el presente comparten pantalla.
+
+| Cuadro | Detalle |
+|---|---|
+| **VI.1 El lazo** | **M/E:** cronología vertical de cuatro fechas en el hilo de tinta: **1951** Batallón Colombia · **1962** relaciones diplomáticas · **196x** llega el Taekwondo (*por confirmar*) · **2017** personería jurídica del club. |
+| Texto | "Colombia fue el único país de América Latina que envió tropas a la Guerra de Corea. Once años después, los dos países abrieron relaciones, y en los años 60 llegaron los primeros maestros coreanos." |
+| Regla | No se afirma que el Taekwondo llegó con los veteranos (HERITAGE §5.6). |
+| **VI.2 Nuestro eslabón** | **M/E:** foto real de los maestros (con su aval, como en `/el-club/`) y la cadena de maestros hasta Corea. |
+| Contenido | Viene de la entrevista (HERITAGE §6.2). Mientras no exista: `TODO(club)` y el cuadro no se publica. |
+| **VI.3 Valores** | **M/E:** según lo que decida el club (HERITAGE §1.1). Recomendado: los valores de *Estructura Vital* con las palabras del club, una por pantalla en móvil. Cada una con un trazo corto. |
+| **VI.4 Tu primera clase** | **M/E:** la línea del camino, que recorrió toda la página, **termina y se vuelve el subrayado rojo del botón "Reserva tu clase de prueba"**. |
+| Texto | "La historia que acabas de leer tiene más de 80 años y empezó con gente que volvía al dojang cada día. El próximo capítulo lo escribes tú." |
+| Movimiento | El trazo termina en el CTA (600 ms). Con movimiento reducido, el CTA ya está subrayado. |
+
+### Cierre · Fuentes
+
+Lista numerada de fuentes con enlace, y créditos de las obras de archivo y del pintor. Al final, "Revisado por: [maestro]", **obligatorio para publicar**.
+
+---
+
+## 3. Interacción
+
+| Pieza | Comportamiento | Teclado y lector de pantalla |
+|---|---|---|
+| Índice | Fijo en escritorio, `<details>` en móvil. Marca el capítulo actual con `scroll-target-group` o, si no hay soporte, con un IntersectionObserver de ≤ 1 KB | Enlaces normales y `aria-current="location"` |
+| Notas | `<a href="#nota-3">` con retorno; en escritorio, opcionalmente como *popover* | Navegables y anunciadas |
+| Etiqueta "En discusión" | Texto visible, no solo color | Es texto real |
+| Mapa | Botones sobre el SVG y lista en texto | Tab entre lugares; Enter abre la ficha |
+| Carrusel de grabados | Scroll horizontal nativo con *snap*, flechas como botones y sin autoplay | Las flechas tienen `aria-label` y los grabados `alt` |
+
+---
+
+## 4. SEO y AEO (honesto)
+
+- **Contenido real en HTML**, no en imágenes. Los titulares responden preguntas que la gente busca: "¿De dónde viene el Taekwondo?", "¿Qué es el Hapkido?", "¿Cuándo llegó el Taekwondo a Colombia?".
+- **Schema `Article`**, con `author` (el club), `reviewedBy` (el maestro) y `citation` (las fuentes). Debe coincidir con el contenido visible (CLAUDE.md #7). Nada de `HistoricalEvent` inventado.
+- Enlaces internos a `/taekwondo/`, `/hapkido/`, `/glosario/` y el artículo del DO JANG "Taekwondo o Hapkido".
+- **Un solo `<h1>`**. Las palabras coreanas llevan `lang="ko"`.
+
+---
+
+## 5. Rendimiento y medición
+
+| Meta | Cómo |
+|---|---|
+| LCP ≤ 2,0 s en 4G | El LCP es el titular de I.1 (texto). Las imágenes de archivo cargan con `loading="lazy"`, salvo ninguna arriba del pliegue |
+| CLS ≤ 0,05 | Todas las imágenes con `width`/`height`; la tinta fuera del flujo |
+| INP ≤ 150 ms | El mapa usa delegación de eventos y el índice, IntersectionObserver |
+| JS de la página ≤ 5 KB | El mapa (≤ 3 KB) y el índice (≤ 1 KB); todo lo demás es CSS |
+| Peso total | ≤ 900 KB en móvil, contando 6 o 7 imágenes de archivo en AVIF |
+
+**Éxito** (con analítica sin cookies, ya configurada):
+- porcentaje que llega al capítulo VI;
+- clics en "Clase de prueba" desde `/historia/`;
+- tiempo en página;
+- búsquedas de origen que llegan a la página (Search Console).
+
+**Hipótesis a validar:** quien lee la historia y llega al capítulo VI agenda más que el promedio.
+
+---
+
+## 6. Prototipo (fase 3, después de elegir dirección)
+
+1. Rama `feat/historia-prototipo`, con la página en `/historia/` marcada `noindex` y **fuera del menú y del sitemap**, visible solo en la vista previa de Vercel.
+2. Contenido: capítulos I, III y VI completos y el resto como esqueleto. Así se prueba la tinta, la transición hanji → meok y el final en el CTA.
+3. Pruebas: axe, movimiento reducido, sin JS, Lighthouse CI con los presupuestos actuales y regresión visual.
+4. Revisión con el club y prueba con 5 personas (PRUEBAS_CON_USUARIOS).

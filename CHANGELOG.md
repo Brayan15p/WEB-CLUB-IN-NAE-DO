@@ -66,6 +66,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Evaluación del 2026-12-03: 75,5/100 (MASTER §28) y 78 % de lo evaluable con la rúbrica del paquete Fase 0.
 - 19 fuentes nuevas del paquete Fase 0 en `docs/research/SOURCES.md`.
 
+- Fase 1 de "The Art of Perseverance" (solo documentos y láminas; la web no cambia):
+  - investigación de la herencia marcial coreana con certeza histórica (documentado, discutido, mito) y 36 fuentes (`docs/research/KOREAN_MARTIAL_HERITAGE.md`);
+  - tres direcciones de arte, Hanji, Meok y Gil (recomendada), con matriz de decisión y contrastes medidos (`docs/design/KOREAN_MARTIAL_ART_DIRECTION.md`);
+  - sistema de movimiento de tinta (`LIVING_INK_MOTION_SYSTEM.md`), biblioteca de recursos con reglas de licencia (`EDITORIAL_VISUAL_ASSETS.md`) y guion y storyboard de `/historia/` (`IMMERSIVE_HISTORY_EXPERIENCE.md`);
+  - láminas para elegir dirección (`docs/design/laminas/arte-de-la-perseverancia.html`).
+
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.
 - Encabezado "Papel y sello" (DESIGN_SYSTEM §16). Reemplaza la cápsula oscura:

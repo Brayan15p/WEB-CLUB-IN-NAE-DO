@@ -251,3 +251,15 @@ Se compararon las 50 fuentes del paquete con este registro (2026-12-03). Las que
 | https://www.allblacks.com/news/all-blacks/behind-the-fern-returns-for-2026 | All Blacks, *Behind the Fern*: serie documental tras bambalinas (referente de contenido de comunidad) | P0 |
 | https://www.allblacks.com/our-legacy/haka/index | All Blacks, el haka: un ritual propio explicado con respeto (referente para los rituales del dojang) | P0 |
 | https://results.worldtaekwondo.org/competitions | World Taekwondo: resultados con fecha y fuente (referente para un archivo de logros verificable) | P0 |
+
+## 9. Herencia marcial coreana (2026-12-03)
+
+Las 36 fuentes de la investigación para "The Art of Perseverance" (historia del Taekwondo y el Hapkido, taekkyeon, Muyedobotongji, pintura de género, Corea–Colombia, hanji) están en [KOREAN_MARTIAL_HERITAGE.md §7](KOREAN_MARTIAL_HERITAGE.md#7-fuentes-de-esta-investigación), con su nivel de verificación. Además, cada hecho de ese documento lleva una marca de certeza histórica: documentado, discutido o mito.
+
+| Fuente | Qué aporta | Verif. |
+|---|---|---|
+| https://www.naturalearthdata.com/about/terms-of-use/ | Natural Earth: datos cartográficos de dominio público, sin permiso ni crédito obligatorio (se sugiere "Made with Natural Earth") | S |
+| https://www.museum.go.kr/MUSEUM/contents/M3304000000.do | Museo Nacional de Corea: imágenes con Licencia Abierta de Gobierno de Corea (KOGL, 공공누리) tipo 1, uso comercial con atribución. Se verifica la licencia de cada imagen | S |
+| https://www.mcst.go.kr/kor/s_open/kogl/koglType.jsp | KOGL tipo 1: atribución, uso comercial y obras derivadas permitidos | S |
+| https://fontsource.org/fonts/song-myung/about | Song Myung (serif coreana, OFL-1.1) | S |
+| https://fontsource.org/fonts/gowun-batang/about | Gowun Batang (serif coreana, OFL-1.1) | S |
