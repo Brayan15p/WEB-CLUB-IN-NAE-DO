@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test('menú móvil: abre, navega con teclado y cierra con Esc', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Solo en móvil');
@@ -11,6 +12,28 @@ test('menú móvil: abre, navega con teclado y cierra con Esc', async ({ page, i
   await page.keyboard.press('Escape');
   await expect(panel).toBeHidden();
   await expect(toggle).toBeFocused();
+});
+
+test('menús de escritorio (popover): abren, son accesibles y cierran con Esc', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Solo en escritorio');
+  await page.goto('/hapkido/');
+  for (const [boton, panel, enlace] of [
+    ['Entrenar', '#menu-entrenar', 'Taekwondo'],
+    ['El club', '#menu-club', 'Maestros'],
+  ] as const) {
+    const disparador = page.getByRole('button', { name: boton });
+    await disparador.click();
+    const menu = page.locator(panel);
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('link', { name: new RegExp(`^${enlace}`) })).toBeVisible();
+    const resultado = await new AxeBuilder({ page })
+      .include(panel)
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(resultado.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+  }
 });
 
 test('el enlace "Saltar al contenido" es el primer foco y lleva al contenido', async ({ page }) => {

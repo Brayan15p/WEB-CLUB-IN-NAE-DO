@@ -103,7 +103,7 @@
 
   /* ── Interacción ─────────────────────────────────────── */
   --tap-min: 44px;
-  --header-h: 6rem;
+  --header-h: 4.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

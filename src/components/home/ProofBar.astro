@@ -3,18 +3,12 @@
  * Franja de prueba: solo cifras que salen de los datos del club (src/data/club.ts), nunca adjetivos.
  * Principio: "evidencia antes que adjetivo" (PSYCHOLOGY §4, BRAND §6).
  */
-import { club } from '../../data/club';
-
-const maxDan = Math.max(
-  ...club.maestros.flatMap((m) => m.valor.grados.map((g) => Number.parseInt(g, 10)).filter(Number.isFinite)),
-);
-const anioPersoneria = club.credenciales.find((c) => c.valor.titulo.includes('Personería'))?.valor.fecha.slice(0, 4);
-const disciplinasRD = club.credenciales.filter((c) => c.valor.titulo.includes('Reconocimiento deportivo')).length;
+import { afiliaciones, anioPersoneria, disciplinasRD, maxDan } from '../../lib/cifras';
 
 const cifras = [
   { valor: `${maxDan}.º`, unidad: 'Dan', texto: 'máximo grado del equipo de maestros' },
   { valor: String(disciplinasRD), unidad: 'disciplinas', texto: 'con reconocimiento deportivo del IDRD' },
-  { valor: String(club.afiliaciones.valor.length), unidad: 'afiliaciones', texto: 'nacionales e internacionales, entre ellas Kukkiwon' },
+  { valor: String(afiliaciones), unidad: 'afiliaciones', texto: 'nacionales e internacionales, entre ellas Kukkiwon' },
   { valor: anioPersoneria ?? '', unidad: '', texto: 'año de la personería jurídica del club' },
 ];
 ---

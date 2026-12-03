@@ -50,6 +50,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - la web se descubre con el scroll (solo CSS);
   - barra de progreso de lectura.
 
+### Cambiado
+- Encabezado "Papel y sello" (DESIGN_SYSTEM §16). Reemplaza la cápsula oscura:
+  - barra de papel del dobok a lo ancho, con el logo sobre su papel natural (sin placa);
+  - menús *Entrenar* y *El club* con la API Popover nativa (sin JavaScript): programas numerados 01–04 con su nombre en coreano, una descripción por opción y cifras verificadas del club;
+  - botón de clase de prueba con el corte diagonal de la marca;
+  - menú móvil a pantalla completa en papel;
+  - el encabezado baja de 6 rem a 4,75 rem.
+- Prueba nueva: los menús de escritorio abren, pasan axe abiertos y cierran con Esc.
+
 ### Corregido
 - Las animaciones ligadas al scroll no funcionaban: el minificador las convertía en una declaración que Chrome descarta. Hay una prueba que lo vigila.
 - El mosaico de Comunidad dejaba un hueco en escritorio porque una regla del celular anulaba la de escritorio.

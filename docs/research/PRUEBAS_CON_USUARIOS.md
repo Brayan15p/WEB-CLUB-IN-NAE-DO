@@ -30,24 +30,31 @@ Con 5 personas por grupo se encuentra la mayoría de los problemas de uso (Niels
 
 Se hace **sin diseño**: solo con el menú escrito en un papel o en una nota, para medir la estructura y no la estética. Para cada tarea, la persona dice dónde haría clic.
 
-**Árbol (estructura real del sitio al 2026-12-02):**
+**Árbol (estructura real del sitio al 2026-12-03):**
 ```
 Menú principal
-├── Taekwondo (Niños · Jóvenes y adultos · Competencia)
-├── Hapkido
-├── Defensa personal
-├── Estructura Vital
-├── El club (Filosofía e historia · Maestros · DO JANG)
-└── [Botón] Clase de prueba
-En el menú del celular, además: Maestros · Cómo llegar · Preguntas frecuentes
+├── Entrenar ▾
+│   ├── 01 Taekwondo (Niños · Jóvenes y adultos · Competencia)
+│   ├── 02 Hapkido
+│   ├── 03 Defensa personal
+│   ├── 04 Estructura Vital
+│   └── ¿Primera vez? → Así funciona la clase de prueba · Horarios y precios
+├── El club ▾
+│   ├── Filosofía e historia
+│   ├── Maestros
+│   ├── Cómo llegar
+│   └── Preguntas frecuentes   (DO JANG entra cuando haya piezas publicadas)
+├── Cómo llegar
+└── [Botón] Clase de prueba (WhatsApp)
+En el celular: el mismo árbol en una sola hoja, más Horarios y precios y la clase de prueba
 Pie de página: Horarios y precios · Cómo llegar · Preguntas frecuentes · Tratamiento de datos
 ```
-**Riesgo conocido a medir:** "Horarios y precios" solo aparece en el pie de página, porque la página sigue vacía hasta que el club entregue los datos. La tarea 2 mide si la gente lo encuentra. Si el acierto queda por debajo de 80 %, la página pasa al menú cuando tenga datos.
+**Riesgo conocido a medir:** "Horarios y precios" está dentro de *Entrenar → ¿Primera vez?* y en el pie, pero no tiene entrada propia en el primer nivel, porque la página sigue vacía hasta que el club entregue los datos. La tarea 2 mide si la gente lo encuentra. Si el acierto queda por debajo de 80 %, la página sube al primer nivel cuando tenga datos.
 
 | # | Tarea (léela tal cual) | Respuesta correcta |
 |---|---|---|
 | 1 | "Tu hijo de 8 años quiere empezar. ¿Dónde miras si hay un grupo para él?" | Taekwondo → Niños |
-| 2 | "¿Dónde averiguas cuánto cuesta?" | Pie → Horarios y precios (o Preguntas frecuentes) |
+| 2 | "¿Dónde averiguas cuánto cuesta?" | Entrenar → Horarios y precios (o el pie, o Preguntas frecuentes) |
 | 3 | "Quieres probar una clase antes de pagar. ¿Dónde vas?" | Clase de prueba |
 | 4 | "Te interesa aprender a defenderte en la calle. ¿Dónde miras?" | Defensa personal (o Hapkido) |
 | 5 | "Quieres saber quién enseña y qué grado tiene." | El club → Maestros |

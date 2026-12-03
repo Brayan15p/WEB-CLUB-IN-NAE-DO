@@ -114,7 +114,7 @@ El club pidió una estética **"metálica y liquid glass"**. Esto reemplaza la p
 
 | Elemento | Dónde se usa | Dónde no se usa |
 |---|---|---|
-| **Vidrio de tinta con filo de metal** | Header flotante en cápsula (desde §15; antes era vidrio claro). El logo va en su propia placa de papel | Bloques de texto largo |
+| **Vidrio de tinta con filo de metal** | Columnas oscuras de los menús desplegables (cifras en metal). Fue el header en cápsula entre §15 y §16 | Header (desde §16 es de papel); bloques de texto largo |
 | **Vidrio claro** (`.glass`) | Paneles puntuales sobre fondo claro | Header (sobre fotos oscuras se veía gris lechoso, §15); bloques de texto largo |
 | **Vidrio oscuro** (`.glass--dark`) | Paneles sobre fotos (hero), menú móvil, botón `.btn--glass`. Los pies de foto pasaron a la `.placa` (§15) | Fondos lisos, donde el vidrio no aporta nada |
 | **Rojo líquido** (`--red-liquid`) | Botón principal (y el sello sobre la foto de la portada) | Superficies grandes; sellos sobre fondo liso, porque parecerían botones (§14) |
@@ -187,3 +187,31 @@ Pedido del club: "se ve barato", más metal y vidrio con color, pies de foto má
 **Créditos.** La caligrafía de `TintaSol` son los contornos de tres sílabas de *Nanum Brush Script* (© 2010 NHN Corporation, diseño de Sandoll Communications), con licencia SIL Open Font License 1.1. Se convirtieron a trazados SVG: no se descarga ninguna fuente.
 
 **Lección técnica.** El minificador de CSS une `animation` con `animation-timeline` en un solo shorthand, y Chrome lo descarta: **ninguna animación con scroll funcionaba**, incluido el `.reveal` anterior. Ahora se escriben con propiedades largas (`animation-name`, `animation-timeline`…), y una prueba (`tests/interaccion.spec.ts`) verifica que las líneas de tiempo existen y que con movimiento reducido no hay ninguna.
+
+## 16. Encabezado "Papel y sello" (2026-12-03)
+
+Pedido del club: la cápsula oscura con el logo en una placa blanca "se ve fea". Se pidió algo encantador, con buenos colores, que use toda la investigación.
+
+| Hallazgo de la investigación | Fuente | Cómo se aplicó |
+|---|---|---|
+| Convención en lo funcional y originalidad en lo expresivo (prototipicidad) | PSYCHOLOGY §1.2 | El logo va a la izquierda, el menú en el centro y el CTA a la derecha. El carácter viene de la tipografía, el color y el corte |
+| La interfaz se retira y la foto habla | BENCHMARKS (Nike), lujo silencioso | Barra de papel del dobok (93 % con desenfoque y respaldo sólido), tinta y una línea fina. Sin cápsula ni brillos |
+| El logo necesita su papel | Prueba del logo, CLAUDE.md | El logo se ve sobre papel, sin placa, y no se modifica |
+| Rojo como único acento de acción | CREATIVE_DIRECTION §3 | Solo el CTA es un bloque rojo. El rojo se repite como subrayado, filete superior de los menús y números |
+| Códigos de marca: línea de corte, numeración editorial y sello en Hangul | CREATIVE_DIRECTION §3 | El CTA y el subrayado llevan corte diagonal. Los programas van numerados 01–04, y 태권도, 합기도, 인내도, 사범님 y 도장 aparecen como sello pequeño con `lang="ko"`. Defensa personal y Estructura Vital no tienen nombre coreano y no se les inventa uno |
+| Estructura del menú: Entrenar · El club · CTA | MASTER §13 | Dos menús desplegables, más "Cómo llegar" en el primer nivel. DO JANG entra solo si hay piezas publicadas (`piezasPublicadas()`). Eventos entra cuando exista |
+| "Poesía en titulares, claridad en menús" | PSYCHOLOGY §2.1 | Las etiquetas son literales: *Entrenar*, *El club*, *Cómo llegar* |
+| Information scent | PRUEBAS_CON_USUARIOS (tree test) | Cada opción lleva una línea que dice qué hay detrás. *El club* muestra cifras verificadas (`src/lib/cifras.ts`, las mismas de la barra de prueba de la portada) |
+| Primera visita: decir qué llevar y a qué grupo llegar | PSYCHOLOGY §2.1 ("Cómo es tu primera clase") y §2.6 (pico-final) | Columna "¿Primera vez?" en *Entrenar*, con el texto de la página de clase de prueba |
+| Encabezado compacto, CTA siempre visible, navegación móvil a pantalla completa con Esc | DESIGN_SYSTEM §6 | 4,75 rem de alto, CTA visible también en móvil y hoja de papel a pantalla completa con los programas numerados |
+| Progreso de lectura | §15 | La línea roja→azul avanza sobre el borde del papel (CSS con línea de tiempo de scroll, propiedades largas) |
+
+**Técnica.** Los menús de escritorio son `popover` nativos activados por `<button popovertarget>`:
+- el navegador da `aria-expanded`, cierre con Esc y cierre al tocar fuera, sin JavaScript;
+- la entrada usa `@starting-style` y no hay movimiento con `prefers-reduced-motion`;
+- el CTA pierde el recorte mientras tiene foco para que el anillo se vea completo, y en `forced-colors` lleva borde.
+
+El JS del sitio no cambió: sigue siendo el script pequeño que cierra el menú móvil.
+
+**Pendiente de validar.** El tree test (PRUEBAS_CON_USUARIOS §3) ya usa este árbol. Si "Horarios y precios" queda bajo 80 % de acierto, sube al primer nivel.
+
