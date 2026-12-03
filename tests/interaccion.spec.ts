@@ -175,3 +175,29 @@ test('saludo con movimiento reducido: no aparece', async ({ browser }) => {
   await expect(page.locator('div.saludo')).toBeHidden();
   await ctx.close();
 });
+
+// El saludo dura 0,9 s y la prueba de axe de la portada puede caer en cualquier instante. Por eso se
+// congela la animación en varios momentos (incluidas la entrada y la salida del texto) y se mide en cada uno:
+// mientras el texto se ve, debe verse con su contraste completo.
+test('saludo: el texto cumple el contraste AA en cualquier instante de la animación', async ({ browser }) => {
+  for (const t of [0, 60, 120, 200, 300, 380, 420, 500]) {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    await page.goto('http://localhost:4321/', { waitUntil: 'commit' });
+    await page.waitForSelector('div.saludo', { state: 'attached' });
+    await page.evaluate((ms) => {
+      for (const a of document.getAnimations()) {
+        if (a.timeline instanceof DocumentTimeline) {
+          a.pause();
+          a.currentTime = ms;
+        }
+      }
+    }, t);
+    const resultado = await new AxeBuilder({ page })
+      .include('div.saludo')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(resultado.violations.map((v) => `${t} ms → ${v.id}`)).toEqual([]);
+    await ctx.close();
+  }
+});

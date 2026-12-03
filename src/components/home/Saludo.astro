@@ -95,15 +95,21 @@ import Logo from '../Logo.astro';
       saludo-corte-sale 200ms linear 640ms forwards;
   }
 
+  /* Recorte en vez de opacidad: mientras el texto se ve, se ve con su contraste completo (WCAG 1.4.3,
+     axe lo mide en cualquier instante). Entra subiendo desde abajo y sale cortado en diagonal. */
   @keyframes saludo-sello-entra {
     from {
-      opacity: 0;
+      clip-path: inset(100% 0 0 0);
       transform: translateY(10px);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
     }
   }
   @keyframes saludo-sello-sale {
     to {
-      opacity: 0;
+      clip-path: inset(0 0 0 100%);
+      visibility: hidden;
     }
   }
   @keyframes saludo-corte {
