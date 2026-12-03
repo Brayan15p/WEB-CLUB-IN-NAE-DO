@@ -88,6 +88,16 @@ Después de navegar 2 minutos, que califiquen de 1 a 7 (adaptado de la escala de
 
 **Éxito:** promedio ≥ 5 en "Para alguien como yo" y en "Auténtico".
 
+## 5b. Saludo de entrada: ¿memorable o molesto? (H4)
+
+La portada abre con el "saludo" (DESIGN_SYSTEM §17). Para verlo de nuevo, abre la portada en una ventana privada.
+
+1. A la mitad de las personas muéstrale la portada **con** saludo. A la otra mitad, **sin** saludo: activa "reducir movimiento" en el celular, o abre la portada en la misma pestaña por segunda vez.
+2. Pregunta inmediatamente: "¿Hubo algo que te molestara al entrar?"
+3. A las 48 horas, por WhatsApp: "¿Qué recuerdas de la web del club?"
+
+**Éxito:** el grupo con saludo recuerda más detalles de la marca (la línea roja, el logo, "perseverancia") y nadie dice que lo hizo esperar. Si dos o más personas dicen que molesta, se acorta a 0,6 s (la duración que pedía la guía) o se quita.
+
 ## 6. Cómo registrar resultados
 
 Una hoja de cálculo con una fila por persona y por tarea, con estas columnas: grupo, tarea, acierto (sí/no), tiempo y comentario textual. **Sin nombres.** El resumen agregado (porcentajes y citas anónimas) se guarda en `docs/research/RESULTADOS_PRUEBAS.md` y alimenta el siguiente ciclo de diseño.
@@ -98,5 +108,6 @@ Una hoja de cálculo con una fila por persona y por tarea, con estas columnas: g
 |---|---|
 | Tarea del tree test < 80 % | Renombrar o mover la opción del menú y volver a probar |
 | Prueba de 5 s: no entienden qué es | Ajustar el titular o la foto de la portada |
+| Saludo (H4): a 2 o más personas les molesta | Acortarlo a 0,6 s o quitarlo |
 | Jóvenes: "Para niños" | Más presencia de jóvenes y competencia en la portada |
 | Tarea > 60 s | Revisar el camino y acortar pasos |

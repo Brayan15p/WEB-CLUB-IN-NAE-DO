@@ -1,0 +1,144 @@
+---
+import Logo from '../Logo.astro';
+
+/**
+ * "Saludo" de entrada (MASTER §21 y PSYCHOLOGY §6, momento de firma 5): el rito de entrar al dojang, hecho movimiento.
+ * Papel del dobok con el logo. Una línea roja corta la pantalla en el ángulo de la marca (--cut-angle),
+ * y las dos mitades se abren hacia la portada.
+ *
+ * Reglas (el script que activa la clase `html.saludo` está en el <head> de la portada, index.astro):
+ * - Solo en la portada y solo la primera vez de cada sesión (sessionStorage). Quien entra desde Google
+ *   a una página interna va directo al contenido.
+ * - Dura 0,9 s. La guía pedía ≤ 0,6 s. Se alargó a pedido del club y se valida con la hipótesis H4
+ *   (PSYCHOLOGY §11; prueba en PRUEBAS_CON_USUARIOS §5b).
+ * - No bloquea nada: la capa no recibe clics (pointer-events: none), el foco y el scroll funcionan desde
+ *   el primer momento, y la foto principal se pinta debajo desde el inicio (el LCP no espera la animación).
+ * - Sin JavaScript o con movimiento reducido no aparece. Es decorativa (aria-hidden).
+ * - El logo usa el mismo archivo que el encabezado (ya está en caché). No se recorta ni se deforma: se
+ *   desvanece antes del corte.
+ */
+---
+<div class="saludo" aria-hidden="true">
+  <div class="saludo__mitad saludo__mitad--arriba"></div>
+  <div class="saludo__mitad saludo__mitad--abajo"></div>
+  <div class="saludo__sello">
+    <Logo height={56} class="saludo__logo" />
+    <p class="saludo__firma">Camino de la perseverancia · <span lang="ko">인내도</span></p>
+  </div>
+  <span class="saludo__corte"></span>
+</div>
+
+<style>
+  .saludo {
+    display: none;
+  }
+  :global(html.saludo) .saludo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    overflow: hidden;
+    /* Al terminar, la capa desaparece del todo (no queda nada encima de la página). */
+    animation: saludo-fin 0ms linear 900ms both;
+  }
+  .saludo__mitad {
+    position: absolute;
+    inset: -2px;
+    background: var(--color-dobok);
+  }
+  /* La línea de corte cruza el centro con el ángulo de la marca: tan(8°) × 100vw ≈ 14vw de desnivel. */
+  .saludo__mitad--arriba {
+    clip-path: polygon(0 0, 100% 0, 100% calc(50% - 7vw), 0 calc(50% + 7vw));
+    animation: saludo-arriba 420ms var(--ease-settle) 480ms both;
+  }
+  .saludo__mitad--abajo {
+    clip-path: polygon(0 calc(50% + 7vw), 100% calc(50% - 7vw), 100% 100%, 0 100%);
+    animation: saludo-abajo 420ms var(--ease-settle) 480ms both;
+  }
+  .saludo__sello {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-5);
+    animation:
+      saludo-sello-entra 300ms var(--ease-strike) both,
+      saludo-sello-sale 120ms linear 360ms forwards;
+  }
+  .saludo__sello :global(.saludo__logo) {
+    height: 56px;
+    width: auto;
+    transform: scale(1.6);
+  }
+  .saludo__firma {
+    margin: var(--space-3) 0 0;
+    color: var(--color-stone);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .saludo__corte {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160vmax;
+    height: 3px;
+    background: var(--color-red);
+    box-shadow: 0 0 18px rgb(226 32 42 / 0.55);
+    transform: translate(-50%, -50%) rotate(calc(-1 * var(--cut-angle))) scaleX(0);
+    transform-origin: 0 50%;
+    animation:
+      saludo-corte 200ms cubic-bezier(0.7, 0, 0.3, 1) 300ms forwards,
+      saludo-corte-sale 200ms linear 640ms forwards;
+  }
+
+  @keyframes saludo-sello-entra {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes saludo-sello-sale {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes saludo-corte {
+    from {
+      transform: translate(-50%, -50%) rotate(calc(-1 * var(--cut-angle))) scaleX(0);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(calc(-1 * var(--cut-angle))) scaleX(1);
+    }
+  }
+  @keyframes saludo-corte-sale {
+    to {
+      opacity: 0;
+      transform: translate(-50%, -50%) rotate(calc(-1 * var(--cut-angle))) scaleX(1);
+    }
+  }
+  @keyframes saludo-arriba {
+    to {
+      transform: translate(-3vw, -62%);
+    }
+  }
+  @keyframes saludo-abajo {
+    to {
+      transform: translate(3vw, 62%);
+    }
+  }
+  @keyframes saludo-fin {
+    to {
+      visibility: hidden;
+    }
+  }
+  /* Si alguien activa el movimiento reducido con la página abierta, la capa se va al instante. */
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.saludo) .saludo {
+      display: none;
+    }
+  }
+</style>

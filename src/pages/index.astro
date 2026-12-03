@@ -12,6 +12,8 @@ import Marquee from '../components/home/Marquee.astro';
 import BeltPath from '../components/home/BeltPath.astro';
 import Rituals from '../components/home/Rituals.astro';
 import Evidence from '../components/home/Evidence.astro';
+import Saludo from '../components/home/Saludo.astro';
+import Escena from '../components/home/Escena.astro';
 
 const programas = [
   {
@@ -53,7 +55,8 @@ const programas = [
 ];
 
 const heroFoto = primeraPublicable(fotos.certificados, fotos.grupoDojang);
-const galeria = [fotos.grupoDojang, fotos.grupoKms, fotos.ninosDojang, fotos.gala, fotos.grupoComunidad, fotos.seminario].filter(publicable);
+const escenaFoto = primeraPublicable(fotos.grupoKms, fotos.grupoDojang);
+const galeria = [fotos.grupoDojang, fotos.grupoKms, fotos.ninosDojang, fotos.gala, fotos.grupoComunidad, fotos.seminario].filter(publicable).filter((f) => f !== escenaFoto);
 // Afiliaciones más reconocibles, por su nombre corto (antes de " — ").
 const afiliacionesClave = club.afiliaciones.valor
   .map((a) => a.split(' — ')[0] ?? a)
@@ -74,13 +77,30 @@ const breadcrumb = {
   description="Club de Taekwondo y Hapkido en Bogotá con maestros de alto grado Kukkiwon, reconocimiento deportivo del IDRD y Estructura Vital, un método propio de formación integral. Agenda tu clase de prueba."
   jsonLd={[breadcrumb]}
 >
+  <Fragment slot="head">
+    <!-- Saludo de entrada: solo la primera vez de la sesión y sin movimiento reducido (Saludo.astro). -->
+    <script is:inline>
+      try {
+        if (
+          !sessionStorage.getItem('saludo') &&
+          matchMedia('(prefers-reduced-motion: no-preference)').matches
+        ) {
+          document.documentElement.classList.add('saludo');
+          sessionStorage.setItem('saludo', '1');
+        }
+      } catch (e) {}
+    </script>
+  </Fragment>
+  <Saludo />
+
   <!-- 1 · HERO: diseño dividido; la foto completa no lleva texto encima ───── -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div class="hero__copy">
         <p class="eyebrow hero__eyebrow">{club.descriptor} · {club.ciudad}</p>
         <h1 id="hero-title" class="hero__title">
-          Camino de la <span class="hero__accent">perseverancia</span>
+          <span class="hero__linea"><span>Camino de la</span></span>
+          <span class="hero__linea hero__accent"><span>perseverancia</span></span>
         </h1>
       </div>
       {heroFoto && (
@@ -118,6 +138,9 @@ const breadcrumb = {
   <ProofBar />
   <Marquee />
   <Katana />
+
+  <!-- 1c · ESCENA: la foto del grupo crece con el scroll (estilo Apple, DESIGN_SYSTEM §17) ── -->
+  {escenaFoto && <Escena foto={escenaFoto} frases={['Un dojang.', 'Todas las edades.', 'Un mismo camino.']} />}
 
   <!-- 2 · SIGNIFICADO ───────────────────────────────────────── -->
   <section class="section meaning" aria-labelledby="meaning-title">
@@ -885,4 +908,81 @@ const breadcrumb = {
     color: var(--color-red);
   }
 
+  /* ── Título que sube por líneas (tipografía cinética, solo transform: el texto se pinta desde el
+     primer cuadro y el LCP no espera). Con saludo, arranca cuando se abre el corte. ── */
+  .hero__linea {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.04em;
+  }
+  .hero__linea > span {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__linea > span {
+      animation: hero-linea 820ms var(--ease-strike) both;
+    }
+    .hero__linea + .hero__linea > span {
+      animation-delay: 90ms;
+    }
+    .hero__panel {
+      animation: hero-panel 700ms var(--ease-strike) 200ms both;
+    }
+    :global(html.saludo) .hero__linea > span {
+      animation-delay: 560ms;
+    }
+    :global(html.saludo) .hero__linea + .hero__linea > span {
+      animation-delay: 650ms;
+    }
+    :global(html.saludo) .hero__panel {
+      animation-delay: 760ms;
+    }
+  }
+  @keyframes hero-linea {
+    from {
+      transform: translateY(70%) skewY(4deg);
+    }
+  }
+  @keyframes hero-panel {
+    from {
+      transform: translateY(14px);
+    }
+  }
+
+  /* ── Manifiesto que se enciende al leerlo (estilo Apple): cada frase pasa de gris a tinta.
+     El gris inicial (--color-stone sobre papel, 5,2:1) ya cumple AA: nunca queda ilegible. ── */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .manifesto__text p:not(.manifesto__strong) {
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: manifiesto-enciende;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: entry 60% cover 45%;
+      }
+      .manifesto__strong {
+        animation-name: manifiesto-golpe;
+        animation-fill-mode: both;
+        animation-timing-function: var(--ease-strike);
+        animation-timeline: view();
+        animation-range: entry 70% cover 40%;
+      }
+    }
+  }
+  @keyframes manifiesto-enciende {
+    from {
+      color: var(--color-stone);
+    }
+    to {
+      color: var(--color-ink);
+    }
+  }
+  @keyframes manifiesto-golpe {
+    from {
+      transform: scale(0.82);
+      letter-spacing: 0.2em;
+    }
+  }
 </style>

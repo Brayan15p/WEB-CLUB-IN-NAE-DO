@@ -1,0 +1,225 @@
+---
+import { Picture } from 'astro:assets';
+import type { Foto } from '../../data/fotos';
+
+/**
+ * Escena fijada al estilo de las páginas de producto de Apple (DESIGN_SYSTEM §17).
+ * Mientras bajas, la sección queda fija: las tres frases se encienden una tras otra, y la foto real del
+ * club crece de tarjeta a pantalla completa.
+ *
+ * - No es scroll-jacking: el scroll es el nativo y la sección solo usa `position: sticky` con
+ *   animaciones ligadas al scroll (CSS, 0 KB de JS).
+ * - Sin soporte o con movimiento reducido, es una sección normal: el título arriba y la foto completa.
+ * - El texto nunca va encima de las caras: el título se apaga antes de que la foto lo cubra.
+ */
+interface Props {
+  foto: Foto;
+  frases: string[];
+}
+const { foto, frases } = Astro.props;
+---
+<section class="escena" aria-labelledby="escena-titulo">
+  <div class="escena__pin">
+    <h2 id="escena-titulo" class="escena__titulo">
+      {frases.map((f, i) => <span class="escena__frase" style={`--i:${i}`}>{f}</span>)}
+    </h2>
+    <figure class="escena__figura">
+      <div class="escena__marco">
+        <Picture
+          src={foto.src}
+          alt={foto.alt}
+          formats={['avif', 'webp']}
+          widths={[640, 960, 1400, 1920]}
+          sizes="100vw"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="placa escena__placa">{foto.pie}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .escena {
+    position: relative;
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .escena__pin {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-8) var(--gutter);
+  }
+  .escena__titulo {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    width: 100%;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 1.2rem + 5vw, 6rem);
+    font-weight: 900;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+  .escena__frase {
+    display: block;
+  }
+  .escena__frase:last-child {
+    color: #ff3b44; /* rojo del logo aclarado para contraste sobre tinta */
+  }
+  .escena__figura {
+    position: relative;
+    margin: 0;
+  }
+  .escena__marco {
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    aspect-ratio: 16 / 9;
+  }
+  .escena__marco :global(picture),
+  .escena__marco :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .escena__placa {
+    position: absolute;
+    left: var(--space-4);
+    bottom: var(--space-4);
+  }
+
+  /* ── Versión animada: la sección mide 3 pantallas y su contenido queda fijo mientras pasa ── */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .escena {
+        height: 300svh;
+        view-timeline: --escena block;
+      }
+      .escena__pin {
+        position: sticky;
+        top: var(--header-h);
+        height: calc(100svh - var(--header-h));
+        padding: 0;
+        overflow: hidden;
+        display: block;
+      }
+      .escena__titulo {
+        position: absolute;
+        inset: auto var(--gutter) auto;
+        top: 38%;
+        max-width: var(--max-width);
+        margin-inline: auto;
+        transform: translateY(-50%);
+        z-index: 1;
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: escena-titulo-sale;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --escena;
+        animation-range: contain 30% contain 42%;
+      }
+      /* Las frases se encienden en orden: aparecen desde un desenfoque (la última en rojo). */
+      .escena__frase {
+        animation-name: escena-frase;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --escena;
+        animation-range: contain calc(var(--i) * 8%) contain calc(var(--i) * 8% + 10%);
+      }
+      .escena__figura {
+        position: absolute;
+        inset: 0;
+      }
+      .escena__marco {
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0;
+        animation-name: escena-crece;
+        animation-fill-mode: both;
+        animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+        animation-timeline: --escena;
+        animation-range: contain 34% contain 78%;
+      }
+      .escena__marco {
+        will-change: transform;
+      }
+      .escena__marco :global(img) {
+        animation-name: escena-zoom;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --escena;
+        animation-range: contain 34% contain 100%;
+      }
+      .escena__placa {
+        animation-name: escena-placa;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --escena;
+        animation-range: contain 78% contain 90%;
+      }
+    }
+  }
+  @keyframes escena-frase {
+    from {
+      opacity: 0;
+      transform: translateY(0.25em);
+      filter: blur(6px);
+    }
+  }
+  @keyframes escena-titulo-sale {
+    to {
+      opacity: 0;
+      transform: translateY(-80%) scale(0.96);
+    }
+  }
+  /* La foto entera empieza como una tarjeta pequeña abajo y crece hasta cubrir la pantalla
+     (escala, no recorte: desde el inicio se ve el grupo completo). */
+  @keyframes escena-crece {
+    from {
+      transform: translateY(26%) scale(0.4);
+      border-radius: 40px;
+      opacity: 0.4;
+    }
+    25% {
+      opacity: 1;
+    }
+    to {
+      transform: none;
+      border-radius: 0;
+    }
+  }
+  @keyframes escena-zoom {
+    from {
+      transform: scale(1.12);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes escena-placa {
+    from {
+      opacity: 0;
+      transform: translateX(-1rem);
+    }
+  }
+  @media (max-width: 40rem) {
+    .escena__titulo {
+      top: 24% !important;
+    }
+    @keyframes escena-crece {
+      from {
+        transform: translateY(30%) scale(0.6);
+        border-radius: 24px;
+        opacity: 0.4;
+      }
+      25% {
+        opacity: 1;
+      }
+      to {
+        transform: none;
+        border-radius: 0;
+      }
+    }
+  }
+</style>

@@ -58,6 +58,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - menú móvil a pantalla completa en papel;
   - el encabezado baja de 6 rem a 4,75 rem.
 - Prueba nueva: los menús de escritorio abren, pasan axe abiertos y cierran con Esc.
+- Movimiento en la portada (DESIGN_SYSTEM §17):
+  - "saludo" de entrada: la línea roja corta el papel y se abre hacia la portada (0,9 s, una vez por sesión);
+  - título que sube por líneas;
+  - escena fijada al estilo Apple: la foto del grupo crece hasta pantalla completa con el scroll;
+  - manifiesto que se enciende frase por frase.
+- Pruebas nuevas para el saludo (una vez por sesión, sin bloquear clics y sin movimiento reducido) y para las líneas de tiempo de la escena y el manifiesto.
 
 ### Corregido
 - Las animaciones ligadas al scroll no funcionaban: el minificador las convertía en una declaración que Chrome descarta. Hay una prueba que lo vigila.

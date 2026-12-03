@@ -102,12 +102,16 @@ test('scroll: las animaciones ligadas al scroll están vivas (y el minificador n
       tinta: tipo('.tinta__trazo'),
       progreso: tipo('.site-header__progress'),
       seccion: tipo('.section-head'),
+      escena: tipo('.escena__marco'),
+      manifiesto: tipo('.manifesto__text p'),
     };
   });
   expect(timelines.katana).toContain('ViewTimeline');
   expect(timelines.tinta).toContain('ViewTimeline');
   expect(timelines.progreso).toContain('ScrollTimeline');
   expect(timelines.seccion).toContain('ViewTimeline');
+  expect(timelines.escena).toContain('ViewTimeline');
+  expect(timelines.manifiesto).toContain('ViewTimeline');
 });
 
 test('scroll con movimiento reducido: todo se ve completo y quieto', async ({ browser }) => {
@@ -115,10 +119,29 @@ test('scroll con movimiento reducido: todo se ve completo y quieto', async ({ br
   const page = await ctx.newPage();
   await page.goto('http://localhost:4321/');
   const activas = await page.evaluate(() =>
-    ['.katana__hoja', '.tinta__trazo', '.section-head', '.revela-3d', '.revela-corte'].flatMap(
+    ['.katana__hoja', '.tinta__trazo', '.section-head', '.revela-3d', '.revela-corte', '.escena__marco', '.escena__frase', '.manifesto__text p'].flatMap(
       (sel) => [...document.querySelectorAll(sel)].flatMap((el) => el.getAnimations()),
     ).length,
   );
   expect(activas).toBe(0);
+  await ctx.close();
+});
+
+test('saludo de entrada: sale una vez por sesión, no bloquea clics y luego desaparece', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/saludo/);
+  // La capa no recibe clics: el botón del encabezado responde desde el primer momento.
+  expect(await page.locator('div.saludo').evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
+  await expect(page.locator('div.saludo')).toBeHidden({ timeout: 3000 });
+  await page.reload();
+  await expect(page.locator('html')).not.toHaveClass(/saludo/);
+});
+
+test('saludo con movimiento reducido: no aparece', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('http://localhost:4321/');
+  await expect(page.locator('html')).not.toHaveClass(/saludo/);
+  await expect(page.locator('div.saludo')).toBeHidden();
   await ctx.close();
 });

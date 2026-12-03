@@ -215,3 +215,23 @@ El JS del sitio no cambió: sigue siendo el script pequeño que cierra el menú 
 
 **Pendiente de validar.** El tree test (PRUEBAS_CON_USUARIOS §3) ya usa este árbol. Si "Horarios y precios" queda bajo 80 % de acierto, sube al primer nivel.
 
+## 17. Movimiento de entrada y escena estilo Apple (2026-12-03)
+
+Pedido del club: que la web no aparezca "plana" al entrar, que tenga movimiento, que se anime con personas y que tome como referencia las páginas de Apple.
+
+| Pieza | Qué hace | Reglas que respeta |
+|---|---|---|
+| **Saludo de entrada** (`home/Saludo.astro`) | Papel del dobok con el logo. Una línea roja corta la pantalla en el ángulo de la marca (8°), y las dos mitades se abren hacia la portada. Dura 0,9 s | Solo en la portada y una vez por sesión. No recibe clics. No aparece sin JS ni con movimiento reducido. El LCP no cambia (1,06 s medido). El logo no se recorta: se desvanece antes del corte |
+| **Título que sube por líneas** | "Camino de la / perseverancia" entra por líneas desde una máscara | Solo `transform`: el texto se pinta desde el primer cuadro |
+| **Escena** (`home/Escena.astro`) | Sección fijada (sticky) de 3 pantallas. Se encienden "Un dojang. / Todas las edades. / Un mismo camino." y luego la foto real del grupo crece de tarjeta a pantalla completa, con zoom inverso | Scroll nativo, sin scroll-jacking. El texto se apaga antes de que la foto lo cubra, así que nunca va sobre las caras. Sin soporte o con movimiento reducido es una sección normal |
+| **Manifiesto que se enciende** | Cada frase pasa de gris piedra a tinta al leerla, y "Vuelves." entra con un golpe de escala | El gris inicial ya cumple AA (5,2:1): nunca queda ilegible |
+
+**Qué se tomó de Apple y qué no.**
+- Se tomaron las secciones fijadas que cuentan una idea por pantalla, la tipografía enorme, el objeto que crece hasta llenar la pantalla y el texto que se enciende al leerlo.
+- No se tomaron el scroll secuestrado ni los videos pesados en el camino crítico. Tampoco las secuencias de cientos de imágenes: Apple las usa con fotos de producto, y aquí no hay material para eso.
+
+**"Animar con personas": lo que falta es material, no código.** Para que las personas se muevan de verdad hace falta video del club. La fotografía fija no se anima con IA: lo prohíbe el manifiesto Anti-Slop y podría alterar a menores. La ruta, cuando el club entregue clips:
+1. **Video de portada.** Clip de 6–10 s, silencioso y en bucle (saludo grupal o patada a cámara lenta), con la foto actual como póster. Se carga después del LCP, nunca con *Save-Data* ni con movimiento reducido, y lleva botón de pausa (WCAG 2.2.2).
+2. **Secuencia ligada al scroll.** Una patada de 2 s filmada a 60 fps se recorre con el scroll, al estilo Apple. Pide más peso: ir solo en una sección y medir con LHCI.
+3. **Consentimiento.** Los clips con menores siguen las mismas reglas que las fotos (`CONSENTIMIENTO_MENORES` y lista de exclusiones fuera del repositorio).
+
