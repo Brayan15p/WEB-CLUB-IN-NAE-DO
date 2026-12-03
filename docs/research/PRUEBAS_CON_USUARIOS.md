@@ -98,6 +98,25 @@ La portada abre con el "saludo" (DESIGN_SYSTEM §17). Para verlo de nuevo, abre 
 
 **Éxito:** el grupo con saludo recuerda más detalles de la marca (la línea roja, el logo, "perseverancia") y nadie dice que lo hizo esperar. Si dos o más personas dicen que molesta, se acorta a 0,6 s (la duración que pedía la guía) o se quita.
 
+## 5c. La página de historia (/historia/)
+
+Se prueba con el link de la vista previa, en el celular de la persona, antes de que el club la publique. Mínimo 5 personas que **no** entrenan en el club, al menos 2 de ellas jóvenes de 15 a 25 años. No se explica nada antes: solo "es la historia del Taekwondo y el Hapkido que va a tener la web del club". Las marcas rojas de "Pendiente" son para el club; avísale a la persona que no las tenga en cuenta.
+
+1. **Lectura libre (máximo 5 minutos).** "Léela como lo harías en tu casa. Puedes parar cuando quieras." Anota hasta qué capítulo llegó (el índice fijo de arriba lo dice) y si tocó el índice o el mapa.
+2. **Lo documentado y lo discutido.** "¿Hay algo en la página que los historiadores no tengan claro?" Éxito si menciona algún recuadro "En discusión": que la base técnica viene del karate, los Hwarang o el origen del Hapkido.
+3. **Encontrar una fuente.** "¿De dónde sale lo que dice sobre 1955?" Éxito si llega a la fuente en < 30 s, tocando el número volado.
+4. **Confianza (1 a 7).** "¿Cuánto le crees a esta página?" y "¿Te dan más ganas de conocer el club?"
+5. **La línea roja.** "¿Notaste algo que se movía mientras leías? ¿Te ayudó o te distrajo?"
+6. **Cierre.** "Si quisieras probar una clase, ¿qué harías ahora?" Éxito si toca "Reserva tu clase de prueba" sin buscar.
+
+**Éxito de la página:**
+- 3 de 5 llegan al capítulo VI;
+- 4 de 5 encuentran una fuente;
+- confianza promedio ≥ 5;
+- nadie dice que la línea lo distrajo.
+
+Esto alimenta la hipótesis de IMMERSIVE §5: quien lee la historia agenda más que el promedio.
+
 ## 6. Cómo registrar resultados
 
 Una hoja de cálculo con una fila por persona y por tarea, con estas columnas: grupo, tarea, acierto (sí/no), tiempo y comentario textual. **Sin nombres.** El resumen agregado (porcentajes y citas anónimas) se guarda en `docs/research/RESULTADOS_PRUEBAS.md` y alimenta el siguiente ciclo de diseño.
@@ -111,3 +130,6 @@ Una hoja de cálculo con una fila por persona y por tarea, con estas columnas: g
 | Saludo (H4): a 2 o más personas les molesta | Acortarlo a 0,6 s o quitarlo |
 | Jóvenes: "Para niños" | Más presencia de jóvenes y competencia en la portada |
 | Tarea > 60 s | Revisar el camino y acortar pasos |
+| Historia: menos de 3 de 5 llegan al capítulo VI | Acortar los capítulos II a V o mover el lazo con Bogotá más arriba |
+| Historia: a 2 o más personas la línea roja las distrae | Dejarla quieta, ya dibujada, como con movimiento reducido |
+| Historia: no distinguen lo documentado de lo discutido | Hacer más visibles los recuadros "En discusión" |

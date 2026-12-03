@@ -24,6 +24,11 @@
   --color-line: #231f2026;       /* bordes sutiles */
   --color-line-strong: #231f2066;
 
+  /* ── Color: papel y tinta coreanos (dirección Gil, KOREAN_MARTIAL_ART_DIRECTION §4; hoy solo en /historia/) ── */
+  --color-hanji: #ede5d3;        /* papel hanji: tinta 13:1, piedra 4,63:1, rojo-texto 4,83:1 */
+  --color-meok: #151213;         /* tinta meok: dobok 16,5:1, piedra clara 6,87:1 */
+  --color-red-on-meok: #ff4a50;  /* rojo para texto pequeño sobre meok: 5,63:1 */
+
   /* ── Roles semánticos ────────────────────────────────── */
   --bg: var(--color-dobok);
   --fg: var(--color-ink);

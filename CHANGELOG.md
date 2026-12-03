@@ -76,6 +76,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - una línea roja que se dibuja con la lectura (CSS, sin JS) y termina girando para subrayar "Reserva tu clase de prueba";
   - mapa de la península dibujado con datos de Natural Earth (dominio público). Funciona sin JS: cada punto lleva a su ficha;
   - 26 fuentes numeradas en orden de aparición, recuadros "En discusión" y marcas rojas visibles para todo lo que el club debe confirmar.
+- Fase 3 de `/historia/`: validación y camino a producción.
+  - Puerta de publicación: la página sale a producción solo con la aprobación del club y la firma de un maestro. Si queda algo pendiente que bloquea, el build falla con la lista.
+  - Al publicarse entra sola al sitemap, al menú, a `llms.txt` y al JSON-LD (`reviewedBy`).
+  - Las marcas rojas de la página y la lista del club salen de la misma función (`pendientes()`).
+  - Índice fijo con el capítulo actual (`<details>`, funciona sin JS) y esquema de obras de archivo con ficha tipográfica mientras no haya licencia.
+  - Guía de revisión para el club (`docs/design/HISTORIA_REVISION_CLUB.md`) y prueba con 5 personas (PRUEBAS_CON_USUARIOS §5c).
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.

@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { paginas, paginasPrototipo } from './paginas';
+import { pendientes } from '../src/lib/historia';
+import { capitulos } from '../src/data/historia';
 
 /**
  * Prototipo /historia/ (dirección C "Gil"): la línea del camino, el mapa sin JS, las notas y el coreano.
@@ -106,4 +108,56 @@ test('historia: todo texto en coreano va marcado lang="ko" (y traducido al lado)
     return malos;
   });
   expect(sinMarca).toEqual([]);
+});
+
+test('historia: las marcas rojas de la página son exactamente la lista de pendientes del club', async ({ page }) => {
+  await page.goto(RUTA);
+  const enPagina = await page.locator('[data-pendiente]').evaluateAll((els) =>
+    els.map((el) => `${el.getAttribute('data-pendiente')}:${el.getAttribute('data-bloquea')}`),
+  );
+  const lista = pendientes().map((p) => `${p.id}:${p.bloquea}`);
+  // Cada pendiente se ve al menos una vez, y no hay marcas que no estén en la lista.
+  expect([...new Set(enPagina)].sort()).toEqual([...lista].sort());
+});
+
+test('historia: el índice fijo dice en qué capítulo vas y lleva a cualquiera', async ({ page }) => {
+  await page.goto(RUTA);
+  const indice = page.locator('[data-indice-fijo]');
+  const resumen = indice.locator('summary');
+  await expect(resumen).toContainText('Capítulos');
+
+  const tercero = capitulos[2]!;
+  await page.locator(`#${tercero.id}`).evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await page.evaluate(() => window.scrollBy(0, 200));
+  await expect(resumen).toContainText(`${tercero.n} · ${tercero.titulo}`);
+  await expect(indice.locator(`a[href="#${tercero.id}"]`)).toHaveAttribute('aria-current', 'location');
+  await expect(indice.locator('a[aria-current]')).toHaveCount(1);
+
+  // Fijo arriba mientras se lee.
+  const top = await indice.evaluate((el) => el.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+  expect(top).toBeLessThan(200);
+
+  // Al elegir un capítulo, la lista se cierra y la página va a él.
+  await resumen.click();
+  await expect(indice.getByRole('navigation', { name: 'Ir a un capítulo' }).getByRole('link')).toHaveCount(capitulos.length);
+  const ultimo = capitulos.at(-1)!;
+  await indice.locator(`a[href="#${ultimo.id}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`#${ultimo.id}$`));
+  await expect(indice).not.toHaveAttribute('open', '');
+  await expect(resumen).toContainText(`${ultimo.n} · ${ultimo.titulo}`);
+});
+
+test('historia: el índice fijo funciona sin JavaScript (es un <details>)', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto(`http://localhost:4321${RUTA}`);
+  const indice = page.locator('[data-indice-fijo]');
+  await expect(indice.locator('summary')).toHaveText(/^capítulos$/i, { useInnerText: true });
+  await indice.locator('summary').click();
+  const enlaces = indice.getByRole('link');
+  await expect(enlaces).toHaveCount(capitulos.length);
+  await enlaces.nth(3).click();
+  await expect(page).toHaveURL(new RegExp(`#${capitulos[3]!.id}$`));
+  await ctx.close();
 });

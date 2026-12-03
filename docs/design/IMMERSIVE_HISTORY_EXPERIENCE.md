@@ -170,9 +170,9 @@ Lista numerada de fuentes con enlace, y créditos de las obras de archivo y del 
 
 ## 6. Prototipo (hecho el 2026-12-03, fase 2)
 
-**Dónde está.** En `src/pages/historia/[...prototipo].astro`. Los datos y las fuentes viven en `src/data/historia.ts` y el mapa en `src/data/mapa-corea.ts`, generado una sola vez con `scripts/mapa-corea.mjs` a partir de Natural Earth.
+**Dónde está.** En `src/pages/historia/[...ruta].astro` (antes `[...prototipo].astro`). Los datos y las fuentes viven en `src/data/historia.ts` y el mapa en `src/data/mapa-corea.ts`, generado una sola vez con `scripts/mapa-corea.mjs` a partir de Natural Earth.
 
-**Puerta.** La página se genera solo en desarrollo, en las vistas previas de Vercel y con `PROTOTIPOS=1` (`src/lib/prototipos.ts`). Lleva `noindex`, no aparece en el menú ni en el sitemap y muestra un aviso visible de que es un prototipo. Para publicarla hacen falta tres cosas: la aprobación del club, la firma de un maestro en `REVISADO_POR` y quitar la puerta.
+**Puerta.** La página se genera solo en desarrollo, en las vistas previas de Vercel y con `PROTOTIPOS=1` (`src/lib/prototipos.ts`). Lleva `noindex`, no aparece en el menú ni en el sitemap y muestra un aviso visible de que es un prototipo. La fase 3 (§7) cambió cómo se publica.
 
 **Qué tiene.** Los seis capítulos, no solo el I, el III y el VI: el contenido con fuente alcanzaba para todos. Lo que depende del club aparece como marca roja "Pendiente":
 - la frase de marca;
@@ -187,7 +187,7 @@ Lista numerada de fuentes con enlace, y créditos de las obras de archivo y del 
 2. **La línea va por tramos**, uno por capítulo y todos en la misma x. Cada tramo se dibuja con su propio `view()`, con la punta siempre a media pantalla (`animation-range: cover 50vh cover calc(100% - 50vh)`), y usa `scale`, que no repinta. El último tramo termina en el borde del botón, gira y lo subraya.
 3. **El mapa no usa JS** (antes se calculaban ≤ 3 KB). Los puntos son enlaces a fichas y la ficha elegida se resalta con `:target`. La página no envía nada de JS propio.
 4. **Las obras de archivo son fichas tipográficas** mientras no haya licencia (ASSETS §2).
-5. **Los capítulos son `h2`** y el índice está en la portada. El índice fijo con capítulo actual queda para la versión final, si el club lo quiere.
+5. **Los capítulos son `h2`** y el índice está en la portada. En la fase 3 se sumó el índice fijo con el capítulo actual (§7).
 
 **Medición** (Lighthouse en local, un móvil simulado):
 - rendimiento 100 y accesibilidad 100;
@@ -200,3 +200,42 @@ El SEO marca 0,69 solo por el `noindex`, como corresponde. Pruebas en `tests/his
 1. Revisión con el club.
 2. Prueba con 5 personas (PRUEBAS_CON_USUARIOS).
 3. Entrevista con los maestros (HERITAGE §6) para completar VI.2 y VI.3.
+
+---
+
+## 7. Validación y camino a producción (fase 3, 2026-12-03)
+
+**Puerta de publicación** (`src/lib/historia.ts`):
+- La página tiene dos estados: en revisión y publicada.
+- Pasa a publicada solo cuando `src/data/historia.ts` tiene la fecha de aprobación del club (`decisiones.aprobadaPorClub`) y el nombre del maestro que firma (`decisiones.revisadoPor`).
+- Al publicarse:
+  - se genera también en producción;
+  - pierde el `noindex` y el aviso;
+  - entra al sitemap, al menú y a `llms.txt`;
+  - su JSON-LD lleva `reviewedBy`.
+- Si en ese momento queda algo que bloquea, **el build falla** y lista lo que falta. Así nunca sale a la web pública un "por confirmar".
+
+**Una sola lista de pendientes.** `pendientes()` produce, a la vez, las marcas rojas de la página y la lista que lee el club (`docs/design/HISTORIA_REVISION_CLUB.md`). Una prueba vigila que coincidan.
+
+**Piezas nuevas:**
+- `Pendiente.astro`: la marca roja, que en producción no imprime nada.
+- `ObraArchivo.astro`: la imagen con su crédito si la licencia está verificada; si no, la ficha tipográfica.
+- `IndiceFijo.astro`: una barra `<details>` que dice en qué capítulo vas (`aria-current="location"`). Usa < 1 KB de JS y funciona igual sin JS.
+- Tokens `--color-hanji`, `--color-meok` y `--color-red-on-meok` en `tokens.css`.
+
+**Simulaciones hechas, con datos de prueba que luego se descartaron:**
+- Aprobada pero con bloqueos: el build falla con 5 bloqueos (frase, trigramas, linaje, 1964 y Polideportes).
+- Todo resuelto: la página sale en producción, en el sitemap, en el menú y en `llms.txt`, sin `noindex` ni marcas, con `reviewedBy`.
+
+**Pruebas:**
+- `tests/historia-publicacion.spec.ts`: la lógica de la puerta, con estados de ejemplo. Corre también sin prototipos.
+- `tests/historia.spec.ts`: las marcas coinciden con la lista, y el índice fijo se prueba con y sin JS.
+
+**Validación con personas:** PRUEBAS_CON_USUARIOS §5c.
+
+**Siguiente** (depende del club):
+1. Reunión de revisión con la tabla de HISTORIA_REVISION_CLUB §2.
+2. Prueba con 5 personas.
+3. Entrevista con los maestros.
+4. Licencia de *Ssireum*.
+

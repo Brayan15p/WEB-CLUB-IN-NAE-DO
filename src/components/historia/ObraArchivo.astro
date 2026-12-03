@@ -1,0 +1,80 @@
+---
+/**
+ * Obra de archivo (EDITORIAL_VISUAL_ASSETS §2). Con licencia verificada y reproducción en el repositorio, se
+ * muestra la obra con su ficha y crédito exacto. Si no, una ficha tipográfica: el relato no depende de la imagen.
+ */
+import { Picture } from 'astro:assets';
+import type { ObraArchivo } from '../../data/historia';
+import Nota from './Nota.astro';
+interface Props {
+  obra: ObraArchivo;
+}
+const { obra } = Astro.props;
+const conImagen = obra.verificado && obra.imagen && obra.alt && obra.credito;
+---
+{conImagen ? (
+  <figure class="obra-archivo">
+    <Picture src={obra.imagen!} alt={obra.alt!} widths={[360, 640, 960]} sizes="(min-width: 48rem) 20rem, 100vw" formats={['avif', 'webp']} loading="lazy" />
+    <figcaption>
+      <strong>{obra.titulo}</strong>
+      {obra.tituloKo && <Fragment> (<span lang="ko">{obra.tituloKo}</span>, {obra.tituloKoEs})</Fragment>} · {obra.autor} · {obra.fecha}
+      <br />
+      {obra.urlFuente ? <a href={obra.urlFuente} rel="noopener">{obra.credito}</a> : obra.credito}
+      <Nota id={obra.fuente} />
+    </figcaption>
+  </figure>
+) : (
+  <div class="ficha-obra">
+    <p class="ficha-obra__nombre">{obra.titulo}</p>
+    {obra.tituloKo && (
+      <p class="ficha-obra__ko">
+        <span lang="ko">{obra.tituloKo}</span>
+        {obra.tituloKoEs && <span class="visually-hidden">: {obra.tituloKoEs}</span>}
+      </p>
+    )}
+    <p class="ficha-obra__datos">
+      {obra.autor} · {obra.fecha}
+      <br />
+      {obra.institucion}
+    </p>
+  </div>
+)}
+
+<style>
+  .ficha-obra {
+    padding: var(--space-6) var(--space-5);
+    border: 1px solid var(--color-ink);
+    box-shadow: 6px 6px 0 var(--color-ink);
+    background: var(--color-dobok);
+    color: var(--color-ink);
+  }
+  .ficha-obra p {
+    margin: 0;
+  }
+  .ficha-obra__nombre {
+    font: 800 var(--step-3) / 1 var(--font-display);
+    text-transform: uppercase;
+  }
+  .ficha-obra__ko {
+    font: 400 var(--step-3) / 1.2 var(--font-korean);
+    color: var(--color-red-text);
+    margin-block: var(--space-2) var(--space-4) !important;
+  }
+  .ficha-obra__datos {
+    font-size: var(--step--1);
+    color: var(--color-stone);
+  }
+  .obra-archivo {
+    margin: 0;
+  }
+  .obra-archivo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-ink);
+  }
+  .obra-archivo figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--step--1);
+  }
+</style>

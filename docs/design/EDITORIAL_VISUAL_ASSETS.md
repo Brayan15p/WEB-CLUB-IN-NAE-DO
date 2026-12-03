@@ -28,10 +28,11 @@
 | Murales de Goguryeo (Gakjeochong, ssireum) | Lucha | Ji'an (China) y Corea del Norte | Dominio público (s. IV–VI) | **Las fotos de los murales sí tienen derechos**: solo con licencia | Opcional. Si no hay licencia, se nombra el mural sin imagen |
 | Fotografías del siglo XX (Song Deok-gi, kwans, Kukkiwon 1972) | Personas y lugares | Archivos de prensa, Kukkiwon, Archivo Nacional de Corea | **Con derechos** | Licencia explícita o no se usan | Capítulos III y IV, si se consigue |
 
-**Ficha obligatoria de cada imagen de archivo.** Va visible en el pie y además en `src/data/archivo.ts`:
+**Ficha obligatoria de cada imagen de archivo.** Va visible en el pie y además en la lista `archivo` de `src/data/historia.ts`:
 
 ```ts
-// Propuesta de esquema (fase 3). Igual que club.ts: fuente y verificado.
+// Esquema resumido; el completo está en src/data/historia.ts (fase 3). Igual que club.ts: fuente y verificado.
+// Mientras `verificado` sea false (o falte la imagen), la página muestra una ficha tipográfica.
 type ObraArchivo = {
   id: string;
   titulo: string;           // "Ssireum"
@@ -140,7 +141,7 @@ Se mantiene el brief de CREATIVE_DIRECTION §4 y se añaden estas tomas:
 ## 7. Checklist por recurso (antes de que entre al sitio)
 
 - [ ] El origen es uno de los 4 de §1.
-- [ ] La licencia está leída y archivada fuera del repositorio, y la ficha existe en `archivo.ts`.
+- [ ] La licencia está leída y archivada fuera del repositorio, y la ficha existe en `archivo` (`src/data/historia.ts`).
 - [ ] El crédito es visible en el pie.
 - [ ] Hay `alt` descriptivo. Si es una obra de arte, el `alt` dice qué muestra; la ficha dice qué es.
 - [ ] No aparecen menores sin consentimiento.

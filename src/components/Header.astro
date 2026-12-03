@@ -3,6 +3,7 @@ import Logo from './Logo.astro';
 import { club, enlaceContacto } from '../data/club';
 import { afiliaciones, maxDan } from '../lib/cifras';
 import { piezasPublicadas } from '../lib/dojang';
+import { historiaPublicada } from '../lib/historia';
 
 /**
  * Encabezado "Papel y sello" (DESIGN_SYSTEM §16). Decisiones tomadas de la investigación:
@@ -26,6 +27,9 @@ const hayRevista = (await piezasPublicadas()).length > 0;
 const clubLinks = [
   { href: '/el-club/', label: 'Filosofía e historia', ko: '인내도', texto: 'Qué significa el nombre y qué nos respalda.' },
   { href: '/maestros/', label: 'Maestros', ko: '사범님', texto: 'Quién enseña y con qué grado.' },
+  ...(historiaPublicada
+    ? [{ href: '/historia/', label: 'Historia', texto: 'Del Taekwondo y el Hapkido, de Corea a Bogotá, con fuentes.' }]
+    : []),
   { href: '/sede/', label: 'Cómo llegar', ko: '도장', texto: [contacto.direccion, contacto.localidad].filter(Boolean).join(', ') },
   { href: '/preguntas-frecuentes/', label: 'Preguntas frecuentes', texto: 'Qué llevar, experiencia previa y respaldo de los grados.' },
   ...(hayRevista ? [{ href: '/do-jang/', label: 'DO JANG, la revista', texto: 'Técnica, filosofía y comunidad.' }] : []),

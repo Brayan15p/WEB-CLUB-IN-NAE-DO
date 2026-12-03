@@ -4,8 +4,75 @@
  * y cada hecho con su certeza. Si un dato no está aquí con fuente, no va en la página (CLAUDE.md #1).
  */
 
-/** Mientras un maestro no firme la revisión, la página no se publica (HERITAGE, cabecera). */
-export const REVISADO_POR: string | null = null; // TODO(club): nombre del maestro que revisa
+/**
+ * Lo que decide el club antes de publicar (fase 3; lista completa en docs/design/HISTORIA_REVISION_CLUB.md).
+ * La página se publica en producción solo con `aprobadaPorClub` y `revisadoPor`. Si al publicar queda algo
+ * pendiente que bloquea, el build falla con la lista (src/lib/historia.ts). Nada de esto se adivina: cada
+ * valor lo escribe quien tenga la respuesta del club.
+ */
+export const decisiones: {
+  /** Fecha (AAAA-MM-DD) en que el club aprobó publicar la página, según el acta o el mensaje que lo diga. */
+  aprobadaPorClub: string | null;
+  /** Nombre del maestro que revisó la historia (HERITAGE, cabecera). Se muestra al final de la página. */
+  revisadoPor: string | null;
+  /** ¿El club aprueba la frase "La perseverancia es un camino." (BRAND_STRATEGY §3)? */
+  fraseAprobada: boolean;
+  /** ¿Se cuenta el linaje YMCA Kwon Bop Bu → Chang Moo Kwan (HERITAGE §6.1)? 'no' quita ese recuadro. */
+  linajeChangMooKwan: 'pendiente' | 'si' | 'no';
+  /** ¿Un maestro confirmó los significados de los trigramas que se enseñan en el club (HERITAGE §2.4)? */
+  trigramasConfirmados: boolean;
+} = {
+  aprobadaPorClub: null, // TODO(club)
+  revisadoPor: null, // TODO(club): nombre del maestro que revisa
+  fraseAprobada: false, // TODO(club)
+  linajeChangMooKwan: 'pendiente', // TODO(club)
+  trigramasConfirmados: false, // TODO(club)
+};
+
+/**
+ * Obras de archivo (EDITORIAL_VISUAL_ASSETS §2). Sin licencia leída y archivada (`verificado: true`) y sin
+ * imagen en el repositorio, la página muestra una ficha tipográfica en su lugar. Nunca se colorea, se
+ * "restaura" con IA ni se anima una obra.
+ */
+export type ObraArchivo = {
+  id: string;
+  titulo: string;
+  tituloKo?: string;
+  /** Traducción de `tituloKo` (CLAUDE.md: coreano siempre traducido). */
+  tituloKoEs?: string;
+  autor: string;
+  fecha: string;
+  institucion: string;
+  licencia: 'dominio-publico' | 'KOGL-1' | 'permiso-escrito' | null;
+  /** Página del objeto en la institución, no la imagen suelta. */
+  urlFuente: string | null;
+  /** Texto de crédito exacto que pide la institución. */
+  credito: string | null;
+  /** Fuente de la historia que documenta la obra (lista `fuentes`). */
+  fuente: string;
+  verificado: boolean;
+  /** Reproducción en src/assets/archivo/, solo cuando la licencia está verificada. */
+  imagen?: ImageMetadata;
+  /** Texto alternativo de la reproducción: qué se ve, no qué significa. */
+  alt?: string;
+};
+
+export const archivo: ObraArchivo[] = [
+  {
+    id: 'ssireum',
+    titulo: 'Ssireum',
+    tituloKo: '씨름',
+    tituloKoEs: 'lucha coreana',
+    autor: 'Kim Hong-do',
+    fecha: 'finales del s. XVIII',
+    institucion: 'Museo Nacional de Corea',
+    licencia: null, // TODO(club): verificar KOGL tipo 1 en el e-Museum (ASSETS §2)
+    urlFuente: null,
+    credito: null,
+    fuente: 'danwon',
+    verificado: false,
+  },
+];
 
 export type FuenteHistoria = {
   id: string;

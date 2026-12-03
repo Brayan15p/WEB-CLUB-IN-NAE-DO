@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { club, direccionCompleta } from '../data/club';
 import { piezasPublicadas } from '../lib/dojang';
+import { historiaPublicada } from '../lib/historia';
 
 /**
  * llms.txt (propuesta llmstxt.org): resumen en Markdown para asistentes de IA.
@@ -40,6 +41,9 @@ export const GET: APIRoute = async () => {
     '## El club',
     '',
     `- [Filosofía, historia y respaldo institucional](${u('/el-club/')})`,
+    ...(historiaPublicada
+      ? [`- [Historia del Taekwondo y el Hapkido, de Corea a Bogotá](${u('/historia/')}): contada con fuentes; lo discutido se marca como tal.`]
+      : []),
     `- [Maestros](${u('/maestros/')})`,
     ...maestros,
     '',

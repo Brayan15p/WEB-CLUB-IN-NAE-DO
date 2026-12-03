@@ -1,0 +1,156 @@
+---
+/**
+ * Índice fijo de la historia (IMMERSIVE §3): una barra delgada que acompaña la lectura y dice en qué capítulo
+ * vas. Al tocarla se despliega la lista de los seis. Es un <details>: sin JavaScript funciona igual (dice
+ * "Capítulos" y abre la lista). Con JavaScript (< 1 KB) marca el capítulo actual con aria-current="location".
+ * Cuando el encabezado del sitio vuelve a aparecer, la barra baja para no quedar tapada.
+ */
+import { capitulos } from '../../data/historia';
+import Trigrama from './Trigrama.astro';
+---
+<details class="indice-fijo" data-indice-fijo>
+  <summary>
+    <span class="indice-fijo__actual" data-actual>Capítulos</span>
+    <span class="indice-fijo__total" aria-hidden="true" data-total hidden>de {capitulos.at(-1)?.n}</span>
+  </summary>
+  <nav aria-label="Ir a un capítulo">
+    <ol role="list">
+      {capitulos.map((c) => (
+        <li>
+          <a href={`#${c.id}`} data-titulo={`${c.n} · ${c.titulo}`}>
+            <Trigrama nombre={c.trigrama} />
+            <span class="indice-fijo__n">{c.n}</span>
+            <span>{c.titulo}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</details>
+
+<script>
+  const indice = document.querySelector<HTMLDetailsElement>('[data-indice-fijo]');
+  const actual = indice?.querySelector<HTMLElement>('[data-actual]');
+  const enlaces = new Map(
+    [...(indice?.querySelectorAll<HTMLAnchorElement>('nav a') ?? [])].map((a) => [a.hash.slice(1), a]),
+  );
+  if (indice && actual && 'IntersectionObserver' in window) {
+    // Capítulo actual = el que cruza la línea de lectura, a un 40 % de la altura de la pantalla.
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) {
+          if (!e.isIntersecting) continue;
+          for (const a of enlaces.values()) a.removeAttribute('aria-current');
+          const a = enlaces.get(e.target.id);
+          if (!a) continue;
+          a.setAttribute('aria-current', 'location');
+          actual.textContent = a.dataset['titulo'] ?? '';
+          indice.querySelector<HTMLElement>('[data-total]')?.removeAttribute('hidden');
+        }
+      },
+      { rootMargin: '-40% 0px -59% 0px' },
+    );
+    for (const id of enlaces.keys()) {
+      const seccion = document.getElementById(id);
+      if (seccion) observador.observe(seccion);
+    }
+    for (const a of enlaces.values()) a.addEventListener('click', () => (indice.open = false));
+  }
+</script>
+
+<style>
+  .indice-fijo {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--color-dobok);
+    color: var(--color-ink);
+    border-block-end: 1px solid var(--color-line-strong);
+    --focus-ring: var(--color-blue);
+    transition: top 280ms var(--ease-strike);
+  }
+  /* Si el encabezado del sitio está a la vista, la barra va debajo de él. */
+  :global(body:has(.site-header:not([data-oculto]))) .indice-fijo {
+    top: var(--header-h);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .indice-fijo {
+      transition: none;
+    }
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding-inline: max(var(--gutter), (100% - var(--max-width)) / 2);
+    font: 600 var(--step--1) / 1.2 var(--font-text);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '';
+    margin-inline-start: auto;
+    inline-size: 0.55em;
+    block-size: 0.55em;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    rotate: 45deg;
+    translate: 0 -0.15em;
+  }
+  [open] > summary::after {
+    rotate: 225deg;
+    translate: 0 0.15em;
+  }
+  .indice-fijo__total {
+    color: var(--color-stone);
+  }
+  /* La lista se superpone a la página: abrirla no empuja el texto ni cambia el capítulo actual. */
+  nav {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    max-block-size: calc(100dvh - var(--header-h) - var(--tap-min));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 max(var(--gutter), (100% - var(--max-width)) / 2) var(--space-4);
+    background: var(--color-dobok);
+    border-block-end: 1px solid var(--color-line-strong);
+    box-shadow: 0 12px 24px -16px rgb(35 31 32 / 0.45);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0 var(--space-6);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    border-block-start: 1px solid var(--color-line);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a :global(.trigrama) {
+    color: var(--color-red);
+  }
+  a[aria-current] {
+    color: var(--color-red-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .indice-fijo__n {
+    font: 700 var(--step--1) / 1 var(--font-display);
+    min-inline-size: 2.2em;
+    color: var(--color-stone);
+  }
+</style>

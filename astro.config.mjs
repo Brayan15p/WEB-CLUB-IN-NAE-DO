@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync } from 'node:fs';
+import { historiaPublicada } from './src/lib/historia.ts';
 
 // ¿Hay piezas publicadas en DO JANG? Si no, su portada lleva noindex y sale del sitemap.
 const dir = './src/content/do-jang';
@@ -20,8 +21,8 @@ export default defineConfig({
         !page.includes('/horarios-y-precios/') &&
         !page.includes('/clase-de-prueba/recibido/') &&
         !page.includes('/clase-de-prueba/no-enviado/') &&
-        // Prototipos para revisión del club: noindex y fuera del sitemap (src/lib/prototipos.ts).
-        !page.includes('/historia/') &&
+        // /historia/ entra solo publicada; en revisión lleva noindex (src/lib/historia.ts).
+        (historiaPublicada || !page.includes('/historia/')) &&
         (hayPublicadas || !page.endsWith('/do-jang/')),
     }),
   ],

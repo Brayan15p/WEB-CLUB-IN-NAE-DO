@@ -1,11 +1,13 @@
 ---
 /**
- * /historia/ · PROTOTIPO para revisión del club (fase 2 de "The Art of Perseverance", dirección C "Gil 길").
+ * /historia/ · Dirección C "Gil 길" de "The Art of Perseverance".
  * Guion: docs/design/IMMERSIVE_HISTORY_EXPERIENCE.md · Datos: src/data/historia.ts (HERITAGE, con fuentes).
  *
- * Puerta: solo existe en desarrollo, en vistas previas de Vercel y con PROTOTIPOS=1 (src/lib/prototipos.ts).
- * En un build de producción getStaticPaths no devuelve rutas y la página no se genera. Además lleva noindex
- * y está fuera del menú y del sitemap. Para publicarla hace falta la firma de un maestro (REVISADO_POR).
+ * Dos estados (src/lib/historia.ts):
+ * - En revisión: solo en desarrollo, vistas previas de Vercel y con PROTOTIPOS=1. Lleva noindex, está fuera del
+ *   menú y del sitemap, y muestra en rojo cada cosa que el club debe confirmar.
+ * - Publicada: cuando el club la aprueba y un maestro firma (`decisiones`). Entra al menú, al sitemap y a
+ *   llms.txt. Si queda un pendiente que bloquea, el build falla con la lista.
  *
  * El camino: una línea roja en el carril izquierdo que se dibuja con la lectura (CSS scroll-driven,
  * 0 KB de JS), atraviesa los seis capítulos y termina girando para subrayar "Reserva tu clase de prueba".
@@ -16,19 +18,27 @@ import TintaSol from '../../components/TintaSol.astro';
 import Trigrama from '../../components/historia/Trigrama.astro';
 import Nota from '../../components/historia/Nota.astro';
 import MapaCorea from '../../components/historia/MapaCorea.astro';
+import ObraArchivo from '../../components/historia/ObraArchivo.astro';
+import Pendiente from '../../components/historia/Pendiente.astro';
+import IndiceFijo from '../../components/historia/IndiceFijo.astro';
 import { mostrarPrototipos } from '../../lib/prototipos';
-import { capitulos, trigramas, fuentes, lazo, REVISADO_POR } from '../../data/historia';
+import { historiaPublicada, historiaEnRevision, verificarPublicable, pendiente } from '../../lib/historia';
+import { capitulos, trigramas, fuentes, lazo, decisiones, archivo } from '../../data/historia';
 import { club } from '../../data/club';
 import { breadcrumbJsonLd } from '../../lib/seo';
 
 export function getStaticPaths() {
-  return mostrarPrototipos ? [{ params: { prototipo: undefined } }] : [];
+  // Publicar con pendientes que bloquean rompe el build a propósito (con la lista de lo que falta).
+  verificarPublicable();
+  return historiaPublicada || mostrarPrototipos ? [{ params: { ruta: undefined } }] : [];
 }
 
 const crumbs = [{ href: '/historia/', label: 'Historia' }];
 const cap = Object.fromEntries(capitulos.map((c) => [c.id, c]));
 
 const personeria = club.credenciales.find((c) => c.valor.titulo === 'Personería jurídica');
+const ssireum = archivo.find((o) => o.id === 'ssireum')!;
+const conLinaje = decisiones.linajeChangMooKwan !== 'no';
 
 // Borde de pincel entre el papel (hanji) y la tinta (meok): irregular pero siempre igual (semilla fija).
 let semilla = 7;
@@ -46,12 +56,25 @@ const articulo = {
   publisher: { '@id': `${club.url}/#club` },
   citation: fuentes.map((f) => f.url),
 };
+// Quién revisó: solo cuando se ve en la página (schema = contenido visible, CLAUDE.md #7).
+const pagina = decisiones.revisadoPor
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      url: new URL('/historia/', club.url).href,
+      reviewedBy: { '@type': 'Person', name: decisiones.revisadoPor },
+      mainEntity: { '@type': 'Article', headline: articulo.headline },
+    }
+  : undefined;
+const titulo = 'Historia del Taekwondo y el Hapkido: de Corea a Bogotá';
+const descripcion =
+  'La historia del Taekwondo y el Hapkido contada con fuentes, desde los juegos de Corea hasta el dojang de IN NAE DO en Bogotá.';
 ---
 <BaseLayout
-  title="Historia del Taekwondo y el Hapkido: de Corea a Bogotá (prototipo)"
-  description="Prototipo para revisión del club: la historia del Taekwondo y el Hapkido contada con fuentes, desde los juegos de Corea hasta el dojang de IN NAE DO en Bogotá."
-  jsonLd={[breadcrumbJsonLd(crumbs), articulo]}
-  noindex
+  title={historiaPublicada ? titulo : `${titulo} (prototipo)`}
+  description={historiaPublicada ? descripcion : `Prototipo para revisión del club. ${descripcion}`}
+  jsonLd={[breadcrumbJsonLd(crumbs), articulo, ...(pagina ? [pagina] : [])]}
+  noindex={!historiaPublicada}
 >
   <div class="historia">
     <header class="capitulo capitulo--hanji portada">
@@ -62,10 +85,12 @@ const articulo = {
             <li><span aria-current="page">Historia</span></li>
           </ol>
         </nav>
-        <p class="aviso" role="note">
-          <strong>Prototipo para revisión del club.</strong> No está publicado ni lo ha revisado un maestro. Las
-          marcas rojas señalan lo que falta confirmar.
-        </p>
+        {historiaEnRevision && (
+          <p class="aviso" role="note">
+            <strong>Prototipo para revisión del club.</strong> No está publicado. Las marcas rojas señalan lo que falta
+            confirmar; las que dicen “para publicar” bloquean la publicación.
+          </p>
+        )}
         <p class="eyebrow">Historia</p>
         <h1 class="portada__titulo">La perseverancia es un camino.</h1>
         <p class="portada__bajada">
@@ -85,13 +110,12 @@ const articulo = {
             ))}
           </ol>
         </nav>
-        <p class="pendiente" role="note">
-          Pendiente del club: aprobar la frase “La perseverancia es un camino.” (BRAND_STRATEGY §3).
-        </p>
+        <Pendiente id="frase" />
       </div>
     </header>
 
     <article class="relato" aria-label="Historia en seis capítulos">
+      <IndiceFijo />
 
       {/* I · 건 · El nombre ------------------------------------------------------------------- */}
       <section id="el-nombre" class="capitulo capitulo--hanji" aria-labelledby="el-nombre-t">
@@ -128,6 +152,7 @@ const articulo = {
                 ¿Y los símbolos de cada capítulo? Son trigramas. Desde 1971, cada forma <i>Taegeuk</i> que aprende un alumno
                 de la línea Kukkiwon se asocia a uno<Nota id="taegeuk" />. Esta historia usa los seis primeros, en orden.
               </p>
+              <Pendiente id="trigramas" />
             </div>
           </div>
           <div class="nombre__tinta">
@@ -149,18 +174,14 @@ const articulo = {
           <h2 id="antes-del-nombre-t" class="capitulo__titulo">Antes del nombre</h2>
 
           <div class="obra">
-            <div class="ficha-obra">
-              <p class="ficha-obra__nombre">Ssireum</p>
-              <p lang="ko" class="ficha-obra__ko">씨름</p>
-              <p class="ficha-obra__datos">Kim Hong-do · finales del s. XVIII<br />Museo Nacional de Corea</p>
-            </div>
+            <ObraArchivo obra={ssireum} />
             <div class="prose">
               <p>
                 Mucho antes de que existiera la palabra <i>Taekwondo</i>, en Corea ya se luchaba por deporte y por
                 fiesta. A finales del siglo XVIII, el pintor Kim Hong-do dibujó un combate de <i>ssireum</i>{' '}
                 (<span lang="ko">씨름</span>, la lucha coreana) rodeado de público<Nota id="danwon" />.
               </p>
-              <p class="pendiente">Pendiente: licencia de la imagen de archivo. Mientras tanto, va esta ficha tipográfica.</p>
+              <Pendiente id="obra-ssireum" />
             </div>
           </div>
 
@@ -227,6 +248,7 @@ const articulo = {
             </p>
           </div>
 
+          {conLinaje && (
           <div class="linaje bloque">
             <p class="linaje__cadena">
               <span>YMCA Kwon Bop Bu <small>1946</small></span>
@@ -240,11 +262,9 @@ const articulo = {
                 World Taekwondo Chang Moo Kwan.
               </p>
             </div>
-            <p class="pendiente">
-              Pendiente del club: confirmar que este es el linaje que quieren contar (HERITAGE §6.1). Si no, este
-              recuadro se quita.
-            </p>
+            <Pendiente id="linaje" />
           </div>
+          )}
         </div>
       </section>
 
@@ -370,7 +390,7 @@ const articulo = {
                 <p>
                   {h.texto}
                   <Nota id={h.fuente} />
-                  {h.porConfirmar && <span class="pendiente pendiente--linea">Por confirmar: una sola fuente.</span>}
+                  <Pendiente id={`lazo-${h.anio}`} linea etiqueta="Por confirmar: una sola fuente" />
                 </p>
               </li>
             ))}
@@ -389,11 +409,12 @@ const articulo = {
           </p>
 
           {/* TODO(club): VI.2 la cadena de maestros hasta Corea (entrevista, HERITAGE §6.2). VI.3 los valores con
-              las palabras del club (HERITAGE §1.1). Sin eso, estos cuadros no se publican. */}
-          <p class="pendiente bloque">
-            Pendiente del club: nuestro eslabón, la cadena de maestros de IN NAE DO hasta Corea, y los valores con las
-            palabras del club. Salen de la entrevista con los maestros.
-          </p>
+              las palabras del club (HERITAGE §1.1). Mientras no existan, estos cuadros no aparecen. */}
+          {pendiente('eslabon') && (
+            <div class="bloque">
+              <Pendiente id="eslabon" />
+            </div>
+          )}
 
           <div class="final">
             <p class="final__texto">
@@ -415,25 +436,22 @@ const articulo = {
           {fuentes.map((f, i) => (
             <li id={`fuente-${i + 1}`}>
               <a href={f.url} rel="noopener">{f.titulo}</a>
-              {f.verif === 'NV' && <span class="pendiente pendiente--linea">Sin verificar</span>}
+              <Pendiente id={`fuente-${f.id}`} linea etiqueta="Sin verificar" />
             </li>
           ))}
         </ol>
         <p class="revision">
           Revisado por:{' '}
-          {REVISADO_POR ?? <span class="pendiente pendiente--linea">pendiente de la firma de un maestro</span>}
+          {decisiones.revisadoPor ?? <Pendiente id="revision" linea etiqueta="pendiente de la firma de un maestro" />}
         </p>
+        <Pendiente id="aprobacion" />
       </div>
     </section>
   </div>
 </BaseLayout>
 
 <style>
-  /* Colores propios del prototipo. Si el club aprueba la dirección, pasan a tokens.css (MARTIAL_ART_DIRECTION §4). */
   .historia {
-    --historia-hanji: #ede5d3;
-    --historia-meok: #151213;
-    --historia-rojo-meok: #ff4a50;
     /* Carril de la línea del camino: 28 px en móvil, 64 px en escritorio (IMMERSIVE §1). */
     --carril: clamp(1.75rem, 1rem + 3vw, 4rem);
     /* Borde izquierdo de .container, para que la línea quede alineada en todas las secciones. */
@@ -446,14 +464,16 @@ const articulo = {
     padding-block: var(--section);
   }
   .capitulo--hanji {
-    background: var(--historia-hanji);
+    background: var(--color-hanji);
     color: var(--color-ink);
   }
   .capitulo--meok {
-    background: var(--historia-meok);
+    background: var(--color-meok);
     color: var(--color-dobok);
     --fg-muted: var(--color-stone-light);
     --focus-ring: var(--color-dobok);
+    /* Marcas de pendientes (src/components/historia/Pendiente.astro) sobre tinta. */
+    --pendiente-color: var(--color-red-on-meok);
   }
   .capitulo__cuerpo {
     padding-inline-start: var(--carril);
@@ -561,7 +581,7 @@ const articulo = {
     block-size: 1.6em;
   }
   .capitulo--meok .marca :global(.trigrama) {
-    color: var(--historia-rojo-meok);
+    color: var(--color-red-on-meok);
   }
   .marca [lang='ko'] {
     font-family: var(--font-korean);
@@ -649,29 +669,6 @@ const articulo = {
       grid-template-columns: minmax(14rem, 20rem) 1fr;
     }
   }
-  .ficha-obra {
-    padding: var(--space-6) var(--space-5);
-    border: 1px solid var(--color-ink);
-    box-shadow: 6px 6px 0 var(--color-ink);
-    background: var(--color-dobok);
-  }
-  .ficha-obra p {
-    margin: 0;
-  }
-  .ficha-obra__nombre {
-    font: 800 var(--step-3) / 1 var(--font-display);
-    text-transform: uppercase;
-  }
-  .ficha-obra__ko {
-    font: 400 var(--step-3) / 1.2 var(--font-korean);
-    color: var(--color-red-text);
-    margin-block: var(--space-2) var(--space-4) !important;
-  }
-  .ficha-obra__datos {
-    font-size: var(--step--1);
-    color: var(--fg-muted);
-  }
-
   /* "En discusión": texto visible, no solo color */
   .discusion {
     margin-top: var(--space-6);
@@ -700,23 +697,6 @@ const articulo = {
     color: var(--color-dobok);
   }
 
-  /* Marcas de lo que falta: visibles a propósito en el prototipo */
-  .pendiente {
-    margin: var(--space-4) 0 0;
-    max-width: 60ch;
-    padding: var(--space-2) var(--space-3);
-    border: 1px dashed currentColor;
-    color: var(--color-red-text);
-    font-size: var(--step--1);
-  }
-  .capitulo--meok .pendiente {
-    color: var(--historia-rojo-meok);
-  }
-  .pendiente--linea {
-    display: inline-block;
-    margin: 0 0 0 0.5em;
-    padding: 0 0.4em;
-  }
 
   /* Mapa */
   .mapa__titulo {
@@ -733,7 +713,7 @@ const articulo = {
     bottom: calc(100% - 1px);
     width: 100%;
     height: clamp(1.25rem, 3vw, 2.5rem);
-    fill: var(--historia-meok);
+    fill: var(--color-meok);
   }
   .anio {
     font: 800 clamp(5rem, 3rem + 14vw, 14rem) / 0.85 var(--font-display);
@@ -756,7 +736,7 @@ const articulo = {
     margin-inline-start: 0.3em;
   }
   .linaje__flecha {
-    color: var(--historia-rojo-meok);
+    color: var(--color-red-on-meok);
   }
 
   /* IV y V · la palabra coreana grande y su traducción */
@@ -817,7 +797,7 @@ const articulo = {
     top: 0.3em;
     inline-size: 9px;
     block-size: 9px;
-    background: var(--historia-rojo-meok);
+    background: var(--color-red-on-meok);
     rotate: 45deg;
   }
   .hitos p {
@@ -846,7 +826,7 @@ const articulo = {
     color: var(--color-dobok);
   }
   .final__cta:hover {
-    color: var(--historia-rojo-meok);
+    color: var(--color-red-on-meok);
   }
   .final__giro,
   .final__subrayado {
