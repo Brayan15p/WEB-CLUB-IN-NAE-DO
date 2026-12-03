@@ -1,4 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, normalize } from 'node:path';
+import ts from 'typescript';
 import AxeBuilder from '@axe-core/playwright';
 import { validarSolicitud, mensajeWhatsApp, normalizarTelefono } from '../src/lib/solicitud';
 import { crearManejador, TIEMPO_MINIMO_MS } from '../api/clase-de-prueba';
@@ -118,6 +122,37 @@ test.describe('solicitud: endpoint', () => {
     expect(r.status).toBe(303);
     expect(r.headers.get('location')).toBe('https://innaedo.com/clase-de-prueba/recibido/');
   });
+});
+
+// Vercel compila cada archivo de `api/` por separado y lo corre en Node como ESM ("type": "module").
+// Ahí un import relativo sin extensión no resuelve y la función falla antes de ejecutarse (500 sin logs),
+// aunque Astro y Playwright sí lo resuelvan. Esta prueba carga la función igual que Vercel.
+test('solicitud: la función carga en Node como en Vercel (imports con extensión)', async ({}, testInfo) => {
+  const destino = testInfo.outputPath('funcion');
+  const pendientes = ['api/clase-de-prueba.ts'];
+  const vistos = new Set<string>();
+  while (pendientes.length) {
+    const archivo = pendientes.pop()!;
+    if (vistos.has(archivo)) continue;
+    vistos.add(archivo);
+    const fuente = readFileSync(archivo, 'utf8');
+    for (const [, ruta] of fuente.matchAll(/from '(\.{1,2}\/[^']+)'/g)) {
+      expect(ruta, `${archivo}: import relativo sin ".js"`).toMatch(/\.js$/);
+      pendientes.push(normalize(join(dirname(archivo), ruta!.replace(/\.js$/, '.ts'))));
+    }
+    const { outputText } = ts.transpileModule(fuente, {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, verbatimModuleSyntax: false },
+    });
+    const salida = join(destino, archivo.replace(/\.ts$/, '.js'));
+    mkdirSync(dirname(salida), { recursive: true });
+    writeFileSync(salida, outputText);
+  }
+  writeFileSync(join(destino, 'package.json'), '{"type":"module"}');
+  const guion = `const m = await import(${JSON.stringify(join(destino, 'api/clase-de-prueba.js'))});
+    const r = await m.POST(new Request('https://x/api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }));
+    console.log(r.status);`;
+  const estado = execFileSync(process.execPath, ['--input-type=module', '-e', guion], { encoding: 'utf8', env: {} }).trim();
+  expect(estado).toBe('400');
 });
 
 // ── Experiencia en el navegador ─────────────────────────────────────────────────────────────────

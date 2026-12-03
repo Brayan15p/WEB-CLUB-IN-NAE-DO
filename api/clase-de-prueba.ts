@@ -12,9 +12,9 @@
  *   CONSULTAS_DESDE  remitente con dominio verificado en Resend, p. ej. "Web IN NAE DO <web@innaedo.com>"
  *   CONSULTAS_PARA   correo del club que recibe las solicitudes (por defecto, el correo público del club)
  */
-import { club } from '../src/data/club';
-import { legal } from '../src/data/legal';
-import { HORARIOS, PROGRAMAS, validarSolicitud, type Solicitud } from '../src/lib/solicitud';
+import { club } from '../src/data/club.js';
+import { legal } from '../src/data/legal.js';
+import { HORARIOS, PROGRAMAS, validarSolicitud, type Solicitud } from '../src/lib/solicitud.js';
 
 type Entorno = Partial<Record<'RESEND_API_KEY' | 'CONSULTAS_DESDE' | 'CONSULTAS_PARA', string>>;
 type Dependencias = {
