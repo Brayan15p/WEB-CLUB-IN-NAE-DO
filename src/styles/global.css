@@ -324,8 +324,12 @@
     min-height: var(--tap-min);
   }
   .arrow::after {
-    content: '→';
+    content: '';
     display: inline-block;
+    inline-size: 0.95em;
+    block-size: 0.6em;
+    background: currentColor;
+    mask: var(--flecha) center / contain no-repeat;
     margin-inline-start: 0.4em;
     transition: transform var(--dur-fast) var(--ease-strike);
   }

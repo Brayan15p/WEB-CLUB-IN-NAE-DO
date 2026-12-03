@@ -510,7 +510,12 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     text-decoration-thickness: 2px;
   }
   .mega__cta::after {
-    content: '→';
+    content: '';
+    display: inline-block;
+    inline-size: 0.95em;
+    block-size: 0.6em;
+    background: currentColor;
+    mask: var(--flecha) center / contain no-repeat;
     margin-inline-start: 0.5em;
     transition: transform var(--dur-fast) var(--ease-strike);
   }
