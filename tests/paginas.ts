@@ -7,4 +7,4 @@ export function paginas(): string[] {
 }
 
 /** Páginas que pueden existir fuera del sitemap (noindex temporal mientras les faltan datos). */
-export const paginasNoIndexadas = ['/horarios-y-precios/', '/do-jang/'];
+export const paginasNoIndexadas = ['/horarios-y-precios/', '/do-jang/', '/clase-de-prueba/recibido/', '/clase-de-prueba/no-enviado/'];

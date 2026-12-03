@@ -51,10 +51,30 @@ El código ya está listo. Solo se carga cuando existen estas variables, así qu
 4. Volver a desplegar: las variables `PUBLIC_*` se leen en el build.
 5. Revisar `/privacidad/` solo si cambia el uso de datos. Web Analytics de Vercel no usa cookies.
 
+Mientras no estén activas, el sitio no mide nada: ni visitas ni Core Web Vitals de campo. La política (v1.1) ya dice que la medición, si existe, es sin cookies y agregada.
+
 ## 5. Después del lanzamiento
 | Cuándo | Qué |
 |---|---|
 | Día 1 | Probar cada URL antigua (tabla §1) y confirmar que devuelve 308 al destino |
 | Semana 1 | Search Console: errores de cobertura y 404 |
 | Día 7 y día 30 | Revisión con la QUALITY_CHECKLIST H y datos reales de Core Web Vitals |
-| Mensual | Prueba en asistentes de IA (SEO_GEO_AEO_STRATEGY §8) y reseñas nuevas en GBP |
+| Mensual | Prueba en asistentes de IA con el [protocolo de 20 preguntas](../seo/PROTOCOLO_VISIBILIDAD_IA.md) y reseñas nuevas en GBP |
+
+## 6. Formulario de clase de prueba (correo)
+El formulario de `/clase-de-prueba/#formulario` envía cada solicitud por correo al club con la función `api/clase-de-prueba.ts`. No guarda nada en una base de datos. **Mientras falte esta configuración, responde 503 y le ofrece a la persona enviar el mismo mensaje por WhatsApp**, así que nadie se queda sin respuesta.
+
+1. Crear una cuenta en [Resend](https://resend.com) con el correo del club.
+2. **Domains** → **Add domain** → `innaedo.com`. Copiar los registros DNS (SPF, DKIM) en el proveedor del dominio y esperar a que Resend los marque como verificados.
+3. **API Keys** → crear una clave con permiso *Sending access* solo para ese dominio.
+4. Vercel → **Settings** → **Environment Variables**, en *Production* y *Preview*:
+   | Variable | Valor | ¿Secreta? |
+   |---|---|---|
+   | `RESEND_API_KEY` | la clave del paso 3 | **Sí.** Se escribe solo en Vercel, nunca en el repositorio ni en un chat. |
+   | `CONSULTAS_DESDE` | `Web IN NAE DO <web@innaedo.com>` | No |
+   | `CONSULTAS_PARA` | el correo que lee el club (si se omite, se usa el correo público de `src/data/club.ts`) | No |
+5. Volver a desplegar y hacer una solicitud de prueba con datos ficticios. Debe llegar un correo con la línea "Autorización de tratamiento de datos: sí, otorgada el…".
+6. **Conservar esos correos**: son la prueba de la autorización (Decreto 1377 de 2013, art. 8). Definir con el abogado cuánto tiempo se guardan y quién los lee.
+7. Pendiente legal: el abogado revisa el contrato de transmisión con el proveedor de correo (Decreto 1377, art. 25), porque sus servidores pueden estar fuera de Colombia.
+
+**Cómo verificar sin configurar nada:** `curl -s -o /dev/null -w "%{http_code}" -X POST -H "content-type: application/json" -d '{}' https://<preview>/api/clase-de-prueba` debe responder `400`, no `404`. Un `404` significa que Vercel no publicó la función.

@@ -1,12 +1,13 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import ContactCTA from '../components/ContactCTA.astro';
-import Faq from '../components/Faq.astro';
-import { club, enlaceContacto, direccionCompleta, enlaceMapa } from '../data/club';
-import { faqGeneral } from '../data/faq';
-import { fotos } from '../data/fotos';
-import { breadcrumbJsonLd } from '../lib/seo';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import Faq from '../../components/Faq.astro';
+import FormularioClase from '../../components/FormularioClase.astro';
+import { club, enlaceContacto, direccionCompleta, enlaceMapa } from '../../data/club';
+import { faqGeneral } from '../../data/faq';
+import { fotos } from '../../data/fotos';
+import { breadcrumbJsonLd } from '../../lib/seo';
 
 const crumbs = [{ href: '/clase-de-prueba/', label: 'Clase de prueba' }];
 const wa = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO. Me interesa: ');
@@ -72,12 +73,40 @@ const preguntas = faqGeneral.filter((f) =>
     </div>
   </section>
 
+  <section class="section formulario-seccion" id="formulario" aria-labelledby="formulario-titulo">
+    <div class="container split-form">
+      <header class="section-head">
+        <p class="eyebrow">Sin WhatsApp</p>
+        <h2 id="formulario-titulo" class="section-title">¿Prefieres que te escribamos?</h2>
+        <p class="lead">Déjanos cuatro datos y un maestro te contacta para confirmar el grupo y el horario.</p>
+      </header>
+      <FormularioClase />
+    </div>
+  </section>
+
   <Faq items={preguntas} id="faq-prueba" title="Antes de tu primera clase" />
 
   <ContactCTA />
 </BaseLayout>
 
 <style>
+  .formulario-seccion {
+    scroll-margin-top: var(--header-h);
+    border-top: var(--border);
+  }
+  .split-form {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .split-form .lead {
+    margin-top: var(--space-4);
+  }
+  @media (min-width: 60rem) {
+    .split-form {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      align-items: start;
+    }
+  }
   .steps {
     display: grid;
     gap: var(--space-6);

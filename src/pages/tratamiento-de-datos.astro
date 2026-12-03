@@ -54,9 +54,26 @@ const responsable = legal.responsableAtencion ?? 'la dirección del club';
           solo los tratamos con tu autorización expresa.
         </li>
       </ul>
+      <h3 id="formulario-web">Formulario de clase de prueba</h3>
       <p>
-        Este sitio web no usa formularios de registro ni cookies de analítica o publicidad. Cuando nos escribes por
-        WhatsApp, ese servicio es prestado por un tercero (Meta Platforms) bajo sus propias condiciones.
+        Si pides tu clase de prueba en el <a href="/clase-de-prueba/#formulario">formulario de este sitio</a>, recogemos
+        solo lo necesario para responderte: tu nombre, un teléfono, la edad de quien va a entrenar, el programa que te
+        interesa y el horario que prefieres. No pedimos documento, colegio, datos de salud ni el nombre de un menor.
+      </p>
+      <p>
+        La solicitud llega al correo del club a través de un proveedor de envío de correo que actúa como encargado
+        del tratamiento: la transmite y no la usa para nada más. El sitio no guarda la solicitud en una base de datos.
+        Junto con ella conservamos la fecha y la versión de esta política que aceptaste, como prueba de tu
+        autorización (Decreto 1377 de 2013, art. 8). La autorización se da marcando una casilla que nunca viene
+        marcada.
+      </p>
+      <!-- TODO(club): el abogado debe revisar el contrato de transmisión con el proveedor de correo
+           (Decreto 1377 de 2013, art. 25) y si sus servidores están fuera de Colombia. -->
+      <h3 id="cookies">Cookies y medición</h3>
+      <p>
+        Este sitio no usa cookies de analítica ni de publicidad. Si medimos visitas o velocidad de carga, lo hacemos
+        sin cookies y con datos agregados que no identifican a nadie. Cuando nos escribes por WhatsApp, ese servicio
+        lo presta un tercero (Meta Platforms) bajo sus propias condiciones.
       </p>
 
       <h2>4. Finalidades</h2>
@@ -128,6 +145,10 @@ const responsable = legal.responsableAtencion ?? 'la dirección del club';
   .legal h2 {
     margin-top: var(--space-8);
     font-size: var(--step-2);
+  }
+  .legal h3 {
+    margin-top: var(--space-6);
+    font-size: var(--step-1);
   }
   .legal ul {
     padding-inline-start: 1.2em;

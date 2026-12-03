@@ -225,3 +225,29 @@ Para cada DOI se indica si fue verificado (V/S) o no (NV).
 - **Herramientas de SEO:** no hubo acceso a Ahrefs, Semrush ni Google Keyword Planner. **No hay volúmenes de búsqueda ni dificultad de palabras clave.**
 - **Sitios de referencia:** no se inspeccionaron visualmente en vivo. Los análisis vienen de casos de estudio, premios y descripciones de terceros. Antes de cerrar la dirección de arte hay que hacer una revisión visual humana.
 - **Número de fuentes:** unas 130 fuentes únicas consultadas y 18 experiencias digitales analizadas en detalle. Cumple el rango de 60 a 100 fuentes, pero no el objetivo de 30 experiencias analizadas. Las 12 restantes quedan como tarea para la fase de dirección de arte (ver BENCHMARKS.md §4).
+
+## 8. Fuentes del paquete Fase 0 (ZIP del 2026-12-02) que no estaban en este registro
+
+Se compararon las 50 fuentes del paquete con este registro (2026-12-03). Las que ya estaban (por URL, autor o título) no se repiten. Estas se agregan con nivel **P0**: citadas en el paquete con su extracto, pero no reabiertas en esta sesión. Antes de usarlas como respaldo de una afirmación pública, hay que abrirlas y subir su nivel a V o S.
+
+| Fuente | Qué aporta | Verif. |
+|---|---|---|
+| https://sim1.idrd.gov.co/SIM/CS_RendimientoDeportivo/Presentacion/Consulta_General_Clubes_Web.php | Consulta pública de clubes del IDRD. Según el paquete: Taekwondo IN NAE DO, Engativá, Res. 646, vigencia hasta el 21-06-2027. Desde este entorno no abre (red bloqueada y formulario dinámico): **verificar en un navegador** antes de marcar el dato como verificado | P0 |
+| https://hapkidodebogota.wixsite.com/ligadehapkido | Liga de Hapkido de Bogotá (sitio de la liga): contraste de entidad y posible enlace legítimo | P0 |
+| https://deportebogota.com/single-category/clubes_taekwondo/ | Directorio de terceros de clubes de Taekwondo: revisar exactitud del NAP y pedir corrección | P0 |
+| https://www.nngroup.com/articles/aesthetic-usability-effect/ | Efecto estética-usabilidad: lo bonito oculta fricciones; probar tareas, no solo belleza | P0 |
+| https://www.nngroup.com/articles/scrolling-and-attention/ | La atención se concentra arriba; señales de continuidad para el scroll | P0 |
+| https://developers.google.com/search/docs/fundamentals/seo-starter-guide | Guía de inicio de SEO de Google: URLs, navegación, títulos | P0 |
+| https://developers.google.com/search/docs/appearance/structured-data/sd-policies | Datos estructurados: deben coincidir con el contenido visible | P0 |
+| https://developers.google.com/search/docs/fundamentals/using-gen-ai-content | Contenido con IA generativa: no automatizar en masa sin valor | P0 |
+| https://developers.google.com/search/docs/fundamentals/gen-ai-controls | Controles de fragmentos y de uso en funciones generativas | P0 |
+| https://developers.google.com/search/blog/2026/12/the-ai-search-conversation | Publicación de diciembre de 2026: continuidad entre la búsqueda clásica y la búsqueda con IA | P0 |
+| https://web.dev/articles/vitals | Core Web Vitals y percentil 75 | P0 |
+| https://web.dev/articles/vitals-field-measurement-best-practices | Medición en campo (RUM) | P0 |
+| https://www.w3.org/TR/WCAG22/ | Recomendación WCAG 2.2 | P0 |
+| https://sedeelectronica.sic.gov.co/noticias/sic-expide-guia-para-el-correcto-tratamiento-de-las-fotografias-como-datos-personales | SIC: guía sobre fotografías como datos personales | P0 |
+| https://sedeelectronica.sic.gov.co/noticias/superindustria-ordena-al-concurso-infantil-mini-world-colombia-proteger-los-datos-de-los-menores-participantes | SIC: caso de imágenes de menores publicadas sin autorización | P0 |
+| https://sedeelectronica.sic.gov.co/publicaciones/boletin-juridico/concepto/para-el-adecuado-tratamiento-de-los-datos-es-indispensable-la-autorizacion-expresa-previa-e-informada | SIC: la autorización debe ser expresa, previa e informada | P0 |
+| https://www.allblacks.com/news/all-blacks/behind-the-fern-returns-for-2026 | All Blacks, *Behind the Fern*: serie documental tras bambalinas (referente de contenido de comunidad) | P0 |
+| https://www.allblacks.com/our-legacy/haka/index | All Blacks, el haka: un ritual propio explicado con respeto (referente para los rituales del dojang) | P0 |
+| https://results.worldtaekwondo.org/competitions | World Taekwondo: resultados con fecha y fuente (referente para un archivo de logros verificable) | P0 |

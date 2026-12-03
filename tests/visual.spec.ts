@@ -1,0 +1,59 @@
+import { test, expect, type Page } from '@playwright/test';
+
+/**
+ * Regresión visual (checklist de Fase 0 #94; TECHNICAL_ARCHITECTURE: capturas de Playwright).
+ * Compara la primera pantalla de las páginas clave y el menú abierto con capturas de referencia
+ * guardadas en tests/visual.spec.ts-snapshots/. Si un cambio altera el diseño sin querer, falla.
+ *
+ * - Con movimiento reducido: sin saludo de entrada ni animaciones de scroll, la captura es estable.
+ * - Las capturas de referencia se toman en Linux con el mismo Chromium y las mismas fuentes que el CI.
+ * - Tolerancia de 0,1 % de píxeles: con 1 % no se detectaba un índice con números duplicados
+ *   (≈ 2.600 píxeles distintos en escritorio). Sigue absorbiendo el ruido del antialiasing.
+ * - Cambio de diseño intencional: `npx playwright test tests/visual.spec.ts --update-snapshots=all`
+ *   (sin `=all` solo reescribe las que fallan), revisar las imágenes nuevas y subirlas en el mismo commit.
+ */
+test.use({ reducedMotion: 'reduce' });
+
+async function preparar(page: Page, ruta: string) {
+  await page.goto(ruta);
+  await page.evaluate(() => document.fonts.ready);
+  // Imágenes de la primera pantalla cargadas (la principal es eager).
+  await page.waitForFunction(() =>
+    [...document.images]
+      .filter((img) => img.getBoundingClientRect().top < window.innerHeight)
+      .every((img) => img.complete && img.naturalWidth > 0),
+  );
+}
+
+const opciones = { animations: 'disabled', caret: 'hide', maxDiffPixelRatio: 0.001 } as const;
+
+for (const [nombre, ruta] of [
+  ['portada', '/'],
+  ['taekwondo', '/taekwondo/'],
+  ['hapkido', '/hapkido/'],
+  ['clase-de-prueba', '/clase-de-prueba/'],
+  ['el-club', '/el-club/'],
+  ['glosario', '/glosario/'],
+] as const) {
+  test(`visual: primera pantalla de ${nombre}`, async ({ page }) => {
+    await preparar(page, ruta);
+    await expect(page).toHaveScreenshot(`${nombre}.png`, opciones);
+  });
+}
+
+test('visual: pie de página', async ({ page }) => {
+  await preparar(page, '/sede/');
+  const pie = page.locator('footer.site-footer');
+  await pie.scrollIntoViewIfNeeded();
+  await expect(pie).toHaveScreenshot('pie.png', opciones);
+});
+
+test('visual: menú principal abierto', async ({ page, isMobile }) => {
+  await preparar(page, '/sede/');
+  if (isMobile) {
+    await page.locator('summary.mobile-nav__toggle').click();
+  } else {
+    await page.locator('button[popovertarget="menu-entrenar"]').click();
+  }
+  await expect(page).toHaveScreenshot('menu.png', opciones);
+});

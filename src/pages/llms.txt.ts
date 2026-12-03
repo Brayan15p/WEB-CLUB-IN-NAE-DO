@@ -35,6 +35,7 @@ export const GET: APIRoute = async () => {
     `- [Clase de prueba](${u('/clase-de-prueba/')}): qué esperar, qué llevar y cómo agendar.`,
     `- [Cómo llegar](${u('/sede/')}): dirección y mapa.`,
     `- [Preguntas frecuentes](${u('/preguntas-frecuentes/')})`,
+    `- [Glosario del dojang: palabras coreanas del Taekwondo y el Hapkido](${u('/glosario/')})`,
     '',
     '## El club',
     '',

@@ -49,8 +49,25 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - 인내도 a pincel sobre un sol rojo;
   - la web se descubre con el scroll (solo CSS);
   - barra de progreso de lectura.
+- Formulario propio de clase de prueba en `/clase-de-prueba/#formulario`, alternativa a WhatsApp:
+  - pide solo nombre, teléfono, edad, programa y horario;
+  - casilla de autorización no premarcada, y el correo al club guarda la prueba (fecha y versión de la política);
+  - errores con resumen enfocado y cada campo explicado; confirmación con los pasos que siguen;
+  - si el envío falla, ofrece WhatsApp con el mensaje ya escrito y conserva lo escrito;
+  - funciona sin JavaScript (páginas `recibido` y `no-enviado`);
+  - anti-spam sin terceros ni cookies: campo trampa, tiempo mínimo y límite por IP;
+  - función de Vercel `api/clase-de-prueba.ts` que envía por Resend; se configura en LAUNCH.md §6.
+- Política de seguridad de contenido (CSP) con hashes de Astro, y una prueba que confirma 0 violaciones en todas las páginas.
+- Glosario del dojang (`/glosario/`): 26 términos en coreano con romanización, traducción y definición; JSON-LD `DefinedTermSet`. Pendiente la revisión de un maestro.
+- DO JANG: borrador "Taekwondo o hapkido: diferencias y cuál elegir".
+- Regresión visual con Playwright: 6 páginas, el pie y el menú abierto, en celular y escritorio.
+- Regla de medios automática: video con subtítulos en español y controles, nada que suene solo, audio con transcripción e iframes con título.
+- Protocolo de visibilidad en IA: 20 preguntas reproducibles (`docs/seo/PROTOCOLO_VISIBILIDAD_IA.md`).
+- Evaluación del 2026-12-03: 75,5/100 (MASTER §28) y 78 % de lo evaluable con la rúbrica del paquete Fase 0.
+- 19 fuentes nuevas del paquete Fase 0 en `docs/research/SOURCES.md`.
 
 ### Cambiado
+- Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.
 - Encabezado "Papel y sello" (DESIGN_SYSTEM §16). Reemplaza la cápsula oscura:
   - barra de papel del dobok a lo ancho, con el logo sobre su papel natural (sin placa);
   - menús *Entrenar* y *El club* con la API Popover nativa (sin JavaScript): programas numerados 01–04 con su nombre en coreano, una descripción por opción y cifras verificadas del club;

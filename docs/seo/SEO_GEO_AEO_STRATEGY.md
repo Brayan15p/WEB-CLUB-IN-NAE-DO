@@ -100,7 +100,7 @@ El schema debe coincidir con el contenido visible. Validar con Rich Results Test
 | Medir en Bing Webmaster Tools "AI Performance" (citas en Copilot) | [OF] | Registrar sitio desde el lanzamiento |
 | `llms.txt` y versiones Markdown | [EXP] | Google lo declara innecesario; coste bajo → **prioridad baja**, implementar solo si es trivial en el build |
 
-**Prueba de visibilidad en IA (mensual):** preguntar en ChatGPT, Perplexity, Gemini, Copilot y Claude: "mejor club de taekwondo en Engativá", "dónde aprender hapkido en Bogotá", "clases de defensa personal para mujeres Bogotá", "qué es In Nae Do". Registrar si aparece, si es correcto y qué fuente cita. Es observación, no métrica estable.
+**Prueba de visibilidad en IA (mensual):** protocolo completo de 20 preguntas en [PROTOCOLO_VISIBILIDAD_IA.md](PROTOCOLO_VISIBILIDAD_IA.md). Resumen: preguntar en ChatGPT, Perplexity, Gemini, Copilot y Claude: "mejor club de taekwondo en Engativá", "dónde aprender hapkido en Bogotá", "clases de defensa personal para mujeres Bogotá", "qué es In Nae Do". Registrar si aparece, si es correcto y qué fuente cita. Es observación, no métrica estable.
 
 ## 9. SEO local
 

@@ -26,6 +26,7 @@
 - [ ] Lector de pantalla probado (NVDA o VoiceOver + TalkBack) en home, programa y formulario.
 - [ ] `prefers-reduced-motion` respetado; nada parpadea >3/s; sin autoplay con audio.
 - [ ] Formularios: labels visibles, errores asociados (`aria-describedby`), sin depender del color.
+- [ ] Video y audio (automático en `tests/calidad.spec.ts`, "regla de medios"): todo video con contenido lleva subtítulos en español (`<track kind="captions" srclang="es">`, archivo `.vtt` revisado por una persona, no solo el automático) y controles; si tiene información que solo se ve, también audiodescripción o una transcripción descriptiva al lado. Un video decorativo va `aria-hidden="true"`, `muted` y sin controles. Audio con controles y transcripción enlazada. Iframes con `title`.
 - [ ] `lang="es-CO"`; un `h1`; landmarks; skip link.
 
 ## D. Rendimiento

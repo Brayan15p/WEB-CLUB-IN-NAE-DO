@@ -3,7 +3,8 @@
  * BORRADOR: debe revisarlo un abogado antes del lanzamiento (BUILD_PLAN paso 7).
  */
 export const legal = {
-  version: '1.0',
+  /** 1.1: añade el formulario de clase de prueba y la medición sin cookies. */
+  version: '1.1',
   /** TODO(club): fecha de entrada en vigencia = fecha de publicación del sitio (Decreto 1377, art. 13). */
   vigencia: null as string | null,
   /** TODO(club): nombre o cargo de la persona responsable de atender consultas y reclamos (art. 23). */

@@ -52,6 +52,36 @@ for (const ruta of todas) {
         expect(await img.getAttribute('height')).not.toBeNull();
       }
     });
+
+    test('video y audio: subtítulos, transcripción y nada que suene solo', async ({ page }) => {
+      await page.goto(ruta);
+      expect(await page.evaluate(revisarMedios)).toEqual([]);
+    });
+
+    // La política de seguridad (CSP) tiene que dejar pasar todo lo legítimo: si un script o estilo
+    // del sitio queda bloqueado, la página se rompe en silencio. Se recorre la página entera (carga
+    // diferida y animaciones de scroll incluidas) y no debe haber ni una violación.
+    test('seguridad (CSP): la política está activa y no bloquea nada del sitio', async ({ page }) => {
+      await page.addInitScript(() => {
+        const w = window as unknown as { violacionesCsp: string[] };
+        w.violacionesCsp = [];
+        document.addEventListener('securitypolicyviolation', (e) =>
+          w.violacionesCsp.push(`${e.violatedDirective} → ${e.blockedURI || 'inline'}`),
+        );
+      });
+      await page.goto(ruta);
+      const csp = await page.locator('meta[http-equiv="content-security-policy"]').getAttribute('content');
+      expect(csp).toContain("object-src 'none'");
+      expect(csp).toContain("base-uri 'self'");
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 600) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 30));
+        }
+      });
+      const violaciones = await page.evaluate(() => (window as unknown as { violacionesCsp: string[] }).violacionesCsp);
+      expect(violaciones).toEqual([]);
+    });
   });
 }
 
@@ -106,4 +136,58 @@ test('celular angosto (360 px): ninguna página se desborda hacia los lados', as
     expect(ancho, ruta).toBeLessThanOrEqual(360);
   }
   await contexto.close();
+});
+
+/**
+ * Regla de medios (MASTER §12 y QUALITY_CHECKLIST B; WCAG 1.2.1, 1.2.2, 1.4.2 y 2.2.2):
+ * - Un video con contenido lleva subtítulos en español (<track kind="captions" srclang="es">) y controles.
+ * - Un video decorativo (sin pista de audio útil) se marca aria-hidden="true", va en silencio y no tiene controles.
+ * - Nada arranca con sonido: autoplay solo con muted.
+ * - Un audio lleva controles y un enlace a su transcripción (aria-describedby o data-transcripcion).
+ * - Un iframe (video incrustado, mapa) lleva title.
+ * Devuelve la lista de incumplimientos; vacía = cumple.
+ */
+function revisarMedios(): string[] {
+  const fallas: string[] = [];
+  const nombre = (el: Element) => el.outerHTML.slice(0, 80);
+  for (const v of document.querySelectorAll('video')) {
+    const decorativo = v.getAttribute('aria-hidden') === 'true';
+    if (v.autoplay && !v.muted && !v.hasAttribute('muted')) fallas.push(`suena solo: ${nombre(v)}`);
+    if (decorativo) {
+      if (!v.hasAttribute('muted')) fallas.push(`decorativo sin muted: ${nombre(v)}`);
+      if (v.controls) fallas.push(`decorativo con controles: ${nombre(v)}`);
+      continue;
+    }
+    if (!v.controls) fallas.push(`sin controles: ${nombre(v)}`);
+    const subtitulos = v.querySelector('track[kind="captions"][srclang="es"], track[kind="subtitles"][srclang="es"]');
+    if (!subtitulos) fallas.push(`sin subtítulos en español: ${nombre(v)}`);
+  }
+  for (const a of document.querySelectorAll('audio')) {
+    if (a.autoplay) fallas.push(`audio que suena solo: ${nombre(a)}`);
+    if (!a.controls) fallas.push(`audio sin controles: ${nombre(a)}`);
+    if (!a.hasAttribute('aria-describedby') && !a.hasAttribute('data-transcripcion')) fallas.push(`audio sin transcripción: ${nombre(a)}`);
+  }
+  for (const f of document.querySelectorAll('iframe')) {
+    if (!f.getAttribute('title')?.trim()) fallas.push(`iframe sin title: ${nombre(f)}`);
+  }
+  return fallas;
+}
+
+test('regla de medios: detecta lo que incumple y deja pasar lo correcto', async ({ page }) => {
+  await page.setContent(`
+    <video controls src="a.mp4"><track kind="captions" srclang="es" src="a.vtt"></video>
+    <video aria-hidden="true" muted autoplay loop playsinline src="b.mp4"></video>
+    <audio controls data-transcripcion="#t" src="c.mp3"></audio>
+    <iframe title="Mapa" src="about:blank"></iframe>`);
+  expect(await page.evaluate(revisarMedios)).toEqual([]);
+
+  await page.setContent(`
+    <video autoplay src="a.mp4"></video>
+    <video controls src="b.mp4"><track kind="captions" srclang="en" src="b.vtt"></video>
+    <audio src="c.mp3"></audio>
+    <iframe src="about:blank"></iframe>`);
+  const fallas = await page.evaluate(revisarMedios);
+  for (const esperada of ['suena solo', 'sin controles', 'sin subtítulos en español', 'audio sin controles', 'audio sin transcripción', 'iframe sin title']) {
+    expect(fallas.some((f) => f.startsWith(esperada)), esperada).toBe(true);
+  }
 });

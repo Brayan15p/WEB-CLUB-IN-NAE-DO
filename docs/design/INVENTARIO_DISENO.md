@@ -48,7 +48,7 @@
 |---|---|---|
 | Prototipicidad: convención en la estructura y carácter en lo expresivo (§1.2) | ✅ | Encabezado "Papel y sello" y menús |
 | Information scent: cada opción dice qué hay detrás (§2.1) | ✅ | Descripciones en los menús, sin "saber más" |
-| Regla pico-final (§2.6) | 🟡 | La clase de prueba explica qué llevar. Falta el formulario propio con una confirmación cálida (paso 9) |
+| Regla pico-final (§2.6) | ✅ | El formulario cierra con una confirmación cálida: título con foco, el número al que escribiremos y tres pasos (revisión del maestro, mensaje, llegada) |
 | Autoeficacia y meta visible (§3) | ✅ | Camino del cinturón |
 | Rituales como activos de marca (§3) | ✅ | Sección de rituales en la portada |
 | Evidencia antes que adjetivo (§4) | ✅ | Cifras verificadas, credenciales con fuente |
@@ -77,7 +77,7 @@
 | 404 con voz de marca (#80) | ✅ | — |
 | Imágenes Open Graph por página (#83) | ✅ | Fotos reales de 1200×630 |
 | Microcopy específico (#84) | ✅ | "Agenda tu clase de prueba" |
-| Estados vacíos y de carga diseñados (#81) | 🟡 | Sin "Por confirmar" a la vista (hay prueba). Faltan los estados del formulario (paso 9) |
+| Estados vacíos y de carga diseñados (#81) | ✅ | Sin "Por confirmar" a la vista (hay prueba). Formulario con estados de error, enviando, recibido y falla con WhatsApp, todos con prueba |
 | Favicon con el sello (#82) | 🟡 | Hoy es el taegeuk del logo. Una versión sello es decisión del club |
 | Manifiesto en página propia y en video (#28) | ⏳ | Está en la portada. El video necesita grabación |
 | Fotografía profesional propia (#29) | ⏳ | El brief existe (CREATIVE_DIRECTION §4). Falta la sesión |

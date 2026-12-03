@@ -17,11 +17,40 @@ export default defineConfig({
     sitemap({
       // Páginas con noindex mientras les faltan datos del club (BUILD_PLAN paso 6).
       filter: (page) =>
-        !page.includes('/horarios-y-precios/') && (hayPublicadas || !page.endsWith('/do-jang/')),
+        !page.includes('/horarios-y-precios/') &&
+        !page.includes('/clase-de-prueba/recibido/') &&
+        !page.includes('/clase-de-prueba/no-enviado/') &&
+        (hayPublicadas || !page.endsWith('/do-jang/')),
     }),
   ],
   build: {
     // HTML-first: CSS crítico en línea cuando es pequeño.
     inlineStylesheets: 'auto',
+  },
+  // Política de seguridad de contenido (QUALITY_CHECKLIST F, #96 de la checklist de Fase 0).
+  // Astro calcula el hash de cada script y estilo que emite y los pone en un <meta>; nada más se ejecuta.
+  // - Todo es del propio dominio: fuentes autoalojadas, imágenes optimizadas en el build y la medición
+  //   de Vercel (que vive en /_vercel/… del mismo dominio). No hay terceros.
+  // - Los atributos style="--i:2" (variables de las animaciones) necesitan 'unsafe-inline' solo en
+  //   style-src-attr: un atributo style no puede ejecutar código, y los <style> siguen con hash.
+  // - frame-ancestors no funciona en <meta>: esa protección va por cabecera (X-Frame-Options en vercel.json).
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "manifest-src 'self'",
+        "form-action 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+        "frame-src 'none'",
+        'upgrade-insecure-requests',
+      ],
+      styleDirective: {
+        resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }],
+      },
+    },
   },
 });
