@@ -63,6 +63,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - título que sube por líneas;
   - escena fijada al estilo Apple: la foto del grupo crece hasta pantalla completa con el scroll;
   - manifiesto que se enciende frase por frase.
+- Escena estilo Apple también en Taekwondo ("Tae. El pie. Kwon. El puño. Do. El camino.") y Hapkido ("Hap. Unión. Ki. Energía. Do. Camino."), con sello en Hangul y punto de enfoque para no cortar caras.
+- Movimiento con significado:
+  - el sello de las páginas internas se estampa al cargar;
+  - las cifras de la portada cuentan desde 0 (solo datos reales);
+  - el cinturón se amarra con el scroll;
+  - el encabezado se aparta al bajar y vuelve al subir (MASTER #78).
+- `docs/design/INVENTARIO_DISENO.md`: todos los recursos de diseño de la investigación, con su estado.
 - Pruebas nuevas para el saludo (una vez por sesión, sin bloquear clics y sin movimiento reducido) y para las líneas de tiempo de la escena y el manifiesto.
 
 ### Corregido

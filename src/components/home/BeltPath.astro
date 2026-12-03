@@ -39,7 +39,7 @@ const etapas = [
     </header>
     <ol class="belt__path" role="list">
       {etapas.map((e, i) => (
-        <li class="belt__step reveal">
+        <li class="belt__step reveal" style={`--i:${i}`}>
           <span class={`belt__swatch belt__swatch--${e.cinta}`} aria-hidden="true"></span>
           <span class="belt__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="belt__title">{e.titulo}</h3>
@@ -83,6 +83,51 @@ const etapas = [
   }
   .belt__step {
     position: relative;
+  }
+  /* El cinturón se amarra con el scroll: la línea se llena con los colores del camino (blanco → colores →
+     negro) y cada cinta se extiende en orden. Cinturones como color funcional (CREATIVE_DIRECTION §3.4). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .belt__path {
+        view-timeline: --cinturon block;
+      }
+      .belt__swatch {
+        transform-origin: 0 50%;
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: cinta;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: entry 40% cover 35%;
+      }
+      @media (min-width: 60rem) {
+        .belt__swatch {
+          animation-timeline: --cinturon;
+          animation-range: entry calc(55% + var(--i) * 12%) cover calc(30% + var(--i) * 6%);
+        }
+        .belt__path::after {
+          content: '';
+          position: absolute;
+          top: 10px;
+          left: 0;
+          right: 0;
+          height: 4px;
+          border-radius: 2px;
+          background: linear-gradient(90deg, #fbfaf7, #f2c200 25%, #2e9a4a 40%, var(--color-blue) 55%, var(--color-red) 68%, var(--color-ink) 82%);
+          transform-origin: 0 50%;
+          animation-name: cinta;
+          animation-fill-mode: both;
+          animation-timing-function: linear;
+          animation-timeline: --cinturon;
+          animation-range: entry 50% cover 55%;
+        }
+      }
+    }
+  }
+  @keyframes cinta {
+    from {
+      transform: scaleX(0);
+    }
   }
   .belt__swatch {
     display: block;

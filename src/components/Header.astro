@@ -167,6 +167,41 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
   }
+
+  // Encabezado que se aparta al bajar y vuelve al subir (MASTER §26 #78): más pantalla para la foto y el
+  // contenido, con el CTA a un gesto de distancia. Nunca se esconde con un menú abierto ni con el foco dentro.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    let ultimo = window.scrollY;
+    let pendiente = false;
+    const ocupado = () => {
+      if (menu?.open || header.contains(document.activeElement)) return true;
+      try {
+        return header.querySelector(':popover-open') !== null;
+      } catch {
+        return false;
+      }
+    };
+    const actualizar = () => {
+      pendiente = false;
+      const y = window.scrollY;
+      const delta = y - ultimo;
+      if (Math.abs(delta) < 8) return;
+      header.toggleAttribute('data-oculto', delta > 0 && y > 480 && !ocupado());
+      ultimo = y;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!pendiente) {
+          pendiente = true;
+          requestAnimationFrame(actualizar);
+        }
+      },
+      { passive: true },
+    );
+    header.addEventListener('focusin', () => header.removeAttribute('data-oculto'));
+  }
 </script>
 
 <style>
@@ -178,6 +213,15 @@ const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE D
     height: var(--header-h);
     color: var(--color-ink);
     --focus-ring: var(--color-blue);
+    transition: transform 280ms var(--ease-strike);
+  }
+  .site-header[data-oculto] {
+    transform: translateY(calc(-100% - 4px));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
+    }
   }
   /* El papel va en un pseudo-elemento: un backdrop-filter en el header lo volvería el bloque contenedor
      del panel móvil (position: fixed) y lo recortaría (DESIGN_SYSTEM §11). */

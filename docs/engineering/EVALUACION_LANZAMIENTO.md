@@ -47,6 +47,13 @@ Configuración por defecto de Lighthouse (móvil, 4G lento simulado y CPU ×4), 
 - Ya se probó **precargar la fuente serif del sello**. Empeoró `/clase-de-prueba/` (de 1,81 s a 2,25 s), así que se revirtió.
 - El presupuesto del proyecto se mide en el **p75 de campo**. El laboratorio simula una red más lenta que el 4G de gama media del público objetivo.
 
+**Actualización del 2026-12-03.** Las escenas y el movimiento nuevo cambian poco el laboratorio:
+- `/` sigue en 1,06 s.
+- `/taekwondo/` pasa de 2,03 s a 2,11 s.
+- `/clase-de-prueba/` queda entre 2,11 s y 2,18 s.
+
+El elemento LCP sigue siendo la foto del encabezado. La diferencia viene del CSS de la escena, que viaja con la página. El CI avisa solo por encima de 2,5 s.
+
 Decisión: se mantiene como está y se valida con Speed Insights en cuanto se active. Si el p75 de campo supera 2,0 s, se prueba primero el sello sin fuente serif.
 
 ## Ruta a 85: qué mueve el puntaje

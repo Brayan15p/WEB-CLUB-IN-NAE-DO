@@ -14,15 +14,21 @@ import type { Foto } from '../../data/fotos';
  */
 interface Props {
   foto: Foto;
+  /** Frases cortas y ya verificadas en la página; la última va en rojo. */
   frases: string[];
+  /** Palabra coreana que firma la escena como sello (siempre traducida en la misma página). */
+  sello?: string;
+  /** Punto de la foto que debe quedar a la vista al llenar la pantalla (object-position): las caras. */
+  enfoque?: string;
 }
-const { foto, frases } = Astro.props;
+const { foto, frases, sello, enfoque = '50% 35%' } = Astro.props;
 ---
-<section class="escena" aria-labelledby="escena-titulo">
+<section class="escena" aria-labelledby="escena-titulo" style={`--enfoque:${enfoque}`}>
   <div class="escena__pin">
     <h2 id="escena-titulo" class="escena__titulo">
       {frases.map((f, i) => <span class="escena__frase" style={`--i:${i}`}>{f}</span>)}
     </h2>
+    {sello && <span class="escena__sello" lang="ko" aria-hidden="true">{sello}</span>}
     <figure class="escena__figura">
       <div class="escena__marco">
         <Picture
@@ -33,6 +39,7 @@ const { foto, frases } = Astro.props;
           sizes="100vw"
           loading="lazy"
           decoding="async"
+          fetchpriority="low"
         />
       </div>
       <figcaption class="placa escena__placa">{foto.pie}</figcaption>
@@ -71,6 +78,21 @@ const { foto, frases } = Astro.props;
     position: relative;
     margin: 0;
   }
+  /* Sello de tinta en vertical (código de marca: titular condensado + Hangul pequeño). */
+  .escena__sello {
+    justify-self: end;
+    padding: 0.45em 0.3em;
+    border: 2px solid var(--color-red);
+    outline: 1px solid var(--color-red);
+    outline-offset: 3px;
+    color: #ff3b44;
+    font-family: var(--font-korean);
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.1;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.12em;
+  }
   .escena__marco {
     overflow: hidden;
     border-radius: var(--radius-glass);
@@ -82,6 +104,7 @@ const { foto, frases } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: var(--enfoque);
   }
   .escena__placa {
     position: absolute;
@@ -130,6 +153,17 @@ const { foto, frases } = Astro.props;
       .escena__figura {
         position: absolute;
         inset: 0;
+      }
+      .escena__sello {
+        position: absolute;
+        top: var(--space-6);
+        right: var(--gutter);
+        z-index: 1;
+        animation-name: escena-titulo-sale;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --escena;
+        animation-range: contain 30% contain 42%;
       }
       .escena__marco {
         height: 100%;

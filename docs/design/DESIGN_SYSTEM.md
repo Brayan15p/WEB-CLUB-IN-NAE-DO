@@ -235,3 +235,13 @@ Pedido del club: que la web no aparezca "plana" al entrar, que tenga movimiento,
 2. **Secuencia ligada al scroll.** Una patada de 2 s filmada a 60 fps se recorre con el scroll, al estilo Apple. Pide más peso: ir solo en una sección y medir con LHCI.
 3. **Consentimiento.** Los clips con menores siguen las mismas reglas que las fotos (`CONSENTIMIENTO_MENORES` y lista de exclusiones fuera del repositorio).
 
+**Ampliación del 2026-12-03.**
+- La escena también está en Taekwondo y Hapkido. Las frases salen de la traducción de cada nombre que ya se muestra en la página, y el prop `enfoque` evita cortar caras.
+- Se sumaron cuatro movimientos con significado:
+  - el sello que se estampa (`PageHeader`);
+  - los contadores con datos reales (`ProofBar`, con `@property` y el valor real en texto oculto para lectores de pantalla);
+  - el cinturón que se amarra (`BeltPath`);
+  - el encabezado que se aparta al bajar (`Header`, unas 30 líneas de JS con `requestAnimationFrame` y escucha pasiva).
+
+El inventario completo de recursos está en `INVENTARIO_DISENO.md`.
+

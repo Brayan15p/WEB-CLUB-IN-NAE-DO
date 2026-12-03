@@ -3,9 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Essentials from '../components/Essentials.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import Escena from '../components/home/Escena.astro';
 import { club, enlaceContacto, direccionCompleta } from '../data/club';
 import { breadcrumbJsonLd } from '../lib/seo';
-import { fotos } from '../data/fotos';
+import { fotos, publicable } from '../data/fotos';
 
 const maestrosTkd = club.maestros
   .filter((m) => m.valor.grados.some((g) => g.includes('Kukkiwon')))
@@ -102,6 +103,9 @@ const crumbs = [{ href: '/taekwondo/', label: 'Taekwondo' }];
       />
     </div>
   </section>
+
+  <!-- Escena fijada: el nombre del arte, sílaba por sílaba, y la foto que crece (DESIGN_SYSTEM §17) -->
+  {publicable(fotos.combate) && <Escena foto={fotos.combate} frases={['Tae. El pie.', 'Kwon. El puño.', 'Do. El camino.']} sello="태권도" />}
 
   {programas.map((p, i) => {
     const link = enlaceContacto(p.mensaje);

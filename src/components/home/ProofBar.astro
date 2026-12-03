@@ -5,10 +5,11 @@
  */
 import { afiliaciones, anioPersoneria, disciplinasRD, maxDan } from '../../lib/cifras';
 
-const cifras = [
-  { valor: `${maxDan}.º`, unidad: 'Dan', texto: 'máximo grado del equipo de maestros' },
-  { valor: String(disciplinasRD), unidad: 'disciplinas', texto: 'con reconocimiento deportivo del IDRD' },
-  { valor: String(afiliaciones), unidad: 'afiliaciones', texto: 'nacionales e internacionales, entre ellas Kukkiwon' },
+/** `cuenta`: la cifra sube desde 0 al entrar en pantalla (MASTER §21: contadores solo con datos reales). Un año no se cuenta. */
+const cifras: { valor: string; cuenta?: number; sufijo?: string; unidad: string; texto: string }[] = [
+  { valor: `${maxDan}.º`, cuenta: maxDan, sufijo: '.º', unidad: 'Dan', texto: 'máximo grado del equipo de maestros' },
+  { valor: String(disciplinasRD), cuenta: disciplinasRD, unidad: 'disciplinas', texto: 'con reconocimiento deportivo del IDRD' },
+  { valor: String(afiliaciones), cuenta: afiliaciones, unidad: 'afiliaciones', texto: 'nacionales e internacionales, entre ellas Kukkiwon' },
   { valor: anioPersoneria ?? '', unidad: '', texto: 'año de la personería jurídica del club' },
 ];
 ---
@@ -19,7 +20,14 @@ const cifras = [
         <div class="proof__item">
           <dt class="visually-hidden">{c.texto}</dt>
           <dd>
-            <span class="proof__value metal-text">{c.valor}</span>
+            {c.cuenta !== undefined ? (
+              <span class="proof__value metal-text">
+                <span class="visually-hidden">{c.valor}</span>
+                <span class="proof__cuenta" aria-hidden="true" style={`--fin:${c.cuenta}`}>{c.sufijo}</span>
+              </span>
+            ) : (
+              <span class="proof__value metal-text">{c.valor}</span>
+            )}
             {c.unidad && <span class="proof__unit">{c.unidad}</span>}
             <span class="proof__text">{c.texto}</span>
           </dd>
@@ -66,6 +74,38 @@ const cifras = [
     font-size: var(--step-4);
     font-weight: 900;
     line-height: 0.9;
+  }
+  /* Contador: el número es un contador CSS que sube con el scroll. El valor real está en texto oculto
+     para lectores de pantalla; sin soporte o con movimiento reducido se ve el valor final. */
+  @property --n {
+    syntax: '<integer>';
+    inherits: false;
+    initial-value: 0;
+  }
+  .proof__cuenta {
+    --n: var(--fin);
+    counter-reset: cifra var(--n);
+    font-variant-numeric: tabular-nums;
+  }
+  .proof__cuenta::before {
+    content: counter(cifra);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .proof__cuenta {
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: cuenta;
+        animation-fill-mode: both;
+        animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+        animation-timeline: view();
+        animation-range: entry 30% cover 40%;
+      }
+    }
+  }
+  @keyframes cuenta {
+    from {
+      --n: 0;
+    }
   }
   .proof__unit {
     font-family: var(--font-display);

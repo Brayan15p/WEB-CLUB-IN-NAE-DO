@@ -3,8 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Essentials from '../components/Essentials.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import Escena from '../components/home/Escena.astro';
 import { club, enlaceContacto, direccionCompleta } from '../data/club';
 import { breadcrumbJsonLd } from '../lib/seo';
+import { fotos, publicable } from '../data/fotos';
 
 const crumbs = [{ href: '/hapkido/', label: 'Hapkido' }];
 const maestrosHkd = club.maestros
@@ -72,6 +74,9 @@ const link = enlaceContacto('Hola, quiero información sobre las clases de Hapki
       />
     </div>
   </section>
+
+  <!-- Escena fijada: el nombre del arte, sílaba por sílaba, y la foto que crece (DESIGN_SYSTEM §17) -->
+  {publicable(fotos.ceremonia) && <Escena foto={fotos.ceremonia} frases={['Hap. Unión.', 'Ki. Energía.', 'Do. Camino.']} sello="합기도" enfoque="50% 8%" />}
 
   <section class="section section--ink" aria-labelledby="hkd-dp">
     <div class="container">

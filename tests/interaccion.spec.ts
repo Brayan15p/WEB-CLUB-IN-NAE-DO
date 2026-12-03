@@ -104,6 +104,8 @@ test('scroll: las animaciones ligadas al scroll están vivas (y el minificador n
       seccion: tipo('.section-head'),
       escena: tipo('.escena__marco'),
       manifiesto: tipo('.manifesto__text p'),
+      cuenta: tipo('.proof__cuenta'),
+      cinturon: tipo('.belt__swatch'),
     };
   });
   expect(timelines.katana).toContain('ViewTimeline');
@@ -112,6 +114,34 @@ test('scroll: las animaciones ligadas al scroll están vivas (y el minificador n
   expect(timelines.seccion).toContain('ViewTimeline');
   expect(timelines.escena).toContain('ViewTimeline');
   expect(timelines.manifiesto).toContain('ViewTimeline');
+  expect(timelines.cuenta).toContain('ViewTimeline');
+  expect(timelines.cinturon).toContain('ViewTimeline');
+});
+
+test('cifras: el contador termina en el valor real y los lectores de pantalla leen el número', async ({ page }) => {
+  await page.goto('/');
+  const cifra = page.locator('.proof__value').first();
+  await expect(cifra).toContainText(/\d+\.º/);
+  await cifra.scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, 200));
+  await page.waitForTimeout(300);
+  const fin = await page.locator('.proof__cuenta').first().evaluate((el) => getComputedStyle(el).getPropertyValue('--fin').trim());
+  expect(Number(fin)).toBeGreaterThan(0);
+});
+
+test('encabezado: se aparta al bajar, vuelve al subir y nunca con el foco dentro', async ({ page }) => {
+  await page.goto('/taekwondo/');
+  const header = page.locator('.site-header');
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.waitForTimeout(100);
+  await page.evaluate(() => window.scrollTo(0, 1900));
+  await expect(header).toHaveAttribute('data-oculto', '');
+  await page.evaluate(() => window.scrollTo(0, 1700));
+  await expect(header).not.toHaveAttribute('data-oculto', '');
+  await page.evaluate(() => window.scrollTo(0, 2200));
+  await expect(header).toHaveAttribute('data-oculto', '');
+  await page.locator('.site-header__cta').focus();
+  await expect(header).not.toHaveAttribute('data-oculto', '');
 });
 
 test('scroll con movimiento reducido: todo se ve completo y quieto', async ({ browser }) => {
@@ -119,7 +149,7 @@ test('scroll con movimiento reducido: todo se ve completo y quieto', async ({ br
   const page = await ctx.newPage();
   await page.goto('http://localhost:4321/');
   const activas = await page.evaluate(() =>
-    ['.katana__hoja', '.tinta__trazo', '.section-head', '.revela-3d', '.revela-corte', '.escena__marco', '.escena__frase', '.manifesto__text p'].flatMap(
+    ['.katana__hoja', '.tinta__trazo', '.section-head', '.revela-3d', '.revela-corte', '.escena__marco', '.escena__frase', '.manifesto__text p', '.proof__cuenta', '.belt__swatch', '.page-header__ko'].flatMap(
       (sel) => [...document.querySelectorAll(sel)].flatMap((el) => el.getAnimations()),
     ).length,
   );
