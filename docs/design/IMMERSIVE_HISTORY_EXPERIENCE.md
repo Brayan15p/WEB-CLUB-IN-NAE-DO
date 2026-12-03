@@ -168,9 +168,35 @@ Lista numerada de fuentes con enlace, y créditos de las obras de archivo y del 
 
 ---
 
-## 6. Prototipo (fase 3, después de elegir dirección)
+## 6. Prototipo (hecho el 2026-12-03, fase 2)
 
-1. Rama `feat/historia-prototipo`, con la página en `/historia/` marcada `noindex` y **fuera del menú y del sitemap**, visible solo en la vista previa de Vercel.
-2. Contenido: capítulos I, III y VI completos y el resto como esqueleto. Así se prueba la tinta, la transición hanji → meok y el final en el CTA.
-3. Pruebas: axe, movimiento reducido, sin JS, Lighthouse CI con los presupuestos actuales y regresión visual.
-4. Revisión con el club y prueba con 5 personas (PRUEBAS_CON_USUARIOS).
+**Dónde está.** En `src/pages/historia/[...prototipo].astro`. Los datos y las fuentes viven en `src/data/historia.ts` y el mapa en `src/data/mapa-corea.ts`, generado una sola vez con `scripts/mapa-corea.mjs` a partir de Natural Earth.
+
+**Puerta.** La página se genera solo en desarrollo, en las vistas previas de Vercel y con `PROTOTIPOS=1` (`src/lib/prototipos.ts`). Lleva `noindex`, no aparece en el menú ni en el sitemap y muestra un aviso visible de que es un prototipo. Para publicarla hacen falta tres cosas: la aprobación del club, la firma de un maestro en `REVISADO_POR` y quitar la puerta.
+
+**Qué tiene.** Los seis capítulos, no solo el I, el III y el VI: el contenido con fuente alcanzaba para todos. Lo que depende del club aparece como marca roja "Pendiente":
+- la frase de marca;
+- el linaje Chang Moo Kwan;
+- la licencia de *Ssireum*;
+- el eslabón de maestros y los valores (VI.2 y VI.3);
+- la fecha de 1964;
+- la firma del maestro.
+
+**Decisiones tomadas al construir:**
+1. **La línea del camino es roja en toda la página**, no blanca sobre meok como decía III.1. Sobre meok el rojo marca 3,97:1 y sobre hanji 3,74:1, así que cumple el contraste no textual (≥ 3:1). Además, una sola línea del mismo color se lee como un solo camino y es la misma que termina subrayando el botón.
+2. **La línea va por tramos**, uno por capítulo y todos en la misma x. Cada tramo se dibuja con su propio `view()`, con la punta siempre a media pantalla (`animation-range: cover 50vh cover calc(100% - 50vh)`), y usa `scale`, que no repinta. El último tramo termina en el borde del botón, gira y lo subraya.
+3. **El mapa no usa JS** (antes se calculaban ≤ 3 KB). Los puntos son enlaces a fichas y la ficha elegida se resalta con `:target`. La página no envía nada de JS propio.
+4. **Las obras de archivo son fichas tipográficas** mientras no haya licencia (ASSETS §2).
+5. **Los capítulos son `h2`** y el índice está en la portada. El índice fijo con capítulo actual queda para la versión final, si el club lo quiere.
+
+**Medición** (Lighthouse en local, un móvil simulado):
+- rendimiento 100 y accesibilidad 100;
+- LCP 1,1 s, CLS 0 y TBT 0 ms;
+- 182 KB en total.
+
+El SEO marca 0,69 solo por el `noindex`, como corresponde. Pruebas en `tests/historia.spec.ts`: línea viva y alineada, movimiento reducido, mapa sin JS, orden de las notas y `lang="ko"`. Además, la página pasa por todo `calidad.spec.ts`.
+
+**Siguiente:**
+1. Revisión con el club.
+2. Prueba con 5 personas (PRUEBAS_CON_USUARIOS).
+3. Entrevista con los maestros (HERITAGE §6) para completar VI.2 y VI.3.

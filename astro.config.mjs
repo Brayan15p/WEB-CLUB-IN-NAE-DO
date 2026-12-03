@@ -20,6 +20,8 @@ export default defineConfig({
         !page.includes('/horarios-y-precios/') &&
         !page.includes('/clase-de-prueba/recibido/') &&
         !page.includes('/clase-de-prueba/no-enviado/') &&
+        // Prototipos para revisión del club: noindex y fuera del sitemap (src/lib/prototipos.ts).
+        !page.includes('/historia/') &&
         (hayPublicadas || !page.endsWith('/do-jang/')),
     }),
   ],

@@ -71,6 +71,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - tres direcciones de arte, Hanji, Meok y Gil (recomendada), con matriz de decisión y contrastes medidos (`docs/design/KOREAN_MARTIAL_ART_DIRECTION.md`);
   - sistema de movimiento de tinta (`LIVING_INK_MOTION_SYSTEM.md`), biblioteca de recursos con reglas de licencia (`EDITORIAL_VISUAL_ASSETS.md`) y guion y storyboard de `/historia/` (`IMMERSIVE_HISTORY_EXPERIENCE.md`);
   - láminas para elegir dirección (`docs/design/laminas/arte-de-la-perseverancia.html`).
+- Fase 2 de "The Art of Perseverance": prototipo privado de `/historia/` con la dirección C, Gil 길. Solo existe en desarrollo, en las vistas previas de Vercel y con `PROTOTIPOS=1`. Un build de producción no la genera. Lleva `noindex` y no aparece en el menú ni en el sitemap:
+  - seis capítulos numerados con los trigramas Taegeuk; los dos primeros sobre papel hanji y los otros cuatro sobre tinta meok, separados por un borde de pincel;
+  - una línea roja que se dibuja con la lectura (CSS, sin JS) y termina girando para subrayar "Reserva tu clase de prueba";
+  - mapa de la península dibujado con datos de Natural Earth (dominio público). Funciona sin JS: cada punto lleva a su ficha;
+  - 26 fuentes numeradas en orden de aparición, recuadros "En discusión" y marcas rojas visibles para todo lo que el club debe confirmar.
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.

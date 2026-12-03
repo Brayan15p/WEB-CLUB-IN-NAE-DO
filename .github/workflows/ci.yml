@@ -20,6 +20,9 @@ jobs:
   calidad:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      # Construye y prueba también los prototipos para revisión del club (/historia/). En producción no existen.
+      PROTOTIPOS: '1'
     steps:
       - uses: actions/checkout@v4
 

@@ -13,6 +13,7 @@ Fase 0 (investigación) terminada. El club autorizó empezar la construcción el
 - `npm test`: pruebas Playwright (axe, SEO, enlaces, interacción) sobre el build. Ejecutar `npm run build` antes.
 - `npx @lhci/cli@0.16.1 autorun`: Lighthouse CI con los presupuestos de `lighthouserc.json`.
 - `npm run preview`: sirve `dist/`. Con `PUBLIC_REVIEW=1 npm run build` se muestran las marcas "Sin verificar".
+- Prototipos para el club, como `/historia/`: `PROTOTIPOS=1 npm run build && PROTOTIPOS=1 npm test`. Nunca se generan en producción (`src/lib/prototipos.ts`).
 
 ## Código
 - Datos del club: `src/data/club.ts`. Cada dato lleva `fuente` y `verificado`. No se escriben datos institucionales sueltos en las páginas.

@@ -1,0 +1,22 @@
+---
+/** Llamada a una fuente de la historia: número volado que lleva a la lista de fuentes del final. */
+import { numeroDe } from '../../data/historia';
+interface Props {
+  id: string;
+}
+const n = numeroDe(Astro.props.id);
+---
+<sup class="nota"><a href={`#fuente-${n}`} aria-label={`Fuente ${n}`}>{n}</a></sup>
+
+<style>
+  .nota {
+    font: 600 0.7em/0 var(--font-text);
+  }
+  /* En línea (no inline-block): así el número nunca queda solo al comienzo de un renglón. */
+  .nota a {
+    padding: 0.4em 0.1em;
+    color: inherit;
+    text-decoration-color: currentColor;
+    text-underline-offset: 0.15em;
+  }
+</style>

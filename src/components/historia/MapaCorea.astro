@@ -1,0 +1,221 @@
+---
+/**
+ * Mapa de la península de Corea en trazo de tinta (EDITORIAL_VISUAL_ASSETS §4.1).
+ * Datos: Natural Earth, dominio público (src/data/mapa-corea.ts, generado por scripts/mapa-corea.mjs).
+ *
+ * Sin JavaScript: cada punto es un enlace a su ficha en la lista de abajo, que es también la versión
+ * en texto del mapa (y lo que leen los buscadores). La ficha elegida se resalta con :target.
+ * La costa se dibuja al entrar a la vista; con movimiento reducido o sin soporte, ya está dibujada.
+ */
+import { MAPA, COSTA, FRONTERA_NORTE, DEMARCACION, proyectar } from '../../data/mapa-corea';
+import { lugares } from '../../data/historia';
+import Nota from './Nota.astro';
+
+const puntos = lugares.map((l) => {
+  const [x, y] = proyectar(l.lon, l.lat);
+  return { ...l, x, y };
+});
+---
+<figure class="mapa">
+  <div class="mapa__lienzo">
+    <svg viewBox={`0 0 ${MAPA.ancho} ${MAPA.alto}`} role="group" aria-labelledby="mapa-titulo">
+      <title id="mapa-titulo">Mapa de la península de Corea con los lugares de esta historia</title>
+      <g class="mapa__tierra" aria-hidden="true">
+        <path class="mapa__costa" d={COSTA} />
+        <path class="mapa__frontera" d={FRONTERA_NORTE} />
+        <path class="mapa__demarcacion" d={DEMARCACION} />
+      </g>
+      {puntos.map((p, i) => (
+        <a href={`#lugar-${p.id}`} class="mapa__punto" style={`--i:${i}`} aria-label={`${p.nombre}: ver qué pasó aquí`}>
+          <circle cx={p.x} cy={p.y} r="11" class="mapa__toque" />
+          <rect x={p.x - 3.5} y={p.y - 3.5} width="7" height="7" class="mapa__sello" />
+          <text
+            x={p.etiqueta === 'der' ? p.x + 8 : p.x - 8}
+            y={p.y + 3.5}
+            text-anchor={p.etiqueta === 'der' ? 'start' : 'end'}
+            class="mapa__nombre"
+          >
+            {p.nombre}
+          </text>
+        </a>
+      ))}
+    </svg>
+  </div>
+  <figcaption class="mapa__lista">
+    <p class="mapa__leyenda">
+      <span lang="ko">한반도</span> · Península de Corea. La línea punteada es la de demarcación de 1953 entre las dos
+      Coreas. Mapa dibujado con datos de Natural Earth<Nota id="natural-earth" />.
+    </p>
+    <ol role="list">
+      {puntos.map((p) => (
+        <li id={`lugar-${p.id}`} class="mapa__ficha">
+          <h4>
+            {p.nombre}
+            {p.ko && <span lang="ko"> {p.ko}</span>}
+            <span class="mapa__pais">{p.pais}</span>
+          </h4>
+          <p>
+            {p.texto}
+            {p.fuente === 'club' ? (
+              <Fragment>
+                {' '}
+                <a href="/maestros/">Ver los maestros</a>.
+              </Fragment>
+            ) : (
+              <Nota id={p.fuente} />
+            )}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </figcaption>
+</figure>
+
+<style>
+  .mapa {
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-7) 0 0;
+  }
+  @media (min-width: 52rem) {
+    .mapa {
+      grid-template-columns: minmax(16rem, 26rem) 1fr;
+      align-items: start;
+    }
+    .mapa__lienzo {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+  .mapa__lienzo svg {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .mapa__tierra path {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mapa__costa {
+    stroke-width: 1.3;
+  }
+  .mapa__frontera {
+    stroke-width: 0.8;
+  }
+  .mapa__demarcacion {
+    stroke-width: 0.9;
+    stroke-dasharray: 2 2.5;
+  }
+  .mapa__toque {
+    fill: transparent;
+  }
+  .mapa__sello {
+    fill: var(--color-red);
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(45deg);
+  }
+  .mapa__nombre {
+    font: 600 9.5px/1 var(--font-text);
+    fill: var(--color-ink);
+    paint-order: stroke;
+    stroke: var(--historia-hanji);
+    stroke-width: 3px;
+  }
+  .mapa__punto:hover .mapa__nombre,
+  .mapa__punto:focus-visible .mapa__nombre {
+    text-decoration: underline;
+  }
+  .mapa__punto:focus-visible {
+    outline: none;
+  }
+  .mapa__punto:focus-visible .mapa__toque {
+    stroke: var(--focus-ring);
+    stroke-width: 2.5;
+  }
+  .mapa__leyenda {
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+    margin: 0 0 var(--space-5);
+    max-width: 44ch;
+  }
+  .mapa__lista ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  .mapa__ficha {
+    padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+    border-left: 2px solid var(--color-line-strong);
+    scroll-margin-top: 6rem;
+    transition: border-color var(--dur-fast);
+  }
+  .mapa__ficha:target {
+    border-left-color: var(--color-red);
+    background: var(--color-dobok);
+  }
+  .mapa__ficha h4 {
+    font: 700 var(--step-1)/1.1 var(--font-display);
+    text-transform: uppercase;
+    margin: 0 0 var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5em;
+  }
+  .mapa__ficha h4 [lang='ko'] {
+    font: 400 0.8em/1 var(--font-korean);
+    text-transform: none;
+  }
+  .mapa__pais {
+    font: 600 var(--step--1)/1 var(--font-text);
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+  }
+  .mapa__ficha p {
+    margin: 0;
+    max-width: 60ch;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mapa__costa,
+      .mapa__frontera {
+        stroke-dasharray: 1 1;
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline (DESIGN_SYSTEM §15). */
+        animation-name: mapa-dibujo;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: entry 10% cover 45%;
+      }
+      .mapa__sello {
+        animation-name: mapa-sello;
+        animation-fill-mode: both;
+        animation-timing-function: var(--ease-strike);
+        animation-timeline: view();
+        animation-range: cover 30% cover 45%;
+      }
+    }
+  }
+  @keyframes mapa-dibujo {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes mapa-sello {
+    from {
+      opacity: 0;
+      transform: rotate(45deg) scale(2);
+    }
+  }
+</style>

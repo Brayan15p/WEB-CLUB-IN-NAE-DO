@@ -1,0 +1,34 @@
+---
+/**
+ * Trigrama de las formas Taegeuk: tres líneas, enteras o partidas, dibujadas en SVG (no depende de que el
+ * teléfono tenga el glifo ☰ en sus fuentes). Es decorativo: el nombre y su significado van en texto al lado.
+ */
+import { trigramas, type Trigrama } from '../../data/historia';
+interface Props {
+  nombre: Trigrama;
+  class?: string;
+}
+const { nombre, class: clase } = Astro.props;
+const { lineas } = trigramas[nombre];
+---
+<svg class:list={['trigrama', clase]} viewBox="0 0 24 20" aria-hidden="true" focusable="false">
+  {lineas.map((entera, i) =>
+    entera ? (
+      <rect x="0" y={i * 8} width="24" height="4" />
+    ) : (
+      <Fragment>
+        <rect x="0" y={i * 8} width="10" height="4" />
+        <rect x="14" y={i * 8} width="10" height="4" />
+      </Fragment>
+    ),
+  )}
+</svg>
+
+<style>
+  .trigrama {
+    inline-size: 1.5em;
+    block-size: 1.25em;
+    fill: currentColor;
+    flex: none;
+  }
+</style>
