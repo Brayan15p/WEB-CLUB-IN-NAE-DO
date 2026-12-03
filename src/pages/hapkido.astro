@@ -6,6 +6,7 @@ import ContactCTA from '../components/ContactCTA.astro';
 import Escena from '../components/home/Escena.astro';
 import { club, enlaceContacto, direccionCompleta } from '../data/club';
 import { breadcrumbJsonLd } from '../lib/seo';
+import { historiaPublicada } from '../lib/historia';
 import { fotos, publicable } from '../data/fotos';
 
 const crumbs = [{ href: '/hapkido/', label: 'Hapkido' }];
@@ -59,6 +60,12 @@ const link = enlaceContacto('Hola, quiero información sobre las clases de Hapki
         <p class="note">
           Texto basado en la presentación del Hapkido que publica el club en innaedo.com.
         </p>
+        {historiaPublicada && (
+          <p>
+            Lo que está documentado y lo que se discute sobre su origen, con fuentes, está en{' '}
+            <a href="/historia/">la historia del Taekwondo y el Hapkido</a>.
+          </p>
+        )}
         <p><a class="btn btn--primary" href={link.href}>Pide información de Hapkido</a></p>
       </div>
       <Essentials

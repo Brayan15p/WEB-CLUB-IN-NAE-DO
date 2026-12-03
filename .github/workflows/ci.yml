@@ -46,6 +46,13 @@ jobs:
       - name: Lighthouse CI (presupuestos de rendimiento)
         run: npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.json
 
+      # La historia en revisión lleva noindex: se mide todo menos el SEO. Al publicarse pasa a lighthouserc.json
+      # (una prueba de tests/historia-publicacion.spec.ts lo exige).
+      - name: Lighthouse CI de /historia/ (prototipo)
+        run: |
+          rm -f .lighthouseci/lhr-*.json .lighthouseci/assertion-results.json
+          npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.historia.json
+
       - name: Guardar reportes
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -55,6 +62,7 @@ jobs:
             playwright-report/
             test-results/
             .lighthouseci/reportes/
+            .lighthouseci/reportes-historia/
           retention-days: 14
           if-no-files-found: ignore
 

@@ -239,3 +239,21 @@ El SEO marca 0,69 solo por el `noindex`, como corresponde. Pruebas en `tests/his
 3. Entrevista con los maestros.
 4. Licencia de *Ssireum*.
 
+## 8. Lista para producción (fase 4, 2026-12-03)
+
+La fase 4 del plan era "construir después de la aprobación". La aprobación todavía no llega, así que todo lo de producción quedó hecho y en espera tras la puerta de §7. Cuando el club apruebe, publicar consiste en escribir sus respuestas en `src/data/historia.ts` y agregar la URL a `lighthouserc.json` (HISTORIA_REVISION_CLUB §3).
+
+**Qué se activa al publicarse:**
+- **Enlaces:**
+  - desde El club, debajo de los hitos documentados;
+  - desde Taekwondo, después de "Qué es";
+  - desde Hapkido, después de "Origen";
+  - desde el pie de página;
+  - desde el menú (§7).
+- **Medición:** Lighthouse ya mide `/historia/` en cada PR, con todo menos el SEO (`lighthouserc.historia.json`). El primer resultado, en local: dentro de todos los presupuestos.
+- **Garantías:**
+  - una prueba impide que otra página enlace a `/historia/` mientras está en revisión;
+  - otra exige que, al publicarla, pase a `lighthouserc.json` con SEO.
+
+**Lo que sigue dependiendo del club:** las preguntas de HISTORIA_REVISION_CLUB §2, la prueba con 5 personas y la entrevista con los maestros.
+

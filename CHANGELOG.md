@@ -82,6 +82,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - Las marcas rojas de la página y la lista del club salen de la misma función (`pendientes()`).
   - Índice fijo con el capítulo actual (`<details>`, funciona sin JS) y esquema de obras de archivo con ficha tipográfica mientras no haya licencia.
   - Guía de revisión para el club (`docs/design/HISTORIA_REVISION_CLUB.md`) y prueba con 5 personas (PRUEBAS_CON_USUARIOS §5c).
+- Fase 4 de `/historia/`: lista para producción y en espera de la aprobación del club.
+  - Enlaces desde El club, Taekwondo, Hapkido y el pie de página. Solo aparecen cuando la página se publica.
+  - Lighthouse CI también mide `/historia/` en revisión (`lighthouserc.historia.json`, sin SEO por el `noindex`). Una prueba exige pasarla a `lighthouserc.json` al publicar.
+  - Prueba: mientras está en revisión, ninguna página enlaza a ella.
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { decisiones, fuentes, lazo, archivo } from '../src/data/historia';
 import { pendientes, esPublicable, verificarPublicable, historiaPublicada } from '../src/lib/historia';
@@ -91,4 +92,10 @@ test('publicación: decir que no al linaje lo quita sin bloquear; "pendiente" s�
 test('publicación: cada pendiente tiene un id único', () => {
   const ids = pendientes().map((p) => p.id);
   expect(new Set(ids).size).toBe(ids.length);
+});
+
+test('publicación: publicada, /historia/ entra a los presupuestos de Lighthouse con SEO', () => {
+  const urls: string[] = JSON.parse(readFileSync('lighthouserc.json', 'utf8')).ci.collect.url;
+  // En revisión se mide aparte (lighthouserc.historia.json, sin SEO por el noindex).
+  expect(urls.includes('http://localhost/historia/')).toBe(historiaPublicada);
 });

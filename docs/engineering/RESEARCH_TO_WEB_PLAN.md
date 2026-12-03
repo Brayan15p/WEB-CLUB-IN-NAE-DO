@@ -52,7 +52,7 @@ flowchart LR
 | Ritual nuevo: "primer paso" | Kit de bienvenida digital y foto de la primera clase | ⏳ aprobación | 3 |
 | Ritual nuevo: "Libro del camino" | Registro opcional de ascensos de grado | ⏳ aprobación y consentimiento | 3 |
 | Brand coolness | Contenido vertical hecho por los alumnos y consejo creativo juvenil | ⏳ | 3 |
-| Autenticidad y herencia | Hitos documentados; historia narrada y archivo | 🟡 | 2 (historia) |
+| Autenticidad y herencia | Hitos documentados; historia narrada y archivo. `/historia/` está lista y espera la aprobación del club (HISTORIA_REVISION_CLUB) | 🟡 | 2 (historia) |
 | Prestigio discreto (*quiet luxury*) | Cifras verificables sin adjetivos; estándares publicados | 🟡 | 2 (estándares de examen) |
 | Ciencia honesta | "Lo que dice la investigación" con citas | ✅ | — |
 | Ética: sin dark patterns | Sin escasez falsa, temporizadores ni pop-ups | ✅ | — |

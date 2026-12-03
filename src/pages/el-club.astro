@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { historiaPublicada } from '../lib/historia';
 import PageHeader from '../components/PageHeader.astro';
 import Verificacion from '../components/Verificacion.astro';
 import ContactCTA from '../components/ContactCTA.astro';
@@ -77,6 +78,11 @@ const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: '
       <p class="timeline__note">
         Aquí irá la historia completa del club, contada por sus maestros y con el archivo de fotos.
       </p>
+      {historiaPublicada && (
+        <p class="timeline__note">
+          La historia de las artes que enseñamos, de Corea a Bogotá: <a href="/historia/">leer la historia</a>.
+        </p>
+      )}
     </div>
   </section>
 

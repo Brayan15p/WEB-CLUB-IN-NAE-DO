@@ -57,8 +57,9 @@ Se trabaja en una rama `feat/historia-revision`, nunca directo en `dev`, `qa` ni
   - entra al sitemap, al menú "El club" y a `llms.txt`;
   - muestra "Revisado por" con el nombre del maestro;
   - su JSON-LD lleva `reviewedBy`.
+  - aparecen los enlaces desde El club, Taekwondo, Hapkido y el pie de página.
 
-  No hay que tocar nada más.
+  Solo hay que hacer un paso más a mano: agregar `http://localhost/historia/` a `lighthouserc.json`, para que también se mida su SEO. Si se olvida, una prueba lo recuerda.
 
 **Después:** la PR pasa de `dev` a `qa` y el club la mira una última vez en la vista previa de `qa`. Luego va a `main` con su entrada en `CHANGELOG.md` (GIT_WORKFLOW).
 

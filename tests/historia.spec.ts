@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { paginas, paginasPrototipo } from './paginas';
-import { pendientes } from '../src/lib/historia';
+import { pendientes, historiaPublicada } from '../src/lib/historia';
 import { capitulos } from '../src/data/historia';
 
 /**
@@ -160,4 +160,12 @@ test('historia: el índice fijo funciona sin JavaScript (es un <details>)', asyn
   await enlaces.nth(3).click();
   await expect(page).toHaveURL(new RegExp(`#${capitulos[3]!.id}$`));
   await ctx.close();
+});
+
+test('historia: mientras está en revisión, ninguna otra página enlaza a ella', async ({ page }) => {
+  test.skip(historiaPublicada, 'Publicada: los enlaces desde el club, los programas y el pie se activan solos');
+  for (const ruta of paginas()) {
+    await page.goto(ruta);
+    await expect(page.locator(`a[href="${RUTA}"]`), ruta).toHaveCount(0);
+  }
 });

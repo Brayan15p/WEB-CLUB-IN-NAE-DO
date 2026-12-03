@@ -6,6 +6,7 @@ import ContactCTA from '../components/ContactCTA.astro';
 import Escena from '../components/home/Escena.astro';
 import { club, enlaceContacto, direccionCompleta } from '../data/club';
 import { breadcrumbJsonLd } from '../lib/seo';
+import { historiaPublicada } from '../lib/historia';
 import { fotos, publicable } from '../data/fotos';
 
 const maestrosTkd = club.maestros
@@ -80,6 +81,11 @@ const crumbs = [{ href: '/taekwondo/', label: 'Taekwondo' }];
           Su sede mundial es el Kukkiwon, en Seúl, que certifica los grados de cinturón negro en todo el mundo.
           Los maestros de IN NAE DO tienen grados Kukkiwon, y uno de ellos es examinador de grados Poom/Dan.
         </p>
+        {historiaPublicada && (
+          <p>
+            ¿De dónde viene? Lo contamos con fuentes en <a href="/historia/">la historia del Taekwondo y el Hapkido</a>.
+          </p>
+        )}
         <h3>Lo que se entrena</h3>
         <ul>
           <li><strong>Fundamentos:</strong> posturas, desplazamientos, bloqueos, golpes y patadas.</li>

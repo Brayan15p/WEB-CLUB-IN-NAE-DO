@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { historiaPublicada } from '../lib/historia';
 import { club, enlaceMapa } from '../data/club';
 
 const { contacto } = club;
@@ -64,6 +65,7 @@ const year = new Date().getFullYear();
       <h2 class="site-footer__h">El club</h2>
       <ul role="list" class="site-footer__list">
         <li><a href="/el-club/">Filosofía e historia</a></li>
+        {historiaPublicada && <li><a href="/historia/">Historia del Taekwondo y el Hapkido</a></li>}
         <li><a href="/maestros/">Maestros</a></li>
         <li><a href="/do-jang/">DO JANG, la revista</a></li>
       </ul>
