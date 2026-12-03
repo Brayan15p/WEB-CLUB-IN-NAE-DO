@@ -17,7 +17,10 @@ concurrency:
 
 jobs:
   calidad:
-    runs-on: ubuntu-latest
+    # Sistema fijo: las capturas de regresión visual (tests/visual.spec.ts) solo son comparables
+    # con el mismo sistema y las mismas fuentes. ubuntu-latest pasó a 26.04 y cambió el render
+    # del texto en todas las capturas. Para cambiar de versión, regenerar las capturas en la nueva.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

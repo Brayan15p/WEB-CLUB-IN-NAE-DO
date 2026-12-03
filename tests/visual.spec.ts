@@ -6,7 +6,8 @@ import { test, expect, type Page } from '@playwright/test';
  * guardadas en tests/visual.spec.ts-snapshots/. Si un cambio altera el diseño sin querer, falla.
  *
  * - Con movimiento reducido: sin saludo de entrada ni animaciones de scroll, la captura es estable.
- * - Las capturas de referencia se toman en Linux con el mismo Chromium y las mismas fuentes que el CI.
+ * - Las capturas de referencia se toman en Ubuntu 24.04 con el mismo Chromium y las mismas fuentes que el CI
+ *   (`runs-on: ubuntu-24.04` en .github/workflows/ci.yml). Otro sistema renderiza el texto distinto.
  * - Tolerancia de 0,1 % de píxeles: con 1 % no se detectaba un índice con números duplicados
  *   (≈ 2.600 píxeles distintos en escritorio). Sigue absorbiendo el ruido del antialiasing.
  * - Cambio de diseño intencional: `npx playwright test tests/visual.spec.ts --update-snapshots=all`
