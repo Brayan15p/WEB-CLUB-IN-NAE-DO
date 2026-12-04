@@ -10,9 +10,14 @@ interface Props {
   /** Altura visual en px (el ancho se deriva de la proporción 4:3). */
   height?: number;
   loading?: 'eager' | 'lazy';
+  /**
+   * Prioridad de descarga. En el encabezado va en "low": el logo es pequeño y nunca es el LCP, así que no debe
+   * competir con la foto principal (fase 9: con prioridad alta sumaba ~70 ms al LCP de laboratorio).
+   */
+  fetchpriority?: 'high' | 'low' | 'auto';
   class?: string;
 }
-const { height = 56, loading = 'eager', class: className } = Astro.props;
+const { height = 56, loading = 'eager', fetchpriority = 'auto', class: className } = Astro.props;
 const width = Math.round((height * logo.width) / logo.height);
 ---
 <Image
@@ -22,6 +27,7 @@ const width = Math.round((height * logo.width) / logo.height);
   height={height}
   densities={[1, 2]}
   loading={loading}
+  fetchpriority={fetchpriority}
   decoding="async"
   class={className}
 />

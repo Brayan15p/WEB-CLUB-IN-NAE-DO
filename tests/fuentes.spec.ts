@@ -76,3 +76,10 @@ test('ninguna página pide fuentes que no sean las recortadas', async ({ page })
   // La cursiva serif es real: el navegador ya no la fabrica inclinando la redonda.
   expect(fuentes).toContain('/_astro/newsreader-400-italic.woff2');
 });
+
+test('el logo del encabezado no compite con la foto principal', async ({ page }) => {
+  // Con prioridad alta, Lighthouse lo contaba en la ruta crítica y el LCP de /taekwondo/ saltaba de 1,96 a 2,04 s.
+  await page.goto('/taekwondo/');
+  await expect(page.locator('header.site-header .site-header__brand img')).toHaveAttribute('fetchpriority', 'low');
+  await expect(page.locator('.page-header__photo img')).toHaveAttribute('fetchpriority', 'high');
+});

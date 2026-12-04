@@ -106,6 +106,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - Lighthouse CI falla si la mediana de LCP pasa de 2,0 s (antes solo avisaba en 2,5 s) y mide 7 páginas, antes 5.
   - Prueba nueva `tests/fuentes.spec.ts`: falla si una página usa un carácter o un peso fuera del recorte.
   - Los paquetes de Fontsource pasan a `devDependencies`: son el origen del recorte, el sitio ya no los sirve.
+  - El logo del encabezado se descarga con prioridad baja (`fetchpriority="low"`). Con prioridad alta, Chrome a veces lo ponía en la ruta crítica y el LCP de `/taekwondo/` saltaba entre 1,96 y 2,04 s; ahora las 5 mediciones quedan a menos de 10 ms entre sí.
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.
