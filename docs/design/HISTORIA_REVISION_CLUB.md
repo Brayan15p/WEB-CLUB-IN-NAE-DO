@@ -10,7 +10,7 @@
 3. Las **marcas rojas** son lo que falta:
    - "**Pendiente para publicar**" bloquea la publicación.
    - "**Pendiente**", a secas, no bloquea. En la web pública ese recuadro simplemente no aparece, o se ve su alternativa.
-4. Anota tus respuestas en la tabla de §2. Una persona del equipo técnico las pasa al código (§3).
+4. Responde en el formulario "Decisiones del club" (el enlace lo comparte el equipo; ver `docs/engineering/DECISIONES_CLUB.md`). Ahí están las mismas preguntas de §2. Una persona del equipo técnico las pasa al código (§3).
 
 Lo que no está en rojo ya tiene fuente: cada número volado lleva a la lista del final. Si algo te parece incorrecto aunque no esté en rojo, dilo. Para eso es la revisión.
 

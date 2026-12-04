@@ -86,6 +86,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - Enlaces desde El club, Taekwondo, Hapkido y el pie de página. Solo aparecen cuando la página se publica.
   - Lighthouse CI también mide `/historia/` en revisión (`lighthouserc.historia.json`, sin SEO por el `noindex`). Una prueba exige pasarla a `lighthouserc.json` al publicar.
   - Prueba: mientras está en revisión, ninguna página enlaza a ella.
+- Fase 5: formulario único con las 31 decisiones que el club debe tomar (historia, marca, clases, sede, maestros y legal) y el procedimiento para pasarlas al código con su fuente (`docs/engineering/DECISIONES_CLUB.md`).
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.
