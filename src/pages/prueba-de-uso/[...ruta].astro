@@ -77,7 +77,6 @@ const datos = {
   </div>
 
   <script type="application/json" id="datos-arbol" set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />
-</BaseLayout>
 
 <script>
   import { codificar, type Nodo, type Respuesta } from '../../lib/arbol';
@@ -194,6 +193,7 @@ const datos = {
     }
   });
 </script>
+</BaseLayout>
 
 <style>
   .prueba {
