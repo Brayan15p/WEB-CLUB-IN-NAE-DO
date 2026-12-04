@@ -22,9 +22,11 @@ interface Props {
   noindex?: boolean;
   /** Foto para la vista previa al compartir el enlace (WhatsApp, redes). Por defecto, la de la portada. */
   ogFoto?: Foto | undefined;
+  /** Sin encabezado ni pie: para la prueba de árbol, donde ver el menú real daría la respuesta. */
+  sinMenu?: boolean;
 }
 
-const { title, description, jsonLd = [], noindex = false, ogFoto } = Astro.props;
+const { title, description, jsonLd = [], noindex = false, ogFoto, sinMenu = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title.includes(club.nombre) ? title : `${title} | ${club.nombre}`;
 
@@ -114,11 +116,11 @@ const velocidadSrc = rutaScript(import.meta.env.PUBLIC_VELOCIDAD_SRC);
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <Header />
+    {!sinMenu && <Header />}
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    {!sinMenu && <Footer />}
     {analiticaSrc && (
       <>
         <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>

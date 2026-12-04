@@ -59,9 +59,23 @@ Pie de página: Horarios y precios · Cómo llegar · Preguntas frecuentes · Tr
 | 4 | "Te interesa aprender a defenderte en la calle. ¿Dónde miras?" | Defensa personal (o Hapkido) |
 | 5 | "Quieres saber quién enseña y qué grado tiene." | El club → Maestros |
 | 6 | "¿Dónde ves si el club está avalado por alguna entidad?" | El club → Filosofía e historia |
-| 7 | "No sabes cómo llegar al dojang." | Cómo llegar (menú del celular o pie) |
+| 7 | "No sabes cómo llegar al dojang, el lugar donde se entrena." | Cómo llegar (menú del celular o pie) |
 
 **Éxito:** ≥ 80 % de acierto en el **primer** clic de cada tarea. Si una tarea queda por debajo de 80 %, se cambia el nombre del menú y se repite con otras personas.
+
+### 3b. La misma prueba, a distancia y sin moderador
+
+Para no depender de reunir gente: la persona la hace sola, en su celular, en unos 3 minutos.
+
+- **Dónde:** `/prueba-de-uso/` en la vista previa de Vercel. No existe en la web pública ni en el sitemap, y lleva `noindex` (`src/lib/prototipos.ts`).
+- **Cómo se envía el enlace:** desde Vercel, *Share* en la vista previa del PR, que da un enlace que abre sin cuenta. Se manda por WhatsApp con un mensaje corto: "¿Nos ayudas 3 minutos a probar el menú de la nueva web? No pide tu nombre."
+- **Qué ve la persona:** el árbol de arriba como lista, sin diseño y sin el menú real a la vista. Elige quién es (mamá o papá, joven de 15 a 25, del club u otro). Las 7 tareas salen en orden al azar. Puede responder "No sé".
+- **Qué se mide por tarea:** la hoja elegida, la primera rama que abrió, si abrió otra rama antes de responder ("con vueltas") y los segundos.
+- **Cómo llega el resultado:** al final, un botón abre WhatsApp con el texto listo para el club, o lo copia. Es texto plano y la persona lo ve antes de enviarlo. No hay servidor, ni cookies, ni nombre: el número de quien escribe lo ve el club en su WhatsApp, como cualquier mensaje, pero no entra al resultado.
+- **Cómo se suma:** se copian los mensajes a un archivo de texto **fuera del repo** y se corre `node scripts/resultados-arbol.ts ruta/al/chat.txt`. El script lee solo los bloques del resultado e imprime la tabla para `RESULTADOS_PRUEBAS.md`. Marca "cumple" si el primer clic **y** el destino llegan a 80 %.
+- **Cuántas personas:** al menos 5 por grupo que interese (padres y jóvenes). Con menos, el script lo advierte.
+- **Si cambia el menú:** el árbol sale de `src/data/navegacion.ts`, la misma fuente del encabezado. Si las tareas o el árbol cambian, se sube `VERSION` en `src/lib/arbol.ts` para no mezclar resultados.
+- **Límite honesto:** mide si la estructura se entiende, no si la página convence. La prueba moderada (§4 y §5) sigue haciendo falta.
 
 ## 4. Tareas reales en el celular (< 60 s)
 

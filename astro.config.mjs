@@ -21,6 +21,8 @@ export default defineConfig({
         !page.includes('/horarios-y-precios/') &&
         !page.includes('/clase-de-prueba/recibido/') &&
         !page.includes('/clase-de-prueba/no-enviado/') &&
+        // Prueba de árbol con usuarios: solo en vistas previas, nunca indexable (PRUEBAS_CON_USUARIOS §3b).
+        !page.includes('/prueba-de-uso/') &&
         // /historia/ entra solo publicada; en revisión lleva noindex (src/lib/historia.ts).
         (historiaPublicada || !page.includes('/historia/')) &&
         (hayPublicadas || !page.endsWith('/do-jang/')),

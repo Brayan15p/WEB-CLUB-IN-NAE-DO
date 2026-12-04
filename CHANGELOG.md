@@ -93,6 +93,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Fase 7: lo mejor de las webs de startups (`docs/research/BENCHMARK_STARTUPS.md`).
   - Portada: lista "¿Qué buscas?" bajo el botón de la clase de prueba, con las cuatro intenciones de los programas (hijo o hija, empezar o volver, competir, defenderse). Reemplaza el botón "Ver programas".
   - Navegación instantánea con Speculation Rules por cabecera HTTP, sin JavaScript: Chrome descarga la página siguiente al acercarse al enlace y la deja lista al tocarlo. Nunca precarga el formulario, sus resultados ni la medición. Prueba en `tests/especulacion.spec.ts`.
+- Fase 8: prueba de árbol a distancia y sin moderador (`/prueba-de-uso/`, PRUEBAS_CON_USUARIOS §3b).
+  - Solo en vistas previas y con `PROTOTIPOS=1`: nunca en la web pública ni en el sitemap.
+  - La persona hace las 7 tareas del protocolo en su celular, sobre el menú real escrito como lista, y envía el resultado anónimo al club por WhatsApp. No hay servidor ni cookies.
+  - El menú sale de una sola fuente (`src/data/navegacion.ts`) para el encabezado y la prueba.
+  - `scripts/resultados-arbol.ts` suma los resultados pegados del chat y da la tabla para `RESULTADOS_PRUEBAS.md`.
+  - Pruebas en `tests/arbol.spec.ts`: lógica, flujo completo y que no exista en producción.
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.

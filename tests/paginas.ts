@@ -21,5 +21,5 @@ export const paginasNoIndexadas = [
  * Si el CI la pide y el build no generó la página, la prueba falla con 404 (no se salta en silencio).
  */
 export function paginasPrototipo(): string[] {
-  return process.env['PROTOTIPOS'] === '1' ? ['/historia/'] : [];
+  return process.env['PROTOTIPOS'] === '1' ? ['/historia/', '/prueba-de-uso/'] : [];
 }

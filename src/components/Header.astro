@@ -1,9 +1,9 @@
 ---
 import Logo from './Logo.astro';
-import { club, enlaceContacto } from '../data/club';
+import { enlaceContacto } from '../data/club';
 import { afiliaciones, maxDan } from '../lib/cifras';
 import { piezasPublicadas } from '../lib/dojang';
-import { historiaPublicada } from '../lib/historia';
+import { menu } from '../data/navegacion';
 
 /**
  * Encabezado "Papel y sello" (DESIGN_SYSTEM §16). Decisiones tomadas de la investigación:
@@ -16,29 +16,9 @@ import { historiaPublicada } from '../lib/historia';
  * - Information scent: cada opción dice qué hay detrás. Las cifras salen de los datos verificados (src/lib/cifras.ts).
  * Los menús de escritorio usan la API Popover del navegador: funcionan sin JavaScript y se cierran con Esc y al tocar fuera.
  */
-const { contacto } = club;
-const programas = [
-  { n: '01', href: '/taekwondo/', label: 'Taekwondo', ko: '태권도', texto: 'Niños, jóvenes y adultos. Equipo de competencia.' },
-  { n: '02', href: '/hapkido/', label: 'Hapkido', ko: '합기도', texto: 'Luxaciones y proyecciones: la técnica pesa más que la fuerza.' },
-  { n: '03', href: '/defensa-personal/', label: 'Defensa personal', texto: 'Liberaciones, controles, caídas y distancia.' },
-  { n: '04', href: '/estructura-vital/', label: 'Estructura Vital', texto: 'Nuestro programa propio de formación física y mental.' },
-];
 const hayRevista = (await piezasPublicadas()).length > 0;
-const clubLinks = [
-  { href: '/el-club/', label: 'Filosofía e historia', ko: '인내도', texto: 'Qué significa el nombre y qué nos respalda.' },
-  { href: '/maestros/', label: 'Maestros', ko: '사범님', texto: 'Quién enseña y con qué grado.' },
-  ...(historiaPublicada
-    ? [{ href: '/historia/', label: 'Historia', texto: 'Del Taekwondo y el Hapkido, de Corea a Bogotá, con fuentes.' }]
-    : []),
-  { href: '/sede/', label: 'Cómo llegar', ko: '도장', texto: [contacto.direccion, contacto.localidad].filter(Boolean).join(', ') },
-  { href: '/preguntas-frecuentes/', label: 'Preguntas frecuentes', texto: 'Qué llevar, experiencia previa y respaldo de los grados.' },
-  ...(hayRevista ? [{ href: '/do-jang/', label: 'DO JANG, la revista', texto: 'Técnica, filosofía y comunidad.' }] : []),
-] as { href: string; label: string; ko?: string; texto: string }[];
-/** Enlaces prácticos del menú móvil que no están ya en "Entrenar" ni en "El club". */
-const practicas = [
-  { href: '/horarios-y-precios/', label: 'Horarios y precios' },
-  { href: '/clase-de-prueba/', label: 'Así funciona la clase de prueba' },
-];
+// El menú vive en src/data/navegacion.ts: lo comparten este encabezado y la prueba de árbol (/prueba-de-uso/).
+const { programas, clubLinks, practicas } = menu({ hayRevista });
 
 const actual = Astro.url.pathname;
 const esActual = (href: string) => actual === href || (href === '/maestros/' && actual.startsWith('/maestros/'));
