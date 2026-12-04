@@ -70,6 +70,8 @@
 
 ## 4. Pendiente: completar a 30 experiencias
 
+> Startups (Linear, Cal.com, Platzi, Headspace y Duolingo), observadas el 2026-12-04: ver [`BENCHMARK_STARTUPS.md`](BENCHMARK_STARTUPS.md).
+
 Revisar en vivo, con criterio de dirección de arte, al menos estas 12:
 - Sitios SOTD de deporte en Awwwards de 2025–2026 (listado /websites/sports).
 - Godly y Siteinspire, filtrando por cultura y deporte.

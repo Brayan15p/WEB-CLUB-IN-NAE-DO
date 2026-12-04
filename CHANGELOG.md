@@ -90,6 +90,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Fase 6: preparada para lector de pantalla.
   - Prueba automática en cada página (`tests/lector.spec.ts`): un solo `h1` y un solo `main`, títulos sin saltos de nivel ni vacíos, cada enlace y botón con nombre, ningún nombre genérico, el mismo nombre siempre lleva al mismo destino y cada `nav` con nombre propio.
   - Guion para la prueba con una persona en TalkBack y VoiceOver (`docs/research/PRUEBA_LECTOR_PANTALLA.md`).
+- Fase 7: lo mejor de las webs de startups (`docs/research/BENCHMARK_STARTUPS.md`).
+  - Portada: lista "¿Qué buscas?" bajo el botón de la clase de prueba, con las cuatro intenciones de los programas (hijo o hija, empezar o volver, competir, defenderse). Reemplaza el botón "Ver programas".
+  - Navegación instantánea con Speculation Rules por cabecera HTTP, sin JavaScript: Chrome descarga la página siguiente al acercarse al enlace y la deja lista al tocarlo. Nunca precarga el formulario, sus resultados ni la medición. Prueba en `tests/especulacion.spec.ts`.
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.

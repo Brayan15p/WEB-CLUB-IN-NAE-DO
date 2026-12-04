@@ -37,7 +37,10 @@ for (const ruta of rutas) {
         destinos.get(n)!.add(a.getAttribute('href')!);
       }
       const ambiguos = [...destinos].filter(([, s]) => s.size > 1).map(([n]) => n);
-      const navs = [...document.querySelectorAll('nav')].map((n) => n.getAttribute('aria-label') ?? '');
+      // Un landmark se nombra con aria-label o aria-labelledby; nunca por su contenido.
+      const navs = [...document.querySelectorAll('nav')].map((n) =>
+        n.hasAttribute('aria-label') || n.hasAttribute('aria-labelledby') ? nombre(n) : '',
+      );
       return {
         h1: niveles.filter((n) => n === 1).length,
         saltos,

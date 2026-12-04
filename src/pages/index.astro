@@ -127,8 +127,21 @@ const breadcrumb = {
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href={cta.href}>Agenda tu clase de prueba</a>
-          <a class="btn btn--glass" href="#entrenar"><span class="arrow">Ver programas</span></a>
         </div>
+        <!-- Ruta por intención (BENCHMARK_STARTUPS §3.1): cada quien entra por lo que busca, no por el nombre del programa -->
+        <nav class="hero__ruta" aria-labelledby="ruta-titulo">
+          <p id="ruta-titulo" class="hero__ruta-titulo">¿Qué buscas?</p>
+          <ul role="list">
+            {programas.map((p) => (
+              <li>
+                <a href={p.href}>
+                  <span class="arrow">{p.para}</span>
+                  <span class="hero__ruta-dest">{p.disciplina === 'Hapkido' ? 'Hapkido' : p.titulo}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </div>
   </section>
@@ -456,6 +469,55 @@ const breadcrumb = {
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-top: var(--space-5);
+  }
+  /* Ruta por intención: lista de líneas finas, sin tarjetas. El destino va a la derecha, más tenue. */
+  .hero__ruta {
+    max-width: 34rem;
+    margin-top: var(--space-6);
+  }
+  .hero__ruta-titulo {
+    margin: 0 0 var(--space-2);
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d8d2c9;
+  }
+  .hero__ruta ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .hero__ruta li {
+    border-block-end: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .hero__ruta a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    min-block-size: var(--tap-min);
+    padding-block: var(--space-3);
+    color: #fff;
+    text-decoration: none;
+  }
+  .hero__ruta a:hover .arrow,
+  .hero__ruta a:focus-visible .arrow {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .hero__ruta-dest {
+    font-size: var(--step--1);
+    color: #d8d2c9;
+  }
+  /* En pantallas anchas, el destino se alinea a la derecha de la misma línea */
+  @media (min-width: 40rem) {
+    .hero__ruta a {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
   }
   /* Sello: placa de metal con el rojo del logo, en la esquina de la foto */
   /* Esquina superior izquierda de la foto: zona de pared, sin caras */
