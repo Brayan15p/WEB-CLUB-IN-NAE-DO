@@ -22,7 +22,7 @@
 | Storytelling y contenido | 10 | 5 | Maestros reales con grados verificados; hitos con fuente; los beneficios citan su fuente y llevan matices (PSYCHOLOGY §9); glosario del dojang con 26 términos | Historia narrada y verificada; historias de alumnos con consentimiento; **0 de 6** piezas DO JANG publicadas (hay 4 en borrador); glosario revisado por un maestro |
 | UX y navegación | 10 | 5,5 | Sin "saber más" (auditoría automática); FAQ con JSON-LD; WhatsApp en ≤ 3 toques desde cualquier página | Tree test ≥ 80 % y tareas < 60 s con personas reales: el kit está listo (`docs/research/PRUEBAS_CON_USUARIOS.md`), y el tree test ya se puede hacer a distancia, sin reunir a nadie (`/prueba-de-uso/` en la vista previa, §3b); horarios y precios en la FAQ |
 | Experiencia móvil | 10 | 10 | Objetivos táctiles ≥ 44 px en todas las páginas (auditoría a 360 px; en el formulario: campos de 56 px, opciones de 54 px, botón de 44 px); 0 desbordes horizontales (test a 360 px); CTA visible sin abrir el menú; formulario con teclado numérico para teléfono y edad, autocompletado y etiquetas visibles | Confirmar la comodidad del formulario en las pruebas con personas |
-| Performance e ingeniería | 10 | 8 | Lighthouse 99–100 en las 4 categorías; JS propio mínimo (≈ 2 KB del formulario, solo en `/clase-de-prueba/`); CI con presupuestos; CLS 0; CSP con hashes y 0 violaciones en todas las páginas (prueba automática) más las 5 cabeceras de seguridad | CWV de campo (Speed Insights sin activar) |
+| Performance e ingeniería | 10 | 8 | Lighthouse 99–100 en las 4 categorías; LCP de laboratorio ≤ 2,0 s en las 7 páginas medidas, con error en el CI; JS propio mínimo (≈ 2 KB del formulario, solo en `/clase-de-prueba/`); CI con presupuestos; CLS 0; CSP con hashes y 0 violaciones en todas las páginas (prueba automática) más las 5 cabeceras de seguridad | CWV de campo (Speed Insights sin activar) |
 | SEO técnico y semántico | 10 | 9 | 17 páginas indexables con títulos y descripciones únicos; JSON-LD SportsClub, ProfilePage/Person con credenciales, FAQPage y BreadcrumbList; sitemap; 9 redirecciones 301 con prueba | Confirmar con Search Console que no quedan URLs viejas sin redirección |
 | GEO, AEO e IA | 5 | 3,5 | `robots.txt` con política explícita; `llms.txt`; respuestas directas en la FAQ; credenciales con su fuente | Medición en Bing AI Performance y asistentes; desambiguar la entidad con GBP |
 | Autoridad digital y SEO local | 5 | 1,5 | NAP consistente en web y JSON-LD | Google Business Profile completo; reseñas reales y recientes; ≥ 3 enlaces institucionales (Liga, Federación, Kukkiwon) |
@@ -55,6 +55,26 @@ Configuración por defecto de Lighthouse (móvil, 4G lento simulado y CPU ×4), 
 El elemento LCP sigue siendo la foto del encabezado. La diferencia viene del CSS de la escena, que viaja con la página. El CI avisa solo por encima de 2,5 s.
 
 Decisión: se mantiene como está y se valida con Speed Insights en cuanto se active. Si el p75 de campo supera 2,0 s, se prueba primero el sello sin fuente serif.
+
+**Actualización del 2026-12-04 (fase 9): resuelto en laboratorio.**
+- **Causa medida.** Con la serif bloqueada, `/taekwondo/` bajaba a 1,88 s. En el simulador de Lighthouse cada descarga que sale antes de que pinte la foto suma de 70 a 150 ms, aunque pese poco.
+- **Arreglo.**
+  - Fuentes recortadas a los pesos y caracteres que se usan: 106 KB en vez de 141 KB (DESIGN_SYSTEM §3).
+  - Precarga de la cursiva serif, que está arriba del pliegue.
+  - El CSS propio de cada página va dentro del HTML si pesa menos de 8 KB. En `/clase-de-prueba/` eso quita una petición que bloqueaba el primer pintado.
+- **Resultado** (mediana de 5 corridas):
+
+| Página | Antes | Ahora |
+|---|---:|---:|
+| `/` | 1,06 s | 1,06 s |
+| `/taekwondo/` | 2,11 s | **1,96 s** |
+| `/clase-de-prueba/` | 2,11 s | **1,95 s** |
+| `/defensa-personal/` | 1,88 s | 1,88 s |
+| `/sede/` | 1,88 s | 1,88 s |
+| `/maestros/`, `/el-club/` | 0,76 s | 0,76 s |
+
+- **El CI ahora bloquea.** Lighthouse CI falla si la mediana de LCP de cualquiera de las 7 páginas medidas pasa de 2,0 s. Antes solo avisaba por encima de 2,5 s.
+- **Lo que sigue pendiente:** el p75 de campo, con Speed Insights.
 
 ## Ruta a 85: qué mueve el puntaje
 

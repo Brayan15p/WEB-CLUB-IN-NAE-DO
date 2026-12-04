@@ -32,6 +32,12 @@ export default defineConfig({
     // HTML-first: CSS crítico en línea cuando es pequeño.
     inlineStylesheets: 'auto',
   },
+  vite: {
+    // Umbral de "pequeño" para el CSS en línea: 8 KB sin comprimir. Así el CSS propio de una página (p. ej. el del
+    // formulario, 6 KB) va dentro del HTML y no cuesta una petición que bloquea el primer pintado. El CSS común
+    // (BaseLayout) es más grande y sigue en su archivo, en caché entre páginas.
+    build: { assetsInlineLimit: 8192 },
+  },
   // Política de seguridad de contenido (QUALITY_CHECKLIST F, #96 de la checklist de Fase 0).
   // Astro calcula el hash de cada script y estilo que emite y los pone en un <meta>; nada más se ejecuta.
   // - Todo es del propio dominio: fuentes autoalojadas, imágenes optimizadas en el build y la medición

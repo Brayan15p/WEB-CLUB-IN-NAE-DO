@@ -30,7 +30,7 @@
 | Smooth scroll | **No por defecto.** Lenis 1.3 (MIT) solo en escritorio, si se aprueba. | MIT | — | Riesgos con lectores de pantalla y en pantallas táctiles |
 | 3D | Ninguno en la fase 1. Como máximo, un objeto con carga diferida e imagen estática de respaldo (three 0.187, MIT). | MIT | — | Rendimiento en gama media |
 | Primitivas accesibles (si hay islas React) | Radix (MIT) / React Aria Components (Apache-2.0) | Activas | HTML nativo (`<details>`, `<dialog>`) | Preferir siempre HTML nativo |
-| Fuentes | Fontsource (OFL) autoalojadas, con subset | OFL-1.1 | — | Privacidad y rendimiento |
+| Fuentes | Fontsource (OFL) como origen; el sitio sirve un recorte propio (`scripts/fuentes/generar.py`) | OFL-1.1 | — | Privacidad y rendimiento: 106 KB en 4 archivos, LCP ≤ 2,0 s |
 | Imágenes | `astro:assets` (AVIF/WebP, `srcset`) | — | Cloudinary si el volumen de video lo exige | — |
 | Video | MP4 H.264 + WebM, póster, `preload="none"` y carga diferida. Videos largos en YouTube embebido con fachada (lite embed). | — | Cloudflare Stream | Peso |
 | Analítica | Herramienta respetuosa de la privacidad, sin cookies (Plausible, Umami o Cloudflare Web Analytics). Hay que **verificar licencias y precios**. | — | GA4 con consentimiento | Cumplimiento y simplicidad |

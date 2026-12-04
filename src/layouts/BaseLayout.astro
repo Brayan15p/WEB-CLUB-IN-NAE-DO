@@ -1,12 +1,11 @@
 ---
-// Fuentes autoalojadas (OFL-1.1). Solo eje de peso; los subsets se cargan por unicode-range.
-import '@fontsource-variable/big-shoulders-display/wght';
-import '@fontsource-variable/schibsted-grotesk/wght';
-import '@fontsource-variable/newsreader/wght';
+// Fuentes autoalojadas (OFL-1.1), recortadas a los pesos y caracteres que se usan (src/styles/fuentes.css).
+import '../styles/fuentes.css';
 import '../styles/global.css';
-// Precarga de las fuentes de primer pintado (latín): evita el salto de diseño (CLS) del titular gigante.
-import fuenteDisplay from '@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2?url';
-import fuenteTexto from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+// Precarga de las fuentes de primer pintado: evita el salto de diseño (CLS) del titular gigante.
+import fuenteDisplay from '../assets/fonts/big-shoulders-display.woff2?url';
+import fuenteTexto from '../assets/fonts/schibsted-grotesk.woff2?url';
+import fuenteSerifCursiva from '../assets/fonts/newsreader-400-italic.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { club } from '../data/club';
@@ -93,6 +92,7 @@ const velocidadSrc = rutaScript(import.meta.env.PUBLIC_VELOCIDAD_SRC);
 
     <link rel="preload" href={fuenteDisplay} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fuenteTexto} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuenteSerifCursiva} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#231F20" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

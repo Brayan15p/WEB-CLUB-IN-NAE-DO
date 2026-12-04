@@ -43,6 +43,13 @@ Los colores se midieron sobre el PNG del logo que entregó el club. **Reemplazan
 | Hangul | **Black Han Sans** (gesto display) + **Noto Sans KR** (texto) | Pretendard (paquete upstream; Fontsource solo trae latín) | Sellos y palabras clave, **subset solo de los glifos usados** |
 | Datos | JetBrains Mono | Sometype Mono | Fichas, metadatos, horarios |
 
+**Implementación (fase 9, 2026-12-04).** Las tres familias latinas van recortadas a lo que se usa (`scripts/fuentes/generar.py` → `src/assets/fonts/`, declaradas en `src/styles/fuentes.css`):
+- Big Shoulders Display, eje 400–900; Schibsted Grotesk, eje 400–700; Newsreader, peso 400 en redonda y **cursiva real** (antes el navegador inclinaba la redonda).
+- Caracteres: español, macrón y breve de la romanización (*Aikidō*), comillas, rayas y flechas. Total 106 KB en vez de 141 KB, en 4 archivos.
+- Se precargan la display, la de texto y la cursiva serif: esta última aparece arriba del pliegue en el pie de la foto y del sello.
+- `tests/fuentes.spec.ts` falla si una página usa un carácter o un peso que no está en el recorte.
+- La cursiva de Schibsted sigue sintetizada (solo en términos como *dan* o *poom*): una cursiva real sumaría una descarga a `/taekwondo/`.
+
 **Evitar:** Inter/Space Grotesk por defecto (marca "plantilla"), Bebas Neue (sobreexpuesta), Futura condensada (código Nike).
 
 **Escala (fluida con `clamp()`):** base 18 px móvil / 19 px desktop; ratio ~1,25 texto, saltos expresivos en display (hasta 12–18 vw en hero). Interlineado 1,5 texto, 0,9–1,0 display. Medida 60–72 caracteres. `font-display: swap` + `size-adjust` en fallback para evitar CLS. Precargar solo la display y la de texto en peso regular.

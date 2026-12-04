@@ -7,9 +7,11 @@
         "http://localhost/taekwondo/",
         "http://localhost/maestros/",
         "http://localhost/clase-de-prueba/",
-        "http://localhost/el-club/"
+        "http://localhost/el-club/",
+        "http://localhost/defensa-personal/",
+        "http://localhost/sede/"
       ],
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "chromeFlags": "--no-sandbox --headless=new"
       }
@@ -47,9 +49,10 @@
           }
         ],
         "largest-contentful-paint": [
-          "warn",
+          "error",
           {
-            "maxNumericValue": 2500
+            "maxNumericValue": 2000,
+            "aggregationMethod": "median"
           }
         ],
         "total-blocking-time": [

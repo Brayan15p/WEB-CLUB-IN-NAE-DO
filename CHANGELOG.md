@@ -99,6 +99,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - El menú sale de una sola fuente (`src/data/navegacion.ts`) para el encabezado y la prueba.
   - `scripts/resultados-arbol.ts` suma los resultados pegados del chat y da la tabla para `RESULTADOS_PRUEBAS.md`.
   - Pruebas en `tests/arbol.spec.ts`: lógica, flujo completo y que no exista en producción.
+- Fase 9: rendimiento. El LCP de laboratorio cumple el presupuesto de 2,0 s en todas las páginas medidas.
+  - Fuentes recortadas a lo que se usa (`scripts/fuentes/generar.py`): 106 KB en 4 archivos, antes 141 KB.
+  - La cursiva serif ahora es la real. Antes el navegador inclinaba la redonda.
+  - `/taekwondo/` pasa de 2,11 s a 1,96 s y `/clase-de-prueba/` de 2,11 s a 1,95 s.
+  - Lighthouse CI falla si la mediana de LCP pasa de 2,0 s (antes solo avisaba en 2,5 s) y mide 7 páginas, antes 5.
+  - Prueba nueva `tests/fuentes.spec.ts`: falla si una página usa un carácter o un peso fuera del recorte.
+  - Los paquetes de Fontsource pasan a `devDependencies`: son el origen del recorte, el sitio ya no los sirve.
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.

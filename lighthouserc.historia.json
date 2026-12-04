@@ -38,9 +38,10 @@
           }
         ],
         "largest-contentful-paint": [
-          "warn",
+          "error",
           {
-            "maxNumericValue": 2500
+            "maxNumericValue": 2000,
+            "aggregationMethod": "median"
           }
         ],
         "total-blocking-time": [
