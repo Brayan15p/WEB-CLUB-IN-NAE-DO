@@ -26,7 +26,7 @@
 | SEO técnico y semántico | 10 | 9 | 17 páginas indexables con títulos y descripciones únicos; JSON-LD SportsClub, ProfilePage/Person con credenciales, FAQPage y BreadcrumbList; sitemap; 9 redirecciones 301 con prueba | Confirmar con Search Console que no quedan URLs viejas sin redirección |
 | GEO, AEO e IA | 5 | 3,5 | `robots.txt` con política explícita; `llms.txt`; respuestas directas en la FAQ; credenciales con su fuente | Medición en Bing AI Performance y asistentes; desambiguar la entidad con GBP |
 | Autoridad digital y SEO local | 5 | 1,5 | NAP consistente en web y JSON-LD | Google Business Profile completo; reseñas reales y recientes; ≥ 3 enlaces institucionales (Liga, Federación, Kukkiwon) |
-| Accesibilidad | 5 | 3,75 | axe WCAG 2.2 AA: 0 violaciones en todas las páginas; teclado y skip link probados; `prefers-reduced-motion` probado | Prueba con lector de pantalla (TalkBack y VoiceOver) hecha por una persona |
+| Accesibilidad | 5 | 3,75 | axe WCAG 2.2 AA: 0 violaciones en todas las páginas; teclado y skip link probados; `prefers-reduced-motion` probado; estructura para lector de pantalla probada en cada página (`tests/lector.spec.ts`: títulos, regiones y nombres de enlaces sin ambigüedad) | Prueba con lector de pantalla (TalkBack y VoiceOver) hecha por una persona: el guion está listo (`docs/research/PRUEBA_LECTOR_PANTALLA.md`) |
 | Conversión y comunidad | 5 | 2,75 | WhatsApp con mensaje contextual por programa; 0 dark patterns | Medir la clase de prueba de punta a punta (Analytics sin activar); eventos y newsletter |
 | **Total** | **100** | **75,5** | | |
 

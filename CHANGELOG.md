@@ -87,6 +87,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - Lighthouse CI también mide `/historia/` en revisión (`lighthouserc.historia.json`, sin SEO por el `noindex`). Una prueba exige pasarla a `lighthouserc.json` al publicar.
   - Prueba: mientras está en revisión, ninguna página enlaza a ella.
 - Fase 5: formulario único con las 31 decisiones que el club debe tomar (historia, marca, clases, sede, maestros y legal) y el procedimiento para pasarlas al código con su fuente (`docs/engineering/DECISIONES_CLUB.md`).
+- Fase 6: preparada para lector de pantalla.
+  - Prueba automática en cada página (`tests/lector.spec.ts`): un solo `h1` y un solo `main`, títulos sin saltos de nivel ni vacíos, cada enlace y botón con nombre, ningún nombre genérico, el mismo nombre siempre lleva al mismo destino y cada `nav` con nombre propio.
+  - Guion para la prueba con una persona en TalkBack y VoiceOver (`docs/research/PRUEBA_LECTOR_PANTALLA.md`).
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.
@@ -112,6 +115,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Pruebas nuevas para el saludo (una vez por sesión, sin bloquear clics y sin movimiento reducido) y para las líneas de tiempo de la escena y el manifiesto.
 
 ### Corregido
+- Lector de pantalla: en Taekwondo, los botones "Pide información de este grupo" y los enlaces "Pregúntanos por WhatsApp" se oían iguales fuera de contexto. Ahora llevan el grupo o el dato en texto oculto (por ejemplo, "…: niños").
 - Astro borraba el espacio entre un texto y un enlace separados por un salto de línea. El formulario decía "según supolítica de tratamiento de datos" y `/hapkido/` decía "por aquí.Ver defensa personal". Ahora una prueba revisa todas las plantillas.
 - Las animaciones ligadas al scroll no funcionaban: el minificador las convertía en una declaración que Chrome descarta. Hay una prueba que lo vigila.
 - El mosaico de Comunidad dejaba un hueco en escritorio porque una regla del celular anulaba la de escritorio.

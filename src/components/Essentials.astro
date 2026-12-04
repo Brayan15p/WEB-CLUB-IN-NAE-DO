@@ -30,7 +30,7 @@ const pregunta = (label: string) =>
           <dd>{i.value}</dd>
         ) : (
           <dd class="essentials__pending">
-            <a class="tap" href={pregunta(i.label)}>Pregúntanos<span class="visually-hidden"> {i.label.toLowerCase()}</span> por WhatsApp</a>
+            <a class="tap" href={pregunta(i.label)}>Pregúntanos<span class="visually-hidden"> {i.label.toLowerCase()}{contexto && ` (${contexto})`}</span> por WhatsApp</a>
           </dd>
         )}
       </div>

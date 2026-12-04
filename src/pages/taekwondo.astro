@@ -124,7 +124,7 @@ const crumbs = [{ href: '/taekwondo/', label: 'Taekwondo' }];
             <p class="lead">{p.lede}</p>
             {p.texto.map((t) => <p>{t}</p>)}
             <p>
-              <a class="btn btn--primary" href={link.href}>Pide información de este grupo</a>
+              <a class="btn btn--primary" href={link.href}>Pide información de este grupo<span class="visually-hidden">: {p.titulo.toLowerCase()}</span></a>
             </p>
           </div>
           <Essentials
