@@ -118,6 +118,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - El "·" de "Reconocimiento deportivo · Taekwondo" ya no abre un renglón.
   - Migas de pan, teléfono y dirección de la clase de prueba con área táctil de 44 px. Las notas al pie de la historia no bajan de 12 px. El mapa de Corea agranda sus nombres en pantallas de 360 px o menos.
   - Prueba nueva `tests/movil.spec.ts`: en todas las páginas, a 320, 360, 390 y 412 px, con las preguntas abiertas y con el menú abierto, falla si la página se desborda a lo ancho, si una palabra se parte a la mitad, si un objetivo táctil mide menos de 24 px (salvo enlaces dentro de una frase) o si un campo de texto tiene letra de menos de 16 px (iOS haría zoom).
+- Fase 11: lista para compartir el enlace público (https://in-nae-do.vercel.app).
+  - Tarjetas al compartir: WhatsApp y Facebook buscaban la foto y la página en innaedo.com, que sigue siendo el WordPress viejo, así que el enlace salía sin imagen. En el despliegue de producción, `og:image` y `og:url` usan el dominio que de verdad sirve el sitio (`src/lib/origen.ts`). El canonical y los datos estructurados siguen en innaedo.com. Cuando innaedo.com apunte a Vercel, todo coincide sin tocar código.
+  - Formulario de clase de prueba: en Vercel solo aparece si el envío de correo está configurado (`RESEND_API_KEY` y `CONSULTAS_DESDE`). Mientras tanto, la sección ofrece llamar o escribir al correo del club, en vez de un formulario que no podía enviar (`src/lib/formulario.ts`). En local y en las pruebas el formulario sigue visible.
+  - `*.vercel.app` responde con `X-Robots-Tag: noindex`: el enlace se puede compartir sin que Google indexe una copia del sitio.
+  - Prueba nueva `tests/despliegue.spec.ts` para las dos reglas.
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.

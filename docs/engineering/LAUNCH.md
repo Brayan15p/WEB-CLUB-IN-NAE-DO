@@ -62,7 +62,7 @@ Mientras no estén activas, el sitio no mide nada: ni visitas ni Core Web Vitals
 | Mensual | Prueba en asistentes de IA con el [protocolo de 20 preguntas](../seo/PROTOCOLO_VISIBILIDAD_IA.md) y reseñas nuevas en GBP |
 
 ## 6. Formulario de clase de prueba (correo)
-El formulario de `/clase-de-prueba/#formulario` envía cada solicitud por correo al club con la función `api/clase-de-prueba.ts`. No guarda nada en una base de datos. **Mientras falte esta configuración, responde 503 y le ofrece a la persona enviar el mismo mensaje por WhatsApp**, así que nadie se queda sin respuesta.
+El formulario de `/clase-de-prueba/#formulario` envía cada solicitud por correo al club con la función `api/clase-de-prueba.ts`. No guarda nada en una base de datos. **Mientras falte esta configuración, la página no muestra el formulario: ofrece llamar o escribir al correo del club** (`src/lib/formulario.ts`). Si alguien llega a enviar algo igual, la función responde 503 y ofrece WhatsApp, así que nadie se queda sin respuesta.
 
 1. Crear una cuenta en [Resend](https://resend.com) con el correo del club.
 2. **Domains** → **Add domain** → `innaedo.com`. Copiar los registros DNS (SPF, DKIM) en el proveedor del dominio y esperar a que Resend los marque como verificados.
@@ -73,7 +73,7 @@ El formulario de `/clase-de-prueba/#formulario` envía cada solicitud por correo
    | `RESEND_API_KEY` | la clave del paso 3 | **Sí.** Se escribe solo en Vercel, nunca en el repositorio ni en un chat. |
    | `CONSULTAS_DESDE` | `Web IN NAE DO <web@innaedo.com>` | No |
    | `CONSULTAS_PARA` | el correo que lee el club (si se omite, se usa el correo público de `src/data/club.ts`) | No |
-5. Volver a desplegar y hacer una solicitud de prueba con datos ficticios. Debe llegar un correo con la línea "Autorización de tratamiento de datos: sí, otorgada el…".
+5. **Volver a desplegar producción** (sin esto el formulario no aparece: en Vercel se muestra solo si las dos primeras variables existen al construir; mientras falten, la página ofrece llamar o escribir al correo) y hacer una solicitud de prueba con datos ficticios. Debe llegar un correo con la línea "Autorización de tratamiento de datos: sí, otorgada el…".
 6. **Conservar esos correos**: son la prueba de la autorización (Decreto 1377 de 2013, art. 8). Definir con el abogado cuánto tiempo se guardan y quién los lee.
 7. Pendiente legal: el abogado revisa el contrato de transmisión con el proveedor de correo (Decreto 1377, art. 25), porque sus servidores pueden estar fuera de Colombia.
 

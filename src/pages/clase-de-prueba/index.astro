@@ -8,6 +8,9 @@ import { club, enlaceContacto, direccionCompleta, enlaceMapa } from '../../data/
 import { faqGeneral } from '../../data/faq';
 import { fotos } from '../../data/fotos';
 import { breadcrumbJsonLd } from '../../lib/seo';
+import { formularioActivo } from '../../lib/formulario';
+
+const conFormulario = formularioActivo();
 
 const crumbs = [{ href: '/clase-de-prueba/', label: 'Clase de prueba' }];
 const wa = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO. Me interesa: ');
@@ -76,12 +79,35 @@ const preguntas = faqGeneral.filter((f) =>
 
   <section class="section formulario-seccion" id="formulario" aria-labelledby="formulario-titulo">
     <div class="container split-form">
-      <header class="section-head">
-        <p class="eyebrow">Sin WhatsApp</p>
-        <h2 id="formulario-titulo" class="section-title">¿Prefieres que te escribamos?</h2>
-        <p class="lead">Déjanos cuatro datos y un maestro te contacta para confirmar el grupo y el horario.</p>
-      </header>
-      <FormularioClase />
+      {conFormulario ? (
+        <>
+          <header class="section-head">
+            <p class="eyebrow">Sin WhatsApp</p>
+            <h2 id="formulario-titulo" class="section-title">¿Prefieres que te escribamos?</h2>
+            <p class="lead">Déjanos cuatro datos y un maestro te contacta para confirmar el grupo y el horario.</p>
+          </header>
+          <FormularioClase />
+        </>
+      ) : (
+        <>
+          {/* Correo del formulario sin configurar (src/lib/formulario.ts): solo lo que sí llega al club. */}
+          <header class="section-head">
+            <p class="eyebrow">Sin WhatsApp</p>
+            <h2 id="formulario-titulo" class="section-title">¿Prefieres otro medio?</h2>
+            <p class="lead">Llámanos o escríbenos al correo. Cuéntanos quién va a entrenar, su edad y qué le interesa.</p>
+          </header>
+          <ul role="list" class="otros-medios">
+            <li>
+              <span class="otros-medios__etiqueta">Llamar</span>
+              <a class="tap" href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a>
+            </li>
+            <li>
+              <span class="otros-medios__etiqueta">Correo</span>
+              <a class="tap" href={`mailto:${club.contacto.email}?subject=${encodeURIComponent('Clase de prueba en IN NAE DO')}`}>{club.contacto.email}</a>
+            </li>
+          </ul>
+        </>
+      )}
     </div>
   </section>
 
@@ -91,6 +117,31 @@ const preguntas = faqGeneral.filter((f) =>
 </BaseLayout>
 
 <style>
+  .otros-medios {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .otros-medios li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-top: var(--border);
+  }
+  .otros-medios__etiqueta {
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .otros-medios a {
+    justify-self: start;
+    font-size: var(--step-1);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
   .formulario-seccion {
     scroll-margin-top: var(--header-h);
     border-top: var(--border);

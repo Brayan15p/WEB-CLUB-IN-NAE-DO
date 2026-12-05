@@ -12,6 +12,7 @@ import { club } from '../data/club';
 import logo from '../assets/brand/in-nae-do-logo.png';
 import { getImage } from 'astro:assets';
 import { fotos, primeraPublicable, publicable, type Foto } from '../data/fotos';
+import { origenPublico } from '../lib/origen';
 
 interface Props {
   title: string;
@@ -43,7 +44,9 @@ const og = fotoOg
       alto: 630,
     }
   : { img: logoImg, alt: 'Logo de IN NAE DO, Camino de la perseverancia', ancho: 1000, alto: Math.round((1000 * logo.height) / logo.width) };
-const ogUrl = new URL(og.img.src, Astro.site);
+const origen = origenPublico(Astro.site!);
+const ogUrl = new URL(og.img.src, origen);
+const ogPagina = new URL(Astro.url.pathname, origen);
 
 // Entidad del club (SEO_GEO_AEO_STRATEGY §6). Solo datos visibles en el sitio.
 const organization = {
@@ -104,7 +107,7 @@ const velocidadSrc = rutaScript(import.meta.env.PUBLIC_VELOCIDAD_SRC);
     <meta property="og:site_name" content={club.nombre} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical.href} />
+    <meta property="og:url" content={ogPagina.href} />
     <meta property="og:image" content={ogUrl.href} />
     <meta property="og:image:width" content={String(og.ancho)} />
     <meta property="og:image:height" content={String(og.alto)} />

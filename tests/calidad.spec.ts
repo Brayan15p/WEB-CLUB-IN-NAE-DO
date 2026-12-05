@@ -34,7 +34,10 @@ for (const ruta of todas) {
       await page.goto(ruta);
       const meta = (p: string) => page.locator(`meta[property="${p}"]`).getAttribute('content');
       const imagen = await meta('og:image');
+      // Sin variables de Vercel (local y CI) el origen es `site`. La imagen y la página comparten origen,
+      // para que WhatsApp y Facebook no busquen la tarjeta en otro dominio (src/lib/origen.ts).
       expect(imagen).toMatch(/^https:\/\/innaedo\.com\//);
+      expect(new URL((await meta('og:url'))!).origin).toBe(new URL(imagen!).origin);
       expect(await meta('og:image:width')).toBe('1200');
       expect(await meta('og:image:height')).toBe('630');
       expect((await meta('og:image:alt'))?.length ?? 0).toBeGreaterThan(10);
