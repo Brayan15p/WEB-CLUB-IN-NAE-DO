@@ -61,9 +61,10 @@ const preguntas = faqGeneral.filter((f) =>
       <div class="actions glass">
         <div>
           <p class="actions__lede">¿Listo? Escríbenos ahora.</p>
-          <p class="muted">
-            <a href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a> ·
-            <a href={enlaceMapa}>{direccionCompleta}</a>
+          <p class="muted actions__meta">
+            <a class="tap nowrap" href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a>
+            <span class="actions__sep" aria-hidden="true">·</span>
+            <a class="tap" href={enlaceMapa}>{direccionCompleta}</a>
           </p>
         </div>
         <a class="btn btn--primary" href={wa.href}>
@@ -162,5 +163,21 @@ const preguntas = faqGeneral.filter((f) =>
   .actions .muted {
     margin-top: var(--space-2);
     font-size: var(--step--1);
+  }
+  /* Teléfono y dirección: enlaces de 44 px; en celular uno debajo del otro, sin el "·" suelto. */
+  .actions__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5em;
+  }
+  @media (max-width: 30rem) {
+    .actions__meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .actions__sep {
+      display: none;
+    }
   }
 </style>

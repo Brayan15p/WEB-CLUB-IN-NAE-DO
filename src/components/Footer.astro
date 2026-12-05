@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
       </p>
     </div>
 
-    <div>
+    <div class="site-footer__contacto">
       <h2 class="site-footer__h">Visítanos</h2>
       <address>
         <a class="tap" href={enlaceMapa}>
@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
       </address>
     </div>
 
-    <div>
+    <div class="site-footer__contacto">
       <h2 class="site-footer__h">Escríbenos</h2>
       <ul role="list" class="site-footer__list">
         <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
@@ -73,7 +73,7 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="container site-footer__legal">
-    <p>© {year} {club.nombreLegal} · NIT {club.nit.valor}</p>
+    <p>© {year} {club.nombreLegal} · <span class="nowrap">NIT {club.nit.valor}</span></p>
     <p class="site-footer__links">
       <a href="/tratamiento-de-datos/">Tratamiento de datos</a>
       <a href="/privacidad/">Aviso de privacidad</a>
@@ -90,6 +90,23 @@ const year = new Date().getFullYear();
     display: grid;
     gap: var(--space-7) var(--space-6);
     grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  /*
+   * Celular: con una sola columna el pie medía casi dos pantallas. Ahí va en dos columnas: los datos de contacto
+   * a lo ancho (la dirección y el correo no caben en media columna) y los enlaces del sitio en pares.
+   */
+  @media (max-width: 47.99rem) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .site-footer__contacto {
+      grid-column: 1 / -1;
+    }
+    .site-footer__contacto .site-footer__list {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-5);
+    }
   }
   .site-footer__brand {
     grid-column: 1 / -1;

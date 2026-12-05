@@ -127,6 +127,24 @@ const puntos = lugares.map((l) => {
     stroke: var(--color-hanji);
     stroke-width: 3px;
   }
+  /*
+   * El mapa se escala con la pantalla (viewBox de 265 unidades). En celulares la letra de 9,5 unidades quedaba en
+   * 9–11 px y el círculo de toque en 21 px: aquí se agrandan para que el nombre se lea a 12 px o más y el toque
+   * llegue a 24 px (WCAG 2.5.8). En escritorio el mapa mide 416 px y no cambia.
+   */
+  @media (max-width: 25rem) {
+    .mapa__nombre {
+      font-size: 11px;
+    }
+  }
+  @media (max-width: 22.5rem) {
+    .mapa__nombre {
+      font-size: 12.5px;
+    }
+    .mapa__toque {
+      r: 13px;
+    }
+  }
   .mapa__punto:hover .mapa__nombre,
   .mapa__punto:focus-visible .mapa__nombre {
     text-decoration: underline;

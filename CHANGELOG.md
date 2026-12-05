@@ -107,6 +107,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
   - Prueba nueva `tests/fuentes.spec.ts`: falla si una página usa un carácter o un peso fuera del recorte.
   - Los paquetes de Fontsource pasan a `devDependencies`: son el origen del recorte, el sitio ya no los sirve.
   - El logo del encabezado se descarga con prioridad baja (`fetchpriority="low"`). Con prioridad alta, Chrome a veces lo ponía en la ruta crítica y el LCP de `/taekwondo/` saltaba entre 1,96 y 2,04 s; ahora las 5 mediciones quedan a menos de 10 ms entre sí.
+- Fase 10: diseño para celular. Revisión de todas las páginas en 7 tamaños (320 a 430 px de ancho y celular horizontal), con el menú abierto y cerrado.
+  - Títulos grandes: "PERSEVERANCIA" se partía en dos renglones ("PERSEVERANCI / A") en celulares de 320 a 390 px. El tamaño del título ahora se ajusta al ancho de la pantalla (`--step-5-titular`); desde unos 440 px es el mismo de antes.
+  - Horarios y precios: en celular la tabla escondía Días y Hora detrás de un scroll lateral. Ahora cada grupo es una ficha con sus datos uno debajo del otro. La tabla conserva su semántica para lectores de pantalla.
+  - Preguntas frecuentes: al abrir una pregunta larga, el "+" que gira empujaba la página hasta 12 px hacia un lado y se podía arrastrar a lo ancho. Corregido.
+  - "Pregúntanos por WhatsApp" salía pegado ("Pregúntanospor") en 6 páginas y no podía partirse en dos renglones.
+  - Pie de página en dos columnas en celular (antes medía casi dos pantallas). El NIT ya no se parte.
+  - Portada: el mosaico de Comunidad muestra la leyenda debajo de cada foto en vez de encima de la cara; "¿Primera vez?" se apila en pantallas angostas.
+  - Botones largos pueden ocupar dos renglones en pantallas angostas en vez de salirse. La flecha de los enlaces ya no queda sola en el renglón siguiente.
+  - El "·" de "Reconocimiento deportivo · Taekwondo" ya no abre un renglón.
+  - Migas de pan, teléfono y dirección de la clase de prueba con área táctil de 44 px. Las notas al pie de la historia no bajan de 12 px. El mapa de Corea agranda sus nombres en pantallas de 360 px o menos.
+  - Prueba nueva `tests/movil.spec.ts`: en todas las páginas, a 320, 360, 390 y 412 px, con las preguntas abiertas y con el menú abierto, falla si la página se desborda a lo ancho, si una palabra se parte a la mitad, si un objetivo táctil mide menos de 24 px (salvo enlaces dentro de una frase) o si un campo de texto tiene letra de menos de 16 px (iOS haría zoom).
 
 ### Cambiado
 - Política de tratamiento de datos v1.1 y aviso de privacidad: incluyen el formulario y la medición sin cookies.

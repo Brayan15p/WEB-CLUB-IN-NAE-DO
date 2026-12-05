@@ -10,7 +10,8 @@ const n = numeroDe(Astro.props.id);
 
 <style>
   .nota {
-    font: 600 0.7em/0 var(--font-text);
+    /* Nunca menos de 12 px: el número tiene que leerse en un celular. */
+    font: 600 max(0.7em, 12px)/0 var(--font-text);
   }
   /* En línea (no inline-block): así el número nunca queda solo al comienzo de un renglón. */
   .nota a {

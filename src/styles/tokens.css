@@ -53,6 +53,9 @@
   --step-3: clamp(2.2rem, 1.8rem + 1.8vw, 3.5rem);
   --step-4: clamp(3rem, 2.2rem + 3.6vw, 5.75rem);
   --step-5: clamp(3.6rem, 2rem + 8vw, 10rem);               /* titular de firma */
+  /* Titular de firma en celular: una palabra de 13 letras ("PERSEVERANCIA" mide 5,7 veces el tamaño de la letra)
+     cabe entera con ~5 % de holgura, sin partirse. Desde ~440 px es igual a --step-5. */
+  --step-5-titular: min(var(--step-5), calc((100vw - 2.5rem) / 6));
 
   --leading-tight: 0.92;
   --leading-snug: 1.2;

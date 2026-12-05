@@ -126,6 +126,8 @@
   /* Bloque de contenido de página interna: texto + ficha lateral */
   .split {
     display: grid;
+    /* Una columna que nunca crece más que la pantalla, aunque adentro haya algo ancho. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-7);
   }
   @media (min-width: 60rem) {
@@ -164,6 +166,10 @@
 }
 
 @layer utilities {
+  /* Números y códigos que no deben partirse entre renglones (NIT, teléfonos). */
+  .nowrap {
+    white-space: nowrap;
+  }
   .visually-hidden {
     position: absolute !important;
     width: 1px;
@@ -205,6 +211,7 @@
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
+    max-inline-size: 100%;
     cursor: pointer;
     transition:
       background-color var(--dur-fast) var(--ease-strike),
@@ -213,6 +220,14 @@
   }
   .btn:active {
     transform: translateY(1px);
+  }
+  /* En celulares angostos un botón largo baja a dos líneas en vez de salirse de la pantalla. */
+  @media (max-width: 26rem) {
+    .btn {
+      white-space: normal;
+      text-align: center;
+      text-wrap: balance;
+    }
   }
   .btn--primary {
     background: var(--red-liquid);
@@ -323,19 +338,23 @@
     align-items: center;
     min-height: var(--tap-min);
   }
+  /*
+   * La flecha va pegada a la última palabra: es una caja en línea cuyo contenido es un "word joiner" (U+2060), que
+   * prohíbe el salto de renglón justo antes. Así nunca queda sola en un renglón ("hija" / "→") en celulares.
+   * El dibujo es una máscara en el relleno de la caja; al pasar el cursor se corre 4 px (mask-position).
+   */
   .arrow::after {
-    content: '';
-    display: inline-block;
-    inline-size: 0.95em;
-    block-size: 0.6em;
+    content: '\2060';
+    padding-inline-start: calc(1.35em + 4px);
     background: currentColor;
-    mask: var(--flecha) center / contain no-repeat;
-    margin-inline-start: 0.4em;
-    transition: transform var(--dur-fast) var(--ease-strike);
+    mask: var(--flecha) no-repeat;
+    mask-size: 0.95em 0.6em;
+    mask-position: right 4px top 52%; /* 4 valores: mask-position no acepta la forma de 3 */
+    transition: mask-position var(--dur-fast) var(--ease-strike);
   }
   a:hover > .arrow::after,
   .arrow:hover::after {
-    transform: translateX(4px);
+    mask-position: right 0 top 52%;
   }
 }
 

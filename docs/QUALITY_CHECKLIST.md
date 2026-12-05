@@ -16,7 +16,8 @@
 - [ ] Una sola acción principal por vista; un solo acento de color por vista.
 - [ ] Fotografía real del club (sin stock, sin IA); recortes correctos; alt descriptivo.
 - [ ] Todos los estados de componentes diseñados (hover, focus, active, disabled, loading, error, empty).
-- [ ] Revisión en 360 px, 390 px, 768 px, 1280 px, 1920 px.
+- [ ] Revisión en 320 px, 360 px, 390 px, 768 px, 1280 px, 1920 px, y celular horizontal.
+  - Automático en `tests/movil.spec.ts` (320–412 px): sin desborde a lo ancho, sin palabras partidas a la mitad, toques ≥ 24 px y campos ≥ 16 px. Lo que la prueba no ve (jerarquía, cortes de foto, ritmo) se revisa a ojo.
 
 ## C. Accesibilidad (WCAG 2.2 AA)
 - [ ] axe-core: 0 violaciones serias/críticas.

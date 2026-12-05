@@ -16,7 +16,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'movil', use: { ...devices['Pixel 7'] } },
-    { name: 'escritorio', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    // movil.spec.ts cambia el ancho de un celular (320–412 px): no aplica a escritorio.
+    { name: 'escritorio', testIgnore: /movil\.spec\.ts/, use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
   ],
   webServer: {
     command: 'npx astro preview --port 4321',

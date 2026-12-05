@@ -226,8 +226,10 @@ const breadcrumb = {
         })}
       </ol>
       <p class="programs__todo muted">
-        ¿Primera vez? <a href="/clase-de-prueba/">Así funciona la clase de prueba</a> ·
-        <a href="/horarios-y-precios/">Horarios y precios</a>
+        <span>¿Primera vez?</span>
+        <a class="tap" href="/clase-de-prueba/">Así funciona la clase de prueba</a>
+        <span class="programs__sep" aria-hidden="true">·</span>
+        <a class="tap" href="/horarios-y-precios/">Horarios y precios</a>
       </p>
     </div>
   </section>
@@ -640,6 +642,34 @@ const breadcrumb = {
     bottom: var(--space-4);
     max-width: calc(100% - var(--space-4));
   }
+  /*
+   * Celular: en las fotos pequeñas (media columna) la placa encima tapaba más de la mitad de la imagen.
+   * Ahí la placa va debajo de la foto, como franja de tinta del mismo ancho. La primera foto, grande, no cambia.
+   */
+  @media (max-width: 47.99rem) {
+    .mosaic {
+      grid-auto-rows: auto;
+    }
+    .mosaic__item--1 figure {
+      aspect-ratio: 4 / 3;
+    }
+    .mosaic__item:not(.mosaic__item--1) figure {
+      display: flex;
+      flex-direction: column;
+    }
+    .mosaic__item:not(.mosaic__item--1) :global(picture) {
+      flex: 1 0 auto;
+      aspect-ratio: 1;
+      height: auto;
+    }
+    .mosaic__item:not(.mosaic__item--1) figcaption {
+      position: static;
+      max-width: none;
+      flex: 1 0 auto;
+      clip-path: none;
+      padding-inline-end: 0.85em;
+    }
+  }
 
   /* ── Significado ── */
   .meaning {
@@ -818,9 +848,23 @@ const breadcrumb = {
   .program__link {
     margin-top: var(--space-5);
   }
+  /* Fila que se parte en renglones sin dejar el "·" al comienzo de uno; enlaces de 44 px para el dedo. */
   .programs__todo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5em;
     margin-top: var(--space-8);
     font-size: var(--step--1);
+  }
+  @media (max-width: 30rem) {
+    .programs__todo {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .programs__sep {
+      display: none;
+    }
   }
 
   /* ── Credenciales ── */

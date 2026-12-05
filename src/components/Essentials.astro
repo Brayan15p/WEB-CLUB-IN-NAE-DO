@@ -30,7 +30,8 @@ const pregunta = (label: string) =>
           <dd>{i.value}</dd>
         ) : (
           <dd class="essentials__pending">
-            <a class="tap" href={pregunta(i.label)}>Pregúntanos<span class="visually-hidden"> {i.label.toLowerCase()}{contexto && ` (${contexto})`}</span> por WhatsApp</a>
+            {/* Un solo <span> dentro del enlace: .tap es inline-flex y partiría el texto en trozos que pierden el espacio ("Pregúntanospor") y no se pueden partir en dos líneas. */}
+            <a class="tap" href={pregunta(i.label)}><span>Pregúntanos<span class="visually-hidden"> {i.label.toLowerCase()}{contexto && ` (${contexto})`}</span> por WhatsApp</span></a>
           </dd>
         )}
       </div>
@@ -52,10 +53,18 @@ const pregunta = (label: string) =>
   }
   .essentials__row {
     display: grid;
-    grid-template-columns: 8rem 1fr;
+    /* minmax(0, …): un valor largo se parte en líneas y nunca ensancha la página. */
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: baseline;
     gap: var(--space-3);
     padding-block: var(--space-3);
     border-top: var(--border);
+  }
+  /* Celulares de 320 px: la etiqueta cede espacio al valor. */
+  @media (max-width: 23rem) {
+    .essentials__row {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
   }
   dt {
     color: var(--fg-muted);

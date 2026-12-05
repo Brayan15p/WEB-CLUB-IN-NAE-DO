@@ -11,6 +11,8 @@ import { fotos } from '../data/fotos';
 
 const crumbs = [{ href: '/el-club/', label: 'El club' }];
 
+// "Reconocimiento deportivo · Taekwondo": el punto medio nunca abre una línea (espacio duro antes del "·").
+const sinPuntoHuerfano = (t: string) => t.replaceAll(' · ', '\u00a0· ');
 // Línea de tiempo: SOLO hitos con documento (resoluciones). La historia narrada la aporta el club.
 const hitos = [...club.credenciales]
   .sort((a, b) => a.valor.fecha.localeCompare(b.valor.fecha))
@@ -63,7 +65,7 @@ const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: '
             <span class="timeline__year">{h.anio}</span>
             <div>
               <h3 class="timeline__title">
-                {h.valor.titulo}
+                {sinPuntoHuerfano(h.valor.titulo)}
                 <Verificacion verificado={h.verificado} fuente={h.fuente} />
               </h3>
               <p>
@@ -101,7 +103,7 @@ const formatoFecha = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: '
         <dl class="registry">
           {club.credenciales.map((c) => (
             <div>
-              <dt>{c.valor.titulo}</dt>
+              <dt>{sinPuntoHuerfano(c.valor.titulo)}</dt>
               <dd>{c.valor.detalle} · {c.valor.entidad}</dd>
             </div>
           ))}

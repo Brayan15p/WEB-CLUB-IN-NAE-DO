@@ -511,6 +511,16 @@ const descripcion =
     padding: 0;
     font-size: var(--step--1);
   }
+  /* Igual que las migas del resto del sitio: objetivo táctil de 44 px sin cambiar el tamaño del texto. */
+  .migas a,
+  .migas [aria-current] {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+  .migas ol {
+    align-items: center;
+  }
   .migas li + li::before {
     content: '/';
     margin-inline-end: 0.5em;
@@ -525,7 +535,7 @@ const descripcion =
     max-width: 60ch;
   }
   .portada__titulo {
-    font: 800 var(--step-5) / 0.95 var(--font-display);
+    font: 800 var(--step-5-titular) / 0.95 var(--font-display);
     text-transform: uppercase;
     letter-spacing: -0.01em;
     margin: var(--space-3) 0 var(--space-5);

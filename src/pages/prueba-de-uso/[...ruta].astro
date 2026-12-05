@@ -223,6 +223,7 @@ const datos = {
     border-block-end: 1px solid var(--color-line);
   }
   .prueba__opcion input {
+    flex: none; /* sin esto, en 320 px el texto largo encogía el círculo a 15 px */
     inline-size: 1.25rem;
     block-size: 1.25rem;
     accent-color: var(--color-red);
