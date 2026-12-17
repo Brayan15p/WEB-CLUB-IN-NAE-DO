@@ -1,0 +1,10 @@
+# Revisor por defecto de todo el repositorio.
+* @Brayan15p
+
+# Datos institucionales y fotos: requieren respaldo del club (CLAUDE.md, reglas 1 y 2).
+/src/data/   @Brayan15p
+/src/assets/fotos/ @Brayan15p
+
+# CI, flujo de ramas y despliegue.
+/.github/    @Brayan15p
+/vercel.json @Brayan15p

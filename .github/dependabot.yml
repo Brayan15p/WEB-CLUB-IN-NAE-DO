@@ -1,0 +1,31 @@
+# Actualizaciones semanales agrupadas, siempre hacia dev (GIT_WORKFLOW.md).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      fuentes:
+        patterns: ["@fontsource-variable/*"]
+    ignore:
+      # Playwright va atado a la imagen Docker de la regresión visual (ci.yml, package.json).
+      # Se sube a mano junto con la imagen y las capturas.
+      - dependency-name: "@playwright/test"
+      - dependency-name: "@axe-core/playwright"
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
