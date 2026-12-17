@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 ## [Sin publicar]
 
 ### Añadido
+- Organización del repositorio para colaboradores: `CONTRIBUTING.md`, índice `docs/README.md`, plantillas de issues, `CODEOWNERS`, Dependabot, `.editorconfig`, `.nvmrc` y `.env.example`.
 - Fase 0: investigación, estrategia, marca, sistema de diseño y guía maestra (`docs/`).
 - Sitio en Astro con 18 páginas:
   - Inicio, Taekwondo, Hapkido, Defensa personal, Estructura Vital.

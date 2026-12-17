@@ -1,0 +1,24 @@
+name: Contenido o dato del club
+description: Horarios, precios, maestros, historia, fotos. Necesita respaldo.
+title: "content: "
+labels: [contenido]
+body:
+  - type: textarea
+    id: dato
+    attributes:
+      label: Dato nuevo o corregido
+    validations:
+      required: true
+  - type: input
+    id: fuente
+    attributes:
+      label: Fuente o respaldo
+      description: Quién del club lo confirma o qué documento lo respalda (CLAUDE.md, regla 1).
+    validations:
+      required: true
+  - type: checkboxes
+    id: menores
+    attributes:
+      label: Menores de edad
+      options:
+        - label: Si incluye fotos o datos de menores, hay consentimiento del acudiente registrado.
