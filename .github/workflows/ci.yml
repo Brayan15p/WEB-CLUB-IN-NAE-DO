@@ -53,8 +53,11 @@ jobs:
           rm -f .lighthouseci/lhr-*.json .lighthouseci/assertion-results.json
           npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.historia.json
 
+      # Solo si algo falla: es cuando sirven, y así no se agota la cuota de artefactos de la cuenta.
+      # Si la cuota igual se agota, no tumba un CI cuyas pruebas pasaron.
       - name: Guardar reportes
-        if: ${{ !cancelled() }}
+        if: ${{ failure() }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: reportes-calidad
@@ -92,6 +95,7 @@ jobs:
 
       - name: Guardar diferencias
         if: ${{ failure() }}
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: regresion-visual
