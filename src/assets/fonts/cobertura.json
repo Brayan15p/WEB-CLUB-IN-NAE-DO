@@ -1,0 +1,17 @@
+{
+  "caracteres": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĒēĪīŌōŎŏŒœŪūŬŭ–—‘’‚“”„•…‹›€™←↑→↓−≈≤≥",
+  "pesos": {
+    "Big Shoulders Display": [
+      400,
+      900
+    ],
+    "Schibsted Grotesk": [
+      400,
+      700
+    ],
+    "Newsreader": [
+      400,
+      400
+    ]
+  }
+}

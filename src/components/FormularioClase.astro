@@ -1,0 +1,404 @@
+---
+/**
+ * Formulario de clase de prueba: la alternativa a WhatsApp (checklist de Fase 0 #82–#86; BUILD_PLAN paso 9).
+ *
+ * - Mejora progresiva: sin JavaScript, el navegador valida y envía, y el servidor redirige a una página de
+ *   confirmación o de error. Con JavaScript, todo pasa aquí mismo, con errores por campo y confirmación.
+ * - Accesible: etiquetas visibles y persistentes, errores asociados a cada campo (aria-describedby),
+ *   resumen de errores enfocable, confirmación anunciada y con foco (WCAG 3.3.1, 3.3.2, 3.3.3, 4.1.3).
+ * - Autorización expresa: casilla no premarcada, con enlace a la política (Decreto 1377, art. 7).
+ * - Si el envío falla, nadie queda a medias: se ofrece WhatsApp con el mensaje ya escrito.
+ */
+import { club, enlaceContacto } from '../data/club';
+import { HORARIOS, PROGRAMAS } from '../lib/solicitud';
+
+const wa = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
+---
+<div class="formulario" data-formulario data-whatsapp={club.contacto.whatsapp ?? ''}>
+  <form action="/api/clase-de-prueba" method="post" class="formulario__form" aria-labelledby="formulario-titulo">
+    <div class="formulario__resumen" tabindex="-1" hidden data-resumen>
+      <h3>Revisa estos datos:</h3>
+      <ul role="list" data-resumen-lista></ul>
+    </div>
+
+    <div class="campo">
+      <label for="f-nombre">Tu nombre</label>
+      <p class="campo__ayuda" id="f-nombre-ayuda">Si la clase es para un niño o una niña, escribe el nombre del adulto responsable.</p>
+      <input id="f-nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80"
+        aria-describedby="f-nombre-ayuda f-nombre-error" />
+      <p class="campo__error" id="f-nombre-error" data-error="nombre"></p>
+    </div>
+
+    <div class="campo">
+      <label for="f-telefono">Celular o WhatsApp</label>
+      <p class="campo__ayuda" id="f-telefono-ayuda">Te escribimos a este número para confirmar.</p>
+      <input id="f-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" required
+        maxlength="20" aria-describedby="f-telefono-ayuda f-telefono-error" />
+      <p class="campo__error" id="f-telefono-error" data-error="telefono"></p>
+    </div>
+
+    <div class="campo campo--corto">
+      <label for="f-edad">Edad de quien va a entrenar</label>
+      <div class="campo__con-sufijo">
+        <input id="f-edad" name="edad" type="text" inputmode="numeric" pattern="[0-9]{1,2}" required maxlength="2"
+          aria-describedby="f-edad-sufijo f-edad-error" />
+        <span id="f-edad-sufijo" class="campo__sufijo">años</span>
+      </div>
+      <p class="campo__error" id="f-edad-error" data-error="edad"></p>
+    </div>
+
+    <fieldset class="campo" aria-describedby="f-programa-error">
+      <legend>¿Qué te interesa?</legend>
+      <div class="opciones">
+        {Object.entries(PROGRAMAS).map(([valor, texto], i) => (
+          <label class="opcion">
+            <input type="radio" name="programa" value={valor} required={i === 0} />
+            <span>{texto}</span>
+          </label>
+        ))}
+      </div>
+      <p class="campo__error" id="f-programa-error" data-error="programa"></p>
+    </fieldset>
+
+    <fieldset class="campo" aria-describedby="f-horario-error">
+      <legend>¿Qué horario te queda mejor? <span class="campo__opcional">(opcional)</span></legend>
+      <div class="opciones opciones--fila">
+        {Object.entries(HORARIOS).map(([valor, texto]) => (
+          <label class="opcion">
+            <input type="radio" name="horario" value={valor} checked={valor === 'cualquiera'} />
+            <span>{texto}</span>
+          </label>
+        ))}
+      </div>
+      <p class="campo__error" id="f-horario-error" data-error="horario"></p>
+    </fieldset>
+
+    <div class="campo campo--autoriza">
+      <label class="opcion opcion--autoriza">
+        <input type="checkbox" name="autoriza" value="si" required aria-describedby="f-autoriza-error" />
+        <span>
+          Autorizo al {club.nombre} a usar estos datos solo para responder mi solicitud, según su{' '}
+          <a href="/tratamiento-de-datos/">política de tratamiento de datos</a>. Si la clase es para una persona
+          menor de edad, soy su madre, padre o acudiente.
+        </span>
+      </label>
+      <p class="campo__error" id="f-autoriza-error" data-error="autoriza"></p>
+    </div>
+
+    <!-- Trampa para robots: invisible y fuera del orden de tabulación. Una persona nunca la llena. -->
+    <div class="formulario__trampa" aria-hidden="true">
+      <label>No llenes este campo <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <input type="hidden" name="t" value="" data-tiempo />
+
+    <p class="formulario__privacidad">
+      No pedimos datos de salud ni documentos. Solo usamos estos datos para responderte.
+    </p>
+    <button class="btn btn--primary formulario__enviar" type="submit">Pedir mi clase de prueba</button>
+  </form>
+
+  <div class="formulario__estado" role="status" aria-live="polite" data-estado></div>
+
+  <template data-plantilla="exito">
+    <div class="resultado resultado--exito">
+      <h3 tabindex="-1">Recibimos tu solicitud</h3>
+      <ol class="resultado__pasos" role="list">
+        <li><span>01</span><p>Un maestro la revisa y elige el grupo que mejor te sirve.</p></li>
+        <li><span>02</span><p>Te escribimos al <strong data-telefono></strong> para confirmar el día, la hora y qué llevar.</p></li>
+        <li><span>03</span><p>Llegas unos minutos antes, saludas al entrar y empiezas.</p></li>
+      </ol>
+      <p class="muted">¿Prefieres no esperar? <a data-wa href={wa.href}>Escríbenos por WhatsApp</a>.</p>
+    </div>
+  </template>
+  <template data-plantilla="error">
+    <div class="resultado resultado--error">
+      <h3 tabindex="-1">No pudimos enviar tu solicitud</h3>
+      <p>No es culpa tuya, y tus datos siguen en el formulario. Puedes intentarlo de nuevo o escribirnos ya, con el mensaje listo:</p>
+      <p class="resultado__acciones">
+        <a class="btn btn--primary" data-wa href={wa.href}>Enviar por WhatsApp</a>
+        <a class="btn btn--ghost" href={`tel:${club.contacto.telefonoE164}`}>Llamar al {club.contacto.telefono}</a>
+      </p>
+    </div>
+  </template>
+</div>
+
+<script>
+  import { mensajeWhatsApp, normalizarTelefono, validarSolicitud, type Campo, type Errores } from '../lib/solicitud';
+
+  const raiz = document.querySelector<HTMLElement>('[data-formulario]');
+  const form = raiz?.querySelector('form');
+  if (raiz && form) {
+    // Con JavaScript, la validación es nuestra (mensajes en español y asociados al campo).
+    form.noValidate = true;
+    const tiempo = form.querySelector<HTMLInputElement>('[data-tiempo]');
+    if (tiempo) tiempo.value = String(Date.now());
+
+    const resumen = form.querySelector<HTMLElement>('[data-resumen]')!;
+    const lista = form.querySelector<HTMLElement>('[data-resumen-lista]')!;
+    const estado = raiz.querySelector<HTMLElement>('[data-estado]')!;
+    const boton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const numeroWa = raiz.dataset['whatsapp'];
+
+    const datosDelFormulario = () => {
+      const fd = new FormData(form);
+      const d: Record<string, unknown> = Object.fromEntries([...fd.entries()].map(([k, v]) => [k, String(v)]));
+      d['autoriza'] = fd.get('autoriza') === 'si';
+      return d;
+    };
+
+    const primerControl = (campo: Campo) => form.querySelector<HTMLInputElement>(`[name="${campo}"]`);
+
+    const mostrarErrores = (errores: Errores) => {
+      lista.replaceChildren();
+      form.querySelectorAll<HTMLElement>('[data-error]').forEach((p) => {
+        const campo = p.dataset['error'] as Campo;
+        const msg = errores[campo];
+        p.textContent = msg ?? '';
+        form.querySelectorAll<HTMLInputElement>(`[name="${campo}"]`).forEach((c) =>
+          msg ? c.setAttribute('aria-invalid', 'true') : c.removeAttribute('aria-invalid'),
+        );
+        if (msg) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          const control = primerControl(campo);
+          a.href = `#${control?.id || p.id}`;
+          a.textContent = msg;
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            control?.focus();
+          });
+          li.append(a);
+          lista.append(li);
+        }
+      });
+      const hay = Object.keys(errores).length > 0;
+      resumen.hidden = !hay;
+      if (hay) resumen.focus();
+    };
+
+    const mostrarResultado = (tipo: 'exito' | 'error', datos: Record<string, unknown>) => {
+      const plantilla = raiz.querySelector<HTMLTemplateElement>(`[data-plantilla="${tipo}"]`)!;
+      const nodo = plantilla.content.cloneNode(true) as DocumentFragment;
+      const tel = nodo.querySelector('[data-telefono]');
+      if (tel) tel.textContent = normalizarTelefono(String(datos['telefono'] ?? '')).replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
+      const wa = nodo.querySelector<HTMLAnchorElement>('[data-wa]');
+      if (wa && numeroWa) {
+        wa.href = `https://wa.me/${numeroWa}?text=${encodeURIComponent(mensajeWhatsApp(datos as Parameters<typeof mensajeWhatsApp>[0]))}`;
+      }
+      estado.replaceChildren(nodo);
+      if (tipo === 'exito') form.hidden = true;
+      estado.querySelector<HTMLElement>('h3')?.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const datos = datosDelFormulario();
+      const v = validarSolicitud(datos);
+      if (!v.ok) {
+        mostrarErrores(v.errores);
+        return;
+      }
+      mostrarErrores({});
+      boton.disabled = true;
+      boton.textContent = 'Enviando…';
+      try {
+        const r = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(datos),
+        });
+        const cuerpo = (await r.json().catch(() => ({}))) as { ok?: boolean; errores?: Errores };
+        if (r.ok && cuerpo.ok) mostrarResultado('exito', { ...datos, ...v.solicitud });
+        else if (r.status === 400 && cuerpo.errores) mostrarErrores(cuerpo.errores);
+        else mostrarResultado('error', { ...datos, ...v.solicitud });
+      } catch {
+        mostrarResultado('error', { ...datos, ...v.solicitud });
+      } finally {
+        boton.disabled = false;
+        boton.textContent = 'Pedir mi clase de prueba';
+      }
+    });
+  }
+</script>
+
+<style>
+  .formulario__form {
+    display: grid;
+    gap: var(--space-6);
+    max-width: 40rem;
+  }
+  .formulario__form[hidden] {
+    display: none;
+  }
+  .campo {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .campo label:not(.opcion),
+  .campo legend {
+    padding: 0;
+    font-weight: 700;
+  }
+  .campo legend {
+    margin-bottom: var(--space-3);
+  }
+  .campo__ayuda,
+  .campo__opcional {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: var(--step--1);
+    font-weight: 400;
+  }
+  .campo input[type='text'],
+  .campo input[type='tel'] {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--color-line-strong);
+    border-radius: var(--radius-ui);
+    background: var(--color-paper);
+    color: var(--fg);
+    font: inherit;
+  }
+  .campo input:focus-visible {
+    border-color: var(--focus-ring);
+  }
+  .campo input[aria-invalid='true'] {
+    border-color: var(--accent-text);
+  }
+  .campo--corto input {
+    max-width: 7rem;
+  }
+  .campo__con-sufijo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .campo__error {
+    margin: 0;
+    color: var(--accent-text);
+    font-size: var(--step--1);
+    font-weight: 600;
+  }
+  .campo__error:empty {
+    display: none;
+  }
+  .opciones {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .opciones--fila {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  }
+  .opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-ui);
+    background: var(--color-paper);
+    cursor: pointer;
+  }
+  .opcion:has(input:checked) {
+    border-color: var(--fg);
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+  .opcion input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--color-red-text);
+  }
+  .opcion--autoriza {
+    background: transparent;
+    font-size: var(--step--1);
+  }
+  .formulario__trampa {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .formulario__privacidad {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: var(--step--1);
+  }
+  .formulario__enviar {
+    justify-self: start;
+  }
+  .formulario__enviar:disabled {
+    opacity: 1;
+    cursor: progress;
+  }
+  .formulario__resumen {
+    padding: var(--space-4) var(--space-5);
+    border-left: 4px solid var(--accent-text);
+    background: var(--color-paper);
+  }
+  .formulario__resumen h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--step-0);
+  }
+  .formulario__resumen ul {
+    margin: 0;
+    padding-left: var(--space-5);
+    list-style: disc;
+  }
+  .formulario__resumen :global(a) {
+    color: var(--accent-text);
+  }
+  .resultado {
+    max-width: 40rem;
+    padding: var(--space-6);
+    border-top: 4px solid var(--accent);
+    background: var(--color-paper);
+  }
+  .resultado h3 {
+    margin: 0 0 var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 900;
+    line-height: var(--leading-tight);
+    text-transform: uppercase;
+  }
+  .resultado h3:focus {
+    outline: none;
+  }
+  .resultado__pasos {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-5);
+    padding: 0;
+  }
+  .resultado__pasos li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: var(--space-3);
+  }
+  .resultado__pasos p {
+    margin: 0;
+  }
+  .resultado__pasos strong {
+    white-space: nowrap;
+  }
+  .resultado__pasos span {
+    flex: none;
+    color: var(--accent-text);
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+  .resultado__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

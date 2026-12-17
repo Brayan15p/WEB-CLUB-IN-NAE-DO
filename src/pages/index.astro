@@ -1,0 +1,1094 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Verificacion from '../components/Verificacion.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { club, enlaceContacto } from '../data/club';
+import { fotos, primeraPublicable, publicable } from '../data/fotos';
+import ProofBar from '../components/home/ProofBar.astro';
+import Katana from '../components/Katana.astro';
+import TintaSol from '../components/TintaSol.astro';
+import Marquee from '../components/home/Marquee.astro';
+import BeltPath from '../components/home/BeltPath.astro';
+import Rituals from '../components/home/Rituals.astro';
+import Evidence from '../components/home/Evidence.astro';
+import Saludo from '../components/home/Saludo.astro';
+import Escena from '../components/home/Escena.astro';
+
+const programas = [
+  {
+    n: '01',
+    disciplina: 'Taekwondo',
+    titulo: 'Niños',
+    para: 'Busco algo bueno para mi hijo o hija',
+    foto: fotos.ninosDojang,
+    texto: 'La base: coordinación, respeto y constancia. El progreso se ve, cinturón a cinturón.',
+    href: '/taekwondo/#ninos',
+  },
+  {
+    n: '02',
+    disciplina: 'Taekwondo',
+    titulo: 'Jóvenes y adultos',
+    para: 'Quiero empezar, o volver',
+    foto: fotos.filaCinturones,
+    texto: 'Técnica, formas (poomsae) y combate (kyorugi), para quien empieza y para quien vuelve.',
+    href: '/taekwondo/#jovenes-y-adultos',
+  },
+  {
+    n: '03',
+    disciplina: 'Taekwondo',
+    titulo: 'Competencia',
+    para: 'Quiero competir',
+    foto: fotos.combate,
+    texto: 'Preparación para torneos con un club afiliado a la Liga de Taekwondo de Bogotá.',
+    href: '/taekwondo/#competencia',
+  },
+  {
+    n: '04',
+    disciplina: 'Hapkido',
+    titulo: 'Hapkido y defensa personal',
+    para: 'Quiero saber defenderme',
+    foto: fotos.ceremonia,
+    texto: 'Luxaciones, proyecciones y control. Defensa personal que se apoya en la técnica, no en la fuerza.',
+    href: '/hapkido/',
+  },
+];
+
+const heroFoto = primeraPublicable(fotos.certificados, fotos.grupoDojang);
+const escenaFoto = primeraPublicable(fotos.grupoKms, fotos.grupoDojang);
+const galeria = [fotos.grupoDojang, fotos.grupoKms, fotos.ninosDojang, fotos.gala, fotos.grupoComunidad, fotos.seminario].filter(publicable).filter((f) => f !== escenaFoto);
+// Afiliaciones más reconocibles, por su nombre corto (antes de " — ").
+const afiliacionesClave = club.afiliaciones.valor
+  .map((a) => a.split(' — ')[0] ?? a)
+  .filter((a) => ['Kukkiwon', 'Liga de Taekwondo de Bogotá D.C.', 'GTTF', 'CKWF'].includes(a));
+const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${club.nombre} — ${club.firma}`,
+  url: club.url,
+  inLanguage: 'es-CO',
+  about: { '@id': `${club.url}/#club` },
+};
+---
+<BaseLayout
+  title={`${club.nombre} · Taekwondo y Hapkido en Bogotá — ${club.firma}`}
+  description="Club de Taekwondo y Hapkido en Bogotá con maestros de alto grado Kukkiwon, reconocimiento deportivo del IDRD y Estructura Vital, un método propio de formación integral. Agenda tu clase de prueba."
+  jsonLd={[breadcrumb]}
+>
+  <Fragment slot="head">
+    <!-- Saludo de entrada: solo la primera vez de la sesión y sin movimiento reducido (Saludo.astro). -->
+    <script is:inline>
+      try {
+        if (
+          !sessionStorage.getItem('saludo') &&
+          matchMedia('(prefers-reduced-motion: no-preference)').matches
+        ) {
+          document.documentElement.classList.add('saludo');
+          sessionStorage.setItem('saludo', '1');
+        }
+      } catch (e) {}
+    </script>
+  </Fragment>
+  <Saludo />
+
+  <!-- 1 · HERO: diseño dividido; la foto completa no lleva texto encima ───── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow">{club.descriptor} · {club.ciudad}</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__linea"><span>Camino de la</span></span>
+          <span class="hero__linea hero__accent"><span>perseverancia</span></span>
+        </h1>
+      </div>
+      {heroFoto && (
+        <figure class="hero__figure">
+          <div class="hero__frame">
+            <Picture
+              src={heroFoto.src}
+              alt={heroFoto.alt}
+              formats={['avif', 'webp']}
+              widths={[480, 720, 960, 1280]}
+              sizes="(max-width: 60rem) 100vw, 55vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption>{heroFoto.pie}</figcaption>
+          <span class="seal" lang="ko" aria-hidden="true">인내도</span>
+        </figure>
+      )}
+      <div class="hero__panel">
+        <p class="hero__lede">
+          Taekwondo y Hapkido con maestros de alto grado y un método propio de formación integral.
+          Aquí nadie llega sabiendo. Todos llegan <em>volviendo</em>.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={cta.href}>Agenda tu clase de prueba</a>
+        </div>
+        <!-- Ruta por intención (BENCHMARK_STARTUPS §3.1): cada quien entra por lo que busca, no por el nombre del programa -->
+        <nav class="hero__ruta" aria-labelledby="ruta-titulo">
+          <p id="ruta-titulo" class="hero__ruta-titulo">¿Qué buscas?</p>
+          <ul role="list">
+            {programas.map((p) => (
+              <li>
+                <a href={p.href}>
+                  <span class="arrow">{p.para}</span>
+                  <span class="hero__ruta-dest">{p.disciplina === 'Hapkido' ? 'Hapkido' : p.titulo}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 1b · PRUEBA + BANDA CINÉTICA ──────────────────────────── -->
+  <ProofBar />
+  <Marquee />
+  <Katana />
+
+  <!-- 1c · ESCENA: la foto del grupo crece con el scroll (estilo Apple, DESIGN_SYSTEM §17) ── -->
+  {escenaFoto && <Escena sello="인내도" foto={escenaFoto} frases={['Un dojang.', 'Todas las edades.', 'Un mismo camino.']} />}
+
+  <!-- 2 · SIGNIFICADO ───────────────────────────────────────── -->
+  <section class="section meaning" aria-labelledby="meaning-title">
+    <div class="container meaning__grid">
+      <h2 id="meaning-title" class="eyebrow">Por qué nos llamamos así</h2>
+      <div class="meaning__equation">
+        {club.significado.partes.map((p, i) => (
+          <>
+            {i > 0 && <span class="meaning__op" aria-hidden="true">+</span>}
+            <div class="meaning__term">
+              <span class="meaning__ko" lang="ko">{p.ko}</span>
+              <span class="meaning__rom">{p.romanizacion}</span>
+              <span class="meaning__es">{p.es}</span>
+            </div>
+          </>
+        ))}
+        <div class="meaning__sum">
+          <span class="meaning__op" aria-hidden="true">=</span>
+          <p class="meaning__result">{club.firma}</p>
+        </div>
+      </div>
+      <p class="meaning__note prose">
+        En coreano, <span lang="ko">인내</span> es la paciencia que aguanta y sigue. <span lang="ko">도</span> es el camino.
+        No prometemos atajos: prometemos el camino y la compañía para recorrerlo.
+      </p>
+      <div class="meaning__tinta">
+        <TintaSol />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · ENTRENAR: formato revista, una entrada por necesidad ── -->
+  <section id="entrenar" class="section programs" aria-labelledby="programs-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Entrenar</p>
+        <h2 id="programs-title" class="section-title">Elige por dónde empezar</h2>
+      </header>
+      <ol class="programs__list" role="list">
+        {programas.map((p, i) => {
+          const foto = publicable(p.foto) ? p.foto : undefined;
+          return (
+            <li class:list={['program', 'reveal', { 'program--flip': i % 2 === 1 }]}>
+              {foto && (
+                <figure class="program__photo revela-corte">
+                  <Picture
+                    src={foto.src}
+                    alt={foto.alt}
+                    formats={['avif', 'webp']}
+                    widths={[400, 700, 1000]}
+                    sizes="(max-width: 60rem) 100vw, 50vw"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
+              <div class="program__body">
+                <p class="program__para">{p.para}</p>
+                <span class="program__n" aria-hidden="true">{p.n}</span>
+                <p class="program__disc">{p.disciplina}</p>
+                <h3 class="program__title">{p.titulo}</h3>
+                <p class="program__text">{p.texto}</p>
+                <a class="btn btn--ghost program__link" href={p.href}>
+                  <span class="arrow">Ver el programa</span>
+                  <span class="visually-hidden"> {p.disciplina}: {p.titulo}</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="programs__todo muted">
+        <span>¿Primera vez?</span>
+        <a class="tap" href="/clase-de-prueba/">Así funciona la clase de prueba</a>
+        <span class="programs__sep" aria-hidden="true">·</span>
+        <a class="tap" href="/horarios-y-precios/">Horarios y precios</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3a · EL CAMINO DEL CINTURÓN ───────────────────────────── -->
+  <BeltPath />
+
+  <!-- 3b · RITUALES ──────────────────────────────────────────── -->
+  <Rituals />
+
+  <!-- 3c · COMUNIDAD: fotos reales del club ─────────────────── -->
+  {galeria.length > 0 && (
+    <section class="section community" aria-labelledby="community-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Comunidad</p>
+          <h2 id="community-title" class="section-title">Así se ve el camino</h2>
+        </header>
+        <ul class="mosaic" role="list">
+          {galeria.map((f, i) => (
+            <li class={`mosaic__item mosaic__item--${i + 1} revela-3d`}>
+              <figure>
+                <Picture
+                  src={f.src}
+                  alt={f.alt}
+                  formats={['avif', 'webp']}
+                  widths={[400, 700, 1000]}
+                  sizes="(max-width: 48rem) 100vw, 50vw"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="placa"><span class="placa__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{f.pie}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- 4 · CREDENCIALES ──────────────────────────────────────── -->
+  <section id="el-club" class="section section--ink credentials" aria-labelledby="cred-title">
+    <div class="container credentials__grid">
+      <header>
+        <p class="eyebrow">El club</p>
+        <h2 id="cred-title" class="section-title">Respaldo que se puede comprobar</h2>
+        <p class="credentials__lede">
+          El prestigio no se declara: se documenta. Estos son los registros que respaldan al club.
+        </p>
+        <p class="more"><a href="/el-club/"><span class="arrow">Filosofía, historia y afiliaciones</span></a></p>
+      </header>
+      <dl class="credentials__list">
+        {club.credenciales.map((c) => (
+          <div class="credential">
+            <dt>
+              {c.valor.titulo}
+              <Verificacion verificado={c.verificado} fuente={c.fuente} />
+            </dt>
+            <dd>
+              <span class="credential__detail">{c.valor.detalle}</span>
+              <span class="credential__entity">{c.valor.entidad}</span>
+            </dd>
+          </div>
+        ))}
+        <div class="credential">
+          <dt>
+            Afiliaciones
+            <Verificacion verificado={club.afiliaciones.verificado} fuente={club.afiliaciones.fuente} />
+          </dt>
+          <dd><span class="credential__detail">{afiliacionesClave.join(' · ')} y {club.afiliaciones.valor.length - afiliacionesClave.length} más</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 5 · MAESTROS ──────────────────────────────────────────── -->
+  <section id="maestros" class="section teachers" aria-labelledby="teachers-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Maestros</p>
+        <h2 id="teachers-title" class="section-title">Quién te enseña</h2>
+      </header>
+      <ul class="teachers__list" role="list">
+        {club.maestros.map((m) => (
+          <li class="teacher">
+            <p class="teacher__title">
+              {m.valor.titulo}
+              <Verificacion verificado={m.verificado} fuente={m.fuente} />
+            </p>
+            <h3 class="teacher__name"><a class="tap" href={`/maestros/${m.valor.slug}/`}>{m.valor.nombre}</a></h3>
+            <p class="teacher__grades">{m.valor.grados.slice(0, 3).join(' · ')}</p>
+            <p class="teacher__role muted">{m.valor.rol}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href="/maestros/"><span class="arrow">Conoce a los maestros</span></a></p>
+    </div>
+  </section>
+
+  <!-- 5b · CIENCIA HONESTA PARA PADRES ─────────────────────── -->
+  <Evidence />
+
+  <!-- 6 · ESTRUCTURA VITAL ──────────────────────────────────── -->
+  <section id="estructura-vital" class="section method" aria-labelledby="method-title">
+    <div class="container method__grid">
+      <h2 id="method-title" class="method__title">Estructura Vital</h2>
+      <div class="method__body prose">
+        <p class="method__lede">
+          La formación en IN NAE DO va más allá de la técnica.
+        </p>
+        <p>
+          Incluye el estudio filosófico e histórico del Taekwondo y el Hapkido, dentro de Estructura Vital: el
+          pensum de formación física y mental propio del club, creado por el Sensei José Mauricio Rodríguez.
+        </p>
+        <p><a href="/estructura-vital/"><span class="arrow">Conocer Estructura Vital</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · MANIFIESTO ────────────────────────────────────────── -->
+  <section class="section manifesto" aria-labelledby="manifesto-title">
+    <div class="container">
+      <h2 id="manifesto-title" class="visually-hidden">Manifiesto</h2>
+      <blockquote class="manifesto__text">
+        <p>Nadie llega sabiendo.</p>
+        <p>Llegas con el dobok grande y el cinturón blanco mal amarrado. Te equivocas en el primer poomsae. Y en el segundo.</p>
+        <p class="manifesto__strong">Vuelves.</p>
+        <p>Eso es todo el secreto: volver. Cuando cansa, cuando duele, cuando nadie mira.</p>
+        <p>No prometemos campeones. Prometemos el camino.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 8 · CTA FINAL ─────────────────────────────────────────── -->
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  /* ── Hero: diseño dividido. La foto queda completa, sin texto encima (no tapa caras). ── */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin-top: calc(-1 * var(--header-h));
+    padding-block: calc(var(--header-h) + var(--space-7)) var(--space-9);
+    background: var(--color-ink);
+    color: #fff;
+    --fg-muted: #ece8e2;
+    --focus-ring: #fff;
+  }
+  /* Brillo sutil del rojo y el azul del logo detrás de la foto */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 70% at 85% 20%, rgb(41 75 152 / 0.35), transparent 70%),
+      radial-gradient(50% 60% at 70% 95%, rgb(226 32 42 / 0.22), transparent 70%);
+  }
+  .hero__grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-areas: 'copy' 'photo' 'panel';
+  }
+  @media (min-width: 60rem) {
+    .hero__grid {
+      grid-template-columns: 5fr 7fr;
+      grid-template-areas:
+        'copy photo'
+        'panel photo';
+      align-items: end;
+      column-gap: var(--space-8);
+      row-gap: var(--space-6);
+    }
+  }
+  .hero__copy {
+    grid-area: copy;
+    align-self: end;
+  }
+  .hero__eyebrow {
+    color: var(--fg-muted);
+  }
+  .hero__title {
+    margin-top: var(--space-3);
+    font-size: clamp(3.2rem, 1.6rem + 5.4vw, 7rem);
+    font-weight: 900;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+  }
+  .hero__accent {
+    display: block;
+    color: #ff3b44; /* rojo del logo aclarado para contraste sobre tinta (≥ 4.5:1) */
+  }
+  .hero__figure {
+    grid-area: photo;
+    position: relative;
+    margin: 0;
+  }
+  .hero__frame {
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.12);
+    aspect-ratio: 6 / 5;
+  }
+  .hero__frame :global(picture),
+  .hero__frame :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+  /* Pie de foto debajo de la imagen: nada encima de las personas */
+  .hero__figure figcaption {
+    margin-top: var(--space-3);
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    font-style: italic;
+    color: var(--color-stone-light);
+  }
+  .hero__panel {
+    grid-area: panel;
+    align-self: start;
+  }
+  .hero__lede {
+    max-width: 34rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: #ece8e2;
+  }
+  .hero__lede em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: #fff;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  /* Ruta por intención: lista de líneas finas, sin tarjetas. El destino va a la derecha, más tenue. */
+  .hero__ruta {
+    max-width: 34rem;
+    margin-top: var(--space-6);
+  }
+  .hero__ruta-titulo {
+    margin: 0 0 var(--space-2);
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d8d2c9;
+  }
+  .hero__ruta ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .hero__ruta li {
+    border-block-end: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .hero__ruta a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    min-block-size: var(--tap-min);
+    padding-block: var(--space-3);
+    color: #fff;
+    text-decoration: none;
+  }
+  .hero__ruta a:hover .arrow,
+  .hero__ruta a:focus-visible .arrow {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .hero__ruta-dest {
+    font-size: var(--step--1);
+    color: #d8d2c9;
+  }
+  /* En pantallas anchas, el destino se alinea a la derecha de la misma línea */
+  @media (min-width: 40rem) {
+    .hero__ruta a {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+  /* Sello: placa de metal con el rojo del logo, en la esquina de la foto */
+  /* Esquina superior izquierda de la foto: zona de pared, sin caras */
+  .seal {
+    position: absolute;
+    top: calc(-1 * var(--space-4));
+    left: calc(-1 * var(--space-3));
+    padding: 0.5em 0.35em;
+    border-radius: 6px;
+    background: var(--red-liquid);
+    color: #fff;
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: 1.05;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.1em;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 0 0 2px #d9dde3, 0 8px 18px -6px rgb(0 0 0 / 0.5);
+  }
+  @media (max-width: 40rem) {
+    .seal {
+      left: var(--space-2);
+      font-size: var(--step-0);
+    }
+  }
+  .hero__figure {
+    animation: hero-in var(--dur-slow) var(--ease-strike) both;
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__figure {
+      animation: none;
+    }
+  }
+
+  /* Al salir de la portada, la foto se acerca un poco: profundidad sin tocar el LCP (empieza quieta). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__frame :global(img) {
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: hero-zoom;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: exit 0% exit 100%;
+      }
+    }
+  }
+  @keyframes hero-zoom {
+    to {
+      transform: scale(1.12) translateY(3%);
+    }
+  }
+
+  /* ── Comunidad: mosaico editorial (no grilla de tarjetas iguales) ── */
+  .mosaic {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: clamp(9rem, 22vw, 17rem);
+  }
+  @media (min-width: 48rem) {
+    .mosaic {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .mosaic__item--1 { grid-column: span 4; grid-row: span 2; }
+    .mosaic__item--2 { grid-column: span 2; grid-row: span 2; }
+    .mosaic__item--3 { grid-column: span 3; }
+    .mosaic__item--4 { grid-column: span 3; grid-row: span 2; }
+    .mosaic__item--5 { grid-column: span 3; }
+    .mosaic__item--6 { grid-column: span 6; grid-row: span 2; }
+  }
+  /* Celular: la primera foto ocupa las dos columnas. (Antes esta regla iba después del bloque de
+     escritorio y lo anulaba: dejaba un hueco arriba a la derecha.) */
+  @media (max-width: 47.99rem) {
+    .mosaic__item--1 {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+  }
+  .mosaic__item,
+  .mosaic figure {
+    position: relative;
+    height: 100%;
+  }
+  .mosaic figure {
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    box-shadow: var(--glass-shadow);
+  }
+  .mosaic :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .mosaic :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-settle);
+  }
+  .mosaic figure:hover :global(img) {
+    transform: scale(1.03);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mosaic figure:hover :global(img) {
+      transform: none;
+    }
+  }
+  /* Leyendas: placa de tinta con corte diagonal (global .placa, DESIGN_SYSTEM §15). Sin desenfoque:
+     6 backdrop-filter en una vista eran el mayor costo de render del inicio en móviles lentos. */
+  .mosaic figcaption {
+    position: absolute;
+    left: 0;
+    bottom: var(--space-4);
+    max-width: calc(100% - var(--space-4));
+  }
+  /*
+   * Celular: en las fotos pequeñas (media columna) la placa encima tapaba más de la mitad de la imagen.
+   * Ahí la placa va debajo de la foto, como franja de tinta del mismo ancho. La primera foto, grande, no cambia.
+   */
+  @media (max-width: 47.99rem) {
+    .mosaic {
+      grid-auto-rows: auto;
+    }
+    .mosaic__item--1 figure {
+      aspect-ratio: 4 / 3;
+    }
+    .mosaic__item:not(.mosaic__item--1) figure {
+      display: flex;
+      flex-direction: column;
+    }
+    .mosaic__item:not(.mosaic__item--1) :global(picture) {
+      flex: 1 0 auto;
+      aspect-ratio: 1;
+      height: auto;
+    }
+    .mosaic__item:not(.mosaic__item--1) figcaption {
+      position: static;
+      max-width: none;
+      flex: 1 0 auto;
+      clip-path: none;
+      padding-inline-end: 0.85em;
+    }
+  }
+
+  /* ── Significado ── */
+  .meaning {
+    border-top: var(--border);
+  }
+  .meaning__equation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-block: var(--space-6);
+  }
+  .meaning__term {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .meaning__ko {
+    font-size: var(--step-5);
+    font-weight: 800;
+    line-height: 1;
+  }
+  .meaning__rom {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .meaning__es {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-style: italic;
+  }
+  .meaning__op {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    color: var(--color-red);
+  }
+  /* "=" y el resultado viajan juntos: si no caben en la línea, bajan los dos. */
+  .meaning__sum {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .meaning__result {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+  @media (min-width: 60rem) {
+    .meaning__result {
+      max-width: 11ch;
+    }
+  }
+  /* Escritorio: la ecuación ocupa la columna ancha y la explicación equilibra la derecha. */
+  /* Tinta y sol: en el celular cierra la sección; en escritorio cuelga a la derecha como un rollo. */
+  .meaning__tinta {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-7);
+    --tinta-alto: min(26rem, 70vh);
+  }
+  @media (min-width: 64rem) {
+    .meaning__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) auto;
+      grid-template-areas:
+        'titulo titulo tinta'
+        'ecuacion ecuacion tinta'
+        'nota . tinta';
+      column-gap: var(--space-8);
+      align-items: center;
+    }
+    .meaning__tinta {
+      grid-area: tinta;
+      margin: 0 var(--space-6) 0 0;
+      --tinta-alto: 34rem;
+    }
+    .meaning__grid > .eyebrow {
+      grid-area: titulo;
+    }
+    .meaning__equation {
+      grid-area: ecuacion;
+    }
+    .meaning__note {
+      grid-area: nota;
+      padding-inline-start: var(--space-6);
+      border-inline-start: 2px solid var(--color-red);
+      font-family: var(--font-serif);
+      font-size: var(--step-1);
+      line-height: 1.35;
+    }
+  }
+
+  /* ── Programas: formato revista con foto, alternando lados ── */
+  .programs__list {
+    display: grid;
+    gap: var(--space-9);
+    padding: 0;
+    list-style: none;
+  }
+  .program {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .program {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--space-8);
+    }
+    .program--flip .program__photo {
+      order: 2;
+    }
+    .program--flip {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+  .program__photo {
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    box-shadow: var(--glass-shadow);
+    aspect-ratio: 4 / 3;
+  }
+  .program__photo :global(picture),
+  .program__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-slow) var(--ease-settle);
+  }
+  .program:hover .program__photo :global(img) {
+    transform: scale(1.03);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .program:hover .program__photo :global(img) {
+      transform: none;
+    }
+  }
+  .program__para {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+  .program__n {
+    display: block;
+    margin-top: var(--space-4);
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--color-red);
+  }
+  .program__disc {
+    margin-top: var(--space-3);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .program__title {
+    margin-top: var(--space-1);
+    font-size: var(--step-4);
+  }
+  .program__text {
+    max-width: 40ch;
+    margin-top: var(--space-3);
+  }
+  .program__link {
+    margin-top: var(--space-5);
+  }
+  /* Fila que se parte en renglones sin dejar el "·" al comienzo de uno; enlaces de 44 px para el dedo. */
+  .programs__todo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5em;
+    margin-top: var(--space-8);
+    font-size: var(--step--1);
+  }
+  @media (max-width: 30rem) {
+    .programs__todo {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .programs__sep {
+      display: none;
+    }
+  }
+
+  /* ── Credenciales ── */
+  .credentials__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 60rem) {
+    .credentials__grid {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+  .credentials__lede {
+    margin-top: var(--space-5);
+    max-width: 32ch;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+  .credentials__list {
+    border-top: 2px solid transparent;
+    border-image: var(--metal) 1;
+  }
+  .credential {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid #f4f1ea26;
+  }
+  .credential dt {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-stone-light);
+  }
+  .credential dd {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .credential__detail {
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+  .credential__entity {
+    font-size: var(--step--1);
+    color: var(--color-stone-light);
+  }
+
+  /* ── Maestros ── */
+  .teachers__list {
+    display: grid;
+    gap: 0 var(--space-7);
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .teachers__list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .teacher {
+    padding-block: var(--space-6);
+    border-top: 2px solid var(--fg);
+  }
+  .teacher__title {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .teacher__name a {
+    text-decoration: none;
+  }
+  .teacher__name a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 3px;
+  }
+  .more {
+    margin-top: var(--space-6);
+    font-weight: 700;
+  }
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+  .teacher__name {
+    margin-block: var(--space-2) var(--space-3);
+    font-size: var(--step-3);
+  }
+  .teacher__grades {
+    font-weight: 600;
+  }
+  .teacher__role {
+    margin-top: var(--space-1);
+    font-size: var(--step--1);
+  }
+
+  /* ── Estructura Vital (azul del logo) ── */
+  .method {
+    background: var(--color-blue);
+    color: #fff;
+    --fg-muted: #dfe5f2;
+    --focus-ring: #fff;
+  }
+  .method__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 60rem) {
+    .method__grid {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+  }
+  .method__title {
+    font-size: var(--step-5);
+    font-weight: 900;
+    line-height: 0.86;
+  }
+  .method__lede {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+
+  /* ── Manifiesto ── */
+  .manifesto__text {
+    max-width: 30ch;
+    margin-inline: auto;
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.3;
+  }
+  .manifesto__text p + p {
+    margin-top: var(--space-5);
+  }
+  .manifesto__strong {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-red);
+  }
+
+  /* ── Título que sube por líneas (tipografía cinética, solo transform: el texto se pinta desde el
+     primer cuadro y el LCP no espera). Con saludo, arranca cuando se abre el corte. ── */
+  .hero__linea {
+    display: block;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+    padding-bottom: 0.04em;
+  }
+  .hero__linea > span {
+    display: inline-block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__linea > span {
+      animation: hero-linea 820ms var(--ease-strike) both;
+    }
+    .hero__linea + .hero__linea > span {
+      animation-delay: 90ms;
+    }
+    .hero__panel {
+      animation: hero-panel 700ms var(--ease-strike) 200ms both;
+    }
+    :global(html.saludo) .hero__linea > span {
+      animation-delay: 560ms;
+    }
+    :global(html.saludo) .hero__linea + .hero__linea > span {
+      animation-delay: 650ms;
+    }
+    :global(html.saludo) .hero__panel {
+      animation-delay: 760ms;
+    }
+  }
+  @keyframes hero-linea {
+    from {
+      transform: translateY(70%) skewY(4deg);
+    }
+  }
+  @keyframes hero-panel {
+    from {
+      transform: translateY(14px);
+    }
+  }
+
+  /* ── Manifiesto que se enciende al leerlo (estilo Apple): cada frase pasa de gris a tinta.
+     El gris inicial (--color-stone sobre papel, 5,2:1) ya cumple AA: nunca queda ilegible. ── */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .manifesto__text p:not(.manifesto__strong) {
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: manifiesto-enciende;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: entry 60% cover 45%;
+      }
+      .manifesto__strong {
+        animation-name: manifiesto-golpe;
+        animation-fill-mode: both;
+        animation-timing-function: var(--ease-strike);
+        animation-timeline: view();
+        animation-range: entry 70% cover 40%;
+      }
+    }
+  }
+  @keyframes manifiesto-enciende {
+    from {
+      color: var(--color-stone);
+    }
+    to {
+      color: var(--color-ink);
+    }
+  }
+  @keyframes manifiesto-golpe {
+    from {
+      transform: scale(0.82);
+      letter-spacing: 0.2em;
+    }
+  }
+</style>

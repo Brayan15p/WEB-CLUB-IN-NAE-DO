@@ -1,0 +1,89 @@
+---
+/**
+ * Rituales del dojang como activos de marca (Hobson et al. 2018; PSYCHOLOGY §3.4).
+ * Solo rituales que el club practica y que se ven en sus fotos: saludo, examen, ceremonia.
+ */
+const rituales = [
+  {
+    ko: '경례',
+    rom: 'gyeongnye',
+    titulo: 'El saludo',
+    texto: 'Al entrar y al salir del tatami. Respeto por el lugar, por el maestro y por el compañero.',
+  },
+  {
+    ko: '심사',
+    rom: 'simsa',
+    titulo: 'El examen',
+    texto: 'Ante los maestros, se demuestra lo aprendido: técnica, formas y actitud.',
+  },
+  {
+    ko: '증서',
+    rom: 'jeungseo',
+    titulo: 'El certificado',
+    texto: 'Cada grado queda en papel y en la memoria del club. Es la prueba de que volviste.',
+  },
+];
+---
+<section class="section rituals section--ink cut-top" aria-labelledby="rituals-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Lo que pasa en el dojang</p>
+      <h2 id="rituals-title" class="section-title">Los rituales que nos hacen club</h2>
+    </header>
+    <ol class="rituals__list" role="list">
+      {rituales.map((r) => (
+        <li class="ritual reveal">
+          <span class="ritual__ko" lang="ko">{r.ko}</span>
+          <span class="ritual__rom">{r.rom}</span>
+          <h3 class="ritual__title">{r.titulo}</h3>
+          <p>{r.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .rituals__list {
+    display: grid;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 60rem) {
+    .rituals__list {
+      grid-template-columns: 1.15fr 1fr 1.15fr;
+      align-items: start;
+    }
+    .ritual:nth-child(2) {
+      margin-top: var(--space-8);
+    }
+  }
+  .ritual {
+    padding-top: var(--space-4);
+    border-top: 2px solid transparent;
+    border-image: var(--metal-on-dark) 1;
+  }
+  .ritual__ko {
+    display: block;
+    font-size: var(--step-4);
+    font-weight: 700;
+    line-height: 1;
+    color: #ff3b44;
+  }
+  .ritual__rom {
+    display: block;
+    margin-top: var(--space-2);
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--color-stone-light);
+  }
+  .ritual__title {
+    margin-block: var(--space-4) var(--space-3);
+    font-size: var(--step-3);
+  }
+  .ritual p {
+    max-width: 32ch;
+    color: #e6e2dc;
+  }
+</style>

@@ -1,0 +1,99 @@
+# Calidad automática en cada PR y en las ramas main, qa y dev (BUILD_PLAN paso 8; GIT_WORKFLOW.md).
+# 1) Tipos + build  2) Playwright: accesibilidad (axe WCAG 2.2 AA), SEO, enlaces, interacción
+# 3) Lighthouse CI con presupuestos de rendimiento. Los reportes quedan como artefactos privados.
+# 4) Job `visual`: regresión visual en la imagen oficial de Playwright.
+name: Calidad
+
+on:
+  pull_request:
+  push:
+    branches: [main, qa, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  calidad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # Construye y prueba también los prototipos para revisión del club (/historia/). En producción no existen.
+      PROTOTIPOS: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tipos y build
+        run: npm run build
+
+      - name: Instalar Chromium para Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Pruebas (accesibilidad, SEO, enlaces, interacción)
+        run: npm run test:ci
+
+      - name: Lighthouse CI (presupuestos de rendimiento)
+        run: npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.json
+
+      # La historia en revisión lleva noindex: se mide todo menos el SEO. Al publicarse pasa a lighthouserc.json
+      # (una prueba de tests/historia-publicacion.spec.ts lo exige).
+      - name: Lighthouse CI de /historia/ (prototipo)
+        run: |
+          rm -f .lighthouseci/lhr-*.json .lighthouseci/assertion-results.json
+          npx --yes @lhci/cli@0.16.1 autorun --config=lighthouserc.historia.json
+
+      - name: Guardar reportes
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-calidad
+          path: |
+            playwright-report/
+            test-results/
+            .lighthouseci/reportes/
+            .lighthouseci/reportes-historia/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # Regresión visual dentro de la imagen oficial de Playwright: la misma que usa `npm run test:visual`
+  # en local. Así las capturas de referencia y las del CI salen del mismo sistema, fuentes y Chromium.
+  # Para subir la versión de Playwright, cambiar la imagen aquí y en package.json, y regenerar capturas.
+  visual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+      options: --ipc=host
+    env:
+      PW_IMAGEN_OFICIAL: '1'
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build
+        run: npx astro build
+
+      - name: Regresión visual
+        run: npx playwright test tests/visual.spec.ts --trace off
+
+      - name: Guardar diferencias
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: regresion-visual
+          path: test-results/
+          retention-days: 14

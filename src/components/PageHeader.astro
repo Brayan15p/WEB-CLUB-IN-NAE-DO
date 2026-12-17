@@ -1,0 +1,221 @@
+---
+/** Encabezado editorial de página interna: migas, eyebrow, h1, bajada, sello coreano y foto opcionales. */
+import { Picture } from 'astro:assets';
+import { publicable, type Foto } from '../data/fotos';
+interface Crumb {
+  href: string;
+  label: string;
+}
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  /** Palabra coreana del sello, p. ej. 태권도. */
+  ko?: string | undefined;
+  /** Traducción del sello, obligatoria si hay `ko` (CLAUDE.md: coreano siempre traducido). */
+  koMeaning?: string | undefined;
+  crumbs: Crumb[];
+  /** Foto del club; solo se muestra si es publicable (protección de menores). */
+  foto?: Foto | undefined;
+}
+const { eyebrow, title, lede, ko, koMeaning, crumbs, foto } = Astro.props;
+const fotoVisible = foto && publicable(foto) ? foto : undefined;
+---
+<header class="page-header">
+  <div class="container">
+    <nav aria-label="Migas de pan" class="crumbs">
+      <ol role="list">
+        <li><a href="/">Inicio</a></li>
+        {crumbs.map((c, i) => (
+          <li>
+            {i === crumbs.length - 1 ? <span aria-current="page">{c.label}</span> : <a href={c.href}>{c.label}</a>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="page-header__grid">
+      <div>
+        <p class="eyebrow">{eyebrow}</p>
+        <h1 class="page-header__title">{title}</h1>
+        <p class="page-header__lede">{lede}</p>
+      </div>
+      {ko && (
+        <figure class="page-header__seal">
+          <span class="page-header__ko" lang="ko">
+            <span class="visually-hidden">{ko}</span>
+            {[...ko].map((silaba) => <span class="page-header__silaba" aria-hidden="true">{silaba}</span>)}
+          </span>
+          <figcaption>{koMeaning}</figcaption>
+        </figure>
+      )}
+    </div>
+    {fotoVisible && (
+      <figure class="page-header__photo">
+        <Picture
+          src={fotoVisible.src}
+          alt={fotoVisible.alt}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960, 1400]}
+          quality={45}
+          sizes="(max-width: 88rem) calc(100vw - 2rem), 88rem"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption class="placa">{fotoVisible.pie}</figcaption>
+      </figure>
+    )}
+  </div>
+</header>
+
+<style>
+  .page-header {
+    padding-block: var(--space-6) var(--space-9);
+    border-bottom: var(--border);
+  }
+  .crumbs ol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    margin-bottom: var(--space-7);
+    list-style: none;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+  .crumbs li + li::before {
+    content: '/';
+    margin-inline-end: var(--space-2);
+  }
+  .crumbs a,
+  .crumbs [aria-current] {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+  .page-header__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: end;
+  }
+  @media (min-width: 60rem) {
+    .page-header__grid {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .page-header__title {
+    margin-block: var(--space-3) var(--space-5);
+    font-size: var(--step-5-titular);
+    font-weight: 900;
+    line-height: 0.86;
+  }
+  .page-header__lede {
+    max-width: 40ch;
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+  /* Sello de tinta (도장): vertical, con doble filete y sin brillo ni sombra, para que no parezca un botón. */
+  .page-header__seal {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  @media (min-width: 60rem) {
+    .page-header__seal {
+      flex-direction: column;
+      gap: var(--space-3);
+      text-align: center;
+    }
+    .page-header__seal figcaption {
+      max-width: 18rem;
+    }
+  }
+  .page-header__ko {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.12em;
+    padding: 0.35em 0.3em;
+    border: 2px solid var(--color-red);
+    border-radius: 3px;
+    outline: 1px solid var(--color-red);
+    outline-offset: 3px;
+    color: var(--color-red-text);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1;
+  }
+  @media (min-width: 60rem) {
+    .page-header__ko {
+      font-size: var(--step-3);
+    }
+  }
+  /* El sello se estampa al cargar (sello bermellón = firma de autenticidad, CREATIVE_DIRECTION §3.3):
+     baja, golpea y las sílabas se entintan en orden. Solo transform y opacidad; quieto con movimiento reducido. */
+  @media (prefers-reduced-motion: no-preference) {
+    .page-header__ko {
+      animation: sello-golpe 520ms cubic-bezier(0.3, 1.4, 0.5, 1) 120ms both;
+    }
+    .page-header__silaba {
+      animation: sello-tinta 260ms var(--ease-strike) both;
+      animation-delay: 420ms;
+    }
+    .page-header__silaba:nth-child(3) {
+      animation-delay: 500ms;
+    }
+    .page-header__silaba:nth-child(4) {
+      animation-delay: 580ms;
+    }
+  }
+  @keyframes sello-golpe {
+    0% {
+      opacity: 0;
+      transform: scale(1.5) rotate(-8deg);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.94) rotate(1deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes sello-tinta {
+    from {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+  }
+  .page-header__photo {
+    position: relative;
+    margin-top: var(--space-8);
+    overflow: hidden;
+    border-radius: var(--radius-glass);
+    box-shadow: var(--glass-shadow);
+    aspect-ratio: 16 / 9;
+  }
+  @media (min-width: 60rem) {
+    .page-header__photo {
+      aspect-ratio: 21 / 9;
+    }
+  }
+  .page-header__photo :global(picture),
+  .page-header__photo :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .page-header__photo figcaption {
+    position: absolute;
+    left: 0;
+    bottom: var(--space-4);
+    max-width: calc(100% - var(--space-4));
+  }
+  .page-header__seal figcaption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+</style>

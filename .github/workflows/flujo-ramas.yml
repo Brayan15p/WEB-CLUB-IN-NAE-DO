@@ -1,0 +1,29 @@
+# Guardián del flujo de ramas (docs/engineering/GIT_WORKFLOW.md):
+#   main ← solo desde qa o hotfix/*
+#   qa   ← solo desde dev o hotfix/*  (hotfix/* para el back-merge)
+# Complementa las reglas de protección de GitHub; con ellas activas, marcar este check como requerido.
+name: Flujo de ramas
+
+on:
+  pull_request:
+    branches: [main, qa]
+
+permissions: {}
+
+jobs:
+  flujo-ramas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verificar origen del PR
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          echo "PR: $HEAD → $BASE"
+          case "$BASE" in
+            main) [[ "$HEAD" == "qa" || "$HEAD" == hotfix/* ]] && exit 0 ;;
+            qa)   [[ "$HEAD" == "dev" || "$HEAD" == hotfix/* || "$HEAD" == "main" ]] && exit 0 ;;
+          esac
+          echo "::error::Un PR hacia '$BASE' no puede venir de '$HEAD'. Flujo: feat/* → dev → qa → main (hotfix/* → main). Ver docs/engineering/GIT_WORKFLOW.md"
+          exit 1
