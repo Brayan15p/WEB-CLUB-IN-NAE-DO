@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Láminas · The Art of Perseverance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@400;600&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+  /* Lámina de propuesta (fase 1). No es producción: sirve para que el club elija dirección. */
+  :root {
+    --ink: #231f20; --meok: #151213; --red: #e2202a; --red-text: #c21a23; --red-on-meok: #ff4a50;
+    --blue: #294b98; --dobok: #f4f1ea; --hanji: #ede5d3; --stone: #6b6460; --stone-light: #a39c96;
+    --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    --serif: 'Newsreader', Georgia, serif;
+    --text: 'Schibsted Grotesk', system-ui, sans-serif;
+    --ko: 'Song Myung', 'Noto Serif KR', serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--dobok); color: var(--ink); font: 400 1.0625rem/1.55 var(--text); }
+  main { max-width: 76rem; margin: 0 auto; padding: 3rem 1rem 5rem; }
+  h1, h2, h3 { margin: 0; }
+  .kicker { font: 600 .75rem/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+  .titular { font: 900 clamp(2.6rem, 7vw, 5.5rem)/.92 var(--display); text-transform: uppercase; margin-top: .75rem; }
+  .bajada { font: 400 1.25rem/1.45 var(--serif); max-width: 46rem; margin-top: 1.25rem; }
+  .nota { font-size: .875rem; color: var(--stone); max-width: 46rem; }
+  [lang="ko"] { font-family: var(--ko); }
+  section { margin-top: 4.5rem; }
+  section > h2 { font: 900 2.25rem/1 var(--display); text-transform: uppercase; }
+  section > p.intro { max-width: 46rem; }
+
+  /* Tres láminas */
+  .laminas { display: grid; gap: 1.5rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .lamina { display: flex; flex-direction: column; }
+  .pantalla { aspect-ratio: 9 / 16; position: relative; overflow: hidden; border: 1px solid #231f2026; }
+  .ficha { padding: 1rem 0 0; }
+  .ficha h3 { font: 900 1.6rem/1 var(--display); text-transform: uppercase; }
+  .ficha .ko { font-size: 1.1rem; margin-left: .35rem; color: var(--red-text); }
+  .ficha dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .75rem; font-size: .9rem; margin: .75rem 0 0; }
+  .ficha dt { font-weight: 600; }
+  .ficha dd { margin: 0; }
+  .puntaje { font: 900 1.25rem/1 var(--display); margin-top: .75rem; }
+  .recomendada { display: inline-block; margin-top: .5rem; background: var(--red); color: #fff; font: 600 .75rem/1 var(--text); letter-spacing: .1em; text-transform: uppercase; padding: .45rem .6rem .45rem .5rem; clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+
+  /* A · Hanji */
+  .a { background: var(--hanji); padding: 1.5rem 1.25rem; }
+  .a .grabado { margin-top: 1.25rem; aspect-ratio: 4 / 5; border: 1px solid var(--ink); padding: .6rem; background: var(--dobok); }
+  .a .grabado svg { width: 100%; height: 100%; }
+  .a .pie { font: italic 400 .8rem/1.35 var(--serif); margin-top: .5rem; border-left: 2px solid var(--red); padding-left: .5rem; }
+  .a .anio { font: 900 2.4rem/1 var(--display); margin-top: 1rem; }
+  .a .sello { position: absolute; right: 1.1rem; top: 1.2rem; background: var(--red); color: #fff; font: 1rem/1 var(--ko); padding: .35rem .3rem; writing-mode: vertical-rl; }
+
+  /* B · Meok */
+  .b { background: var(--meok); color: var(--dobok); padding: 1.5rem 1.25rem; }
+  .b .anio { font: 900 6.5rem/.85 var(--display); color: var(--dobok); position: relative; z-index: 1; margin-top: 3.5rem; }
+  .b .trazo { position: absolute; inset: 22% -10% auto -10%; width: 120%; }
+  .b p { font: 400 1rem/1.45 var(--serif); color: var(--dobok); position: relative; margin-top: 1rem; }
+  .b .kicker { color: var(--stone-light); }
+  .b .rojo { color: var(--red-on-meok); }
+
+  /* C · Gil */
+  .c { display: grid; grid-template-rows: 1fr 1fr; }
+  .c .arriba { background: var(--hanji); padding: 1.25rem 1.25rem 1rem 3rem; position: relative; }
+  .c .abajo { background: var(--meok); color: var(--dobok); padding: 1.25rem 1.25rem 1rem 3rem; position: relative; }
+  .c .linea { position: absolute; left: 0; top: 0; height: 100%; width: 2.5rem; }
+  .c .trigrama { display: flex; align-items: center; gap: .5rem; font: 600 .75rem/1 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--stone); }
+  .c .abajo .trigrama { color: var(--stone-light); }
+  .c .anio { font: 900 3rem/.9 var(--display); margin-top: .6rem; }
+  .c p { font: 400 .95rem/1.4 var(--serif); margin: .5rem 0 0; }
+  .c .cta { position: absolute; left: 3rem; bottom: 1.1rem; font: 600 .8rem/1 var(--text); text-transform: uppercase; letter-spacing: .08em; color: var(--dobok); border-bottom: 2px solid var(--red-on-meok); padding-bottom: .3rem; }
+
+  /* Storyboard */
+  .story { display: grid; gap: 1rem; margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+  .cuadro { border: 1px solid #231f2026; background: #fff; }
+  .cuadro .mini { aspect-ratio: 3 / 4; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: .75rem .75rem .75rem 1.9rem; }
+  .cuadro .mini.hanji { background: var(--hanji); }
+  .cuadro .mini.meok { background: var(--meok); color: var(--dobok); }
+  .cuadro .mini .grande { font: 900 2.2rem/.9 var(--display); text-transform: uppercase; }
+  .cuadro .mini .ko-grande { font: 2.4rem/1 var(--ko); }
+  .cuadro .mini svg.camino { position: absolute; left: 0; top: 0; width: 1.5rem; height: 100%; }
+  .cuadro .txt { padding: .75rem; font-size: .85rem; line-height: 1.4; }
+  .cuadro .txt b { display: block; font: 900 1.05rem/1.05 var(--display); text-transform: uppercase; margin-bottom: .3rem; }
+  .cuadro .txt .mov { color: var(--stone); display: block; margin-top: .35rem; }
+  .tri { font-family: var(--ko); }
+  .marco { width: 60%; aspect-ratio: 4/5; border: 1px solid currentColor; margin-bottom: auto; margin-top: .5rem; align-self: center; display: grid; place-items: center; font: italic .7rem/1.2 var(--serif); text-align: center; padding: .4rem; }
+
+  .reglas { margin-top: 2rem; display: grid; gap: .5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); font-size: .95rem; }
+  .reglas p { margin: 0; padding-left: .75rem; border-left: 2px solid var(--blue); }
+  @media (prefers-reduced-motion: no-preference) {
+    .dibuja { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: dibujar 2.4s cubic-bezier(.12,.75,.25,1) .3s forwards; }
+    @keyframes dibujar { to { stroke-dashoffset: 0; } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Club IN NAE DO · Propuesta de fase 1 · 2026-12-03</p>
+  <h1 class="titular">The Art of<br>Perseverance</h1>
+  <p class="bajada">Tres direcciones para la historia de <span lang="ko">인내도</span> (camino de la perseverancia) y un storyboard de la recomendada. Son láminas para elegir. <strong>No son diseño final ni están en la web.</strong></p>
+  <p class="nota">Las figuras de archivo y de pintor aparecen como marcos vacíos: aquí no hay ilustración inventada ni generada con IA. Los trazos son código. Los textos son borradores que todavía revisa un maestro.</p>
+
+  <section aria-labelledby="t-dir">
+    <h2 id="t-dir">Tres direcciones</h2>
+    <p class="intro">La misma pantalla en las tres: el capítulo de los <em>kwan</em>, 1944. Cambian el peso del papel y la tinta, el tono y el movimiento.</p>
+    <div class="laminas">
+
+      <article class="lamina">
+        <div class="pantalla a" role="img" aria-label="Lámina A, Hanji: fondo de papel, un grabado enmarcado como en un museo con su ficha, y el año 1944.">
+          <span class="sello" lang="ko">인내도</span>
+          <p class="kicker">Capítulo III · Los kwan</p>
+          <div class="grabado">
+            <svg viewBox="0 0 100 125" aria-hidden="true"><rect x="0" y="0" width="100" height="125" fill="none"/><text x="50" y="62" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="7" fill="#6b6460">grabado de archivo</text><text x="50" y="72" text-anchor="middle" font-family="Newsreader, serif" font-style="italic" font-size="7" fill="#6b6460">(licencia por verificar)</text></svg>
+          </div>
+          <p class="pie">Lámina 07 · Grabado de gwonbeop, <span lang="ko">무예도보통지</span>, 1790.</p>
+          <p class="anio">1944</p>
+        </div>
+        <div class="ficha">
+          <h3>A · Hanji <span class="ko" lang="ko">한지</span></h3>
+          <dl><dt>Idea</dt><dd>El papel que guarda: archivo de museo.</dd><dt>Fuerte en</dt><dd>Confianza de los padres y SEO.</dd><dt>Riesgo</dt><dd>Museo dormido; poca energía.</dd></dl>
+          <p class="puntaje">3,95 / 5</p>
+        </div>
+      </article>
+
+      <article class="lamina">
+        <div class="pantalla b" role="img" aria-label="Lámina B, Meok: fondo de tinta negra, un trazo de pincel blanco cruza la pantalla detrás del año 1944.">
+          <p class="kicker">Capítulo III · Los kwan</p>
+          <svg class="trazo" viewBox="0 0 300 120" aria-hidden="true"><path class="dibuja" d="M8 86 C 70 30, 140 20, 200 48 S 280 92, 296 40" fill="none" stroke="#f4f1ea" stroke-opacity=".18" stroke-width="26" stroke-linecap="round"/></svg>
+          <p class="anio">1944</p>
+          <p>Corea salía de 35 años de ocupación. En Seúl abrieron los primeros <span class="rojo">kwan</span>.</p>
+        </div>
+        <div class="ficha">
+          <h3>B · Meok <span class="ko" lang="ko">먹</span></h3>
+          <dl><dt>Idea</dt><dd>La tinta que se mueve: épica y gesto.</dd><dt>Fuerte en</dt><dd>Jóvenes y competencia.</dd><dt>Riesgo</dt><dd>Cliché de película; depende de un pintor.</dd></dl>
+          <p class="puntaje">3,20 / 5</p>
+        </div>
+      </article>
+
+      <article class="lamina">
+        <div class="pantalla c" role="img" aria-label="Lámina C, Gil: arriba papel y abajo tinta; una línea de tinta baja por el margen izquierdo, se vuelve blanca al pasar a la tinta y termina subrayando Clase de prueba.">
+          <div class="arriba">
+            <svg class="linea" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true"><path class="dibuja" d="M20 0 C 26 80, 14 160, 20 300" fill="none" stroke="#231f20" stroke-width="3" stroke-linecap="round"/></svg>
+            <p class="trigrama"><span class="tri" lang="ko">리</span> ☲ Fuego · Capítulo III</p>
+            <p class="anio">1944</p>
+            <p>Varios coreanos que habían aprendido karate en Japón abrieron escuelas en Seúl.</p>
+          </div>
+          <div class="abajo">
+            <svg class="linea" viewBox="0 0 40 300" preserveAspectRatio="none" aria-hidden="true"><path class="dibuja" d="M20 0 C 14 90, 26 170, 20 250 L 40 268" fill="none" stroke="#f4f1ea" stroke-width="3" stroke-linecap="round"/></svg>
+            <p class="trigrama"><span class="tri" lang="ko">감</span> ☵ Agua · Capítulo VI</p>
+            <p>Más de 80 años después, el camino sigue en Engativá.</p>
+            <span class="cta">Reserva tu clase de prueba</span>
+          </div>
+        </div>
+        <div class="ficha">
+          <h3>C · Gil <span class="ko" lang="ko">길</span></h3>
+          <dl><dt>Idea</dt><dd>Una línea de tinta recorre la historia y termina en tu primera clase.</dd><dt>Fuerte en</dt><dd>Todos los públicos; funciona sin pintor.</dd><dt>Riesgo</dt><dd>Maquetación más fina en móvil.</dd></dl>
+          <p class="puntaje">4,60 / 5</p>
+          <span class="recomendada">Recomendada</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-story">
+    <h2 id="t-story">Storyboard · Dirección C</h2>
+    <p class="intro">Seis capítulos numerados con los trigramas de las formas Taegeuk. La línea del margen avanza con el scroll de quien lee: no se secuestra el scroll.</p>
+    <div class="story">
+      <figure class="cuadro" style="margin:0">
+        <div class="mini hanji"><svg class="camino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 40 C 12 60, 8 80, 10 100" stroke="#231f20" stroke-width="2" fill="none"/></svg><span class="ko-grande" lang="ko">인내도</span><span class="grande" style="font-size:1.3rem;margin-top:.4rem">La perseverancia es un camino.</span></div>
+        <figcaption class="txt"><b><span class="tri" lang="ko">건</span> I · El nombre</b>인내 = perseverancia; 도 = camino. La caligrafía se pinta y se estampa el sello.<span class="mov">Trazo con scroll · sello 220 ms</span></figcaption>
+      </figure>
+      <figure class="cuadro" style="margin:0">
+        <div class="mini hanji"><svg class="camino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0 C 12 50, 8 70, 10 100" stroke="#231f20" stroke-width="2" fill="none"/></svg><div class="marco">Kim Hong-do,<br><i>Ssireum</i><br>(archivo)</div><span class="grande" style="font-size:1.3rem">Antes del nombre</span></div>
+        <figcaption class="txt"><b><span class="tri" lang="ko">태</span> II · Antes del nombre</b>Ssireum, el manual de 1790, el taekkyeon y el mapa de la península.<span class="mov">Revelado de pincel 480 ms</span></figcaption>
+      </figure>
+      <figure class="cuadro" style="margin:0">
+        <div class="mini meok"><svg class="camino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0 C 8 50, 12 70, 10 100" stroke="#f4f1ea" stroke-width="2" fill="none"/></svg><span class="grande" style="font-size:3rem">1944</span><span style="font:italic .8rem/1.3 var(--serif)">Los kwan · base de karate</span></div>
+        <figcaption class="txt"><b><span class="tri" lang="ko">리</span> III · Los kwan</b>El papel se vuelve tinta. Incluye la etiqueta "En discusión" y el linaje Chang Moo Kwan (si el club lo aprueba).<span class="mov">Paso de hanji a meok</span></figcaption>
+      </figure>
+      <figure class="cuadro" style="margin:0">
+        <div class="mini meok"><svg class="camino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0 C 12 50, 8 70, 10 100" stroke="#f4f1ea" stroke-width="2" fill="none"/></svg><span class="ko-grande" lang="ko">태권도</span><span style="font:600 .75rem/1.6 var(--text)">1955 · 1972 · 1973 · 2000</span></div>
+        <figcaption class="txt"><b><span class="tri" lang="ko">진</span> IV · Un nombre, una casa</b>El nombre, el Kukkiwon (30-nov-1972), la Federación Mundial y los Juegos Olímpicos.<span class="mov">Un sello por fecha</span></figcaption>
+      </figure>
+      <figure class="cuadro" style="margin:0">
+        <div class="mini meok"><svg class="camino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0 C 8 50, 12 70, 10 100" stroke="#f4f1ea" stroke-width="2" fill="none"/></svg><span class="ko-grande" lang="ko">합기도</span><span style="font:600 .75rem/1.6 var(--text)">Daegu, 1948</span></div>
+        <figcaption class="txt"><b><span class="tri" lang="ko">손</span> V · El mundo y el Hapkido</b>Del dojang al estadio, y la otra mitad del club, con su origen discutido contado con honestidad.<span class="mov">Revelado de foto del club</span></figcaption>
+      </figure>
+      <figure class="cuadro" style="margin:0">
+        <div class="mini meok"><svg class="camino" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0 C 12 50, 8 80, 10 92 L 20 96" stroke="#ff4a50" stroke-width="2" fill="none"/></svg><span style="font:600 .75rem/1.6 var(--text)">1951 · 1962 · 196x · 2017</span><span class="grande" style="font-size:1.3rem;border-bottom:2px solid var(--red-on-meok);align-self:flex-start">Clase de prueba</span></div>
+        <figcaption class="txt"><b><span class="tri" lang="ko">감</span> VI · Bogotá, y tú</b>El archivo se vuelve la foto del dojang. Corea y Colombia sin "ruta inventada". La línea termina en el botón.<span class="mov">Trazo final 600 ms</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-reglas">
+    <h2 id="t-reglas">Reglas que no cambian</h2>
+    <div class="reglas">
+      <p>El logo oficial no se redibuja, no se pinta en tinta y no va sobre uniformes en fotos.</p>
+      <p>Cero ilustraciones de IA. Las figuras vienen de archivo de dominio público o de un pintor humano.</p>
+      <p>Cada fecha lleva fuente. Lo discutido se dice discutido.</p>
+      <p>LCP ≤ 2,0 s · INP ≤ 150 ms · CLS ≤ 0,05 · con movimiento reducido, todo aparece ya pintado.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

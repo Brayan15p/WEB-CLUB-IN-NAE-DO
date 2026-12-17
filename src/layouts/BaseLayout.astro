@@ -1,0 +1,159 @@
+---
+// Fuentes autoalojadas (OFL-1.1), recortadas a los pesos y caracteres que se usan (src/styles/fuentes.css).
+import '../styles/fuentes.css';
+import '../styles/global.css';
+// Precarga de las fuentes de primer pintado: evita el salto de diseño (CLS) del titular gigante.
+import fuenteDisplay from '../assets/fonts/big-shoulders-display.woff2?url';
+import fuenteTexto from '../assets/fonts/schibsted-grotesk.woff2?url';
+import fuenteSerifCursiva from '../assets/fonts/newsreader-400-italic.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { club } from '../data/club';
+import logo from '../assets/brand/in-nae-do-logo.png';
+import { getImage } from 'astro:assets';
+import { fotos, primeraPublicable, publicable, type Foto } from '../data/fotos';
+import { origenPublico } from '../lib/origen';
+
+interface Props {
+  title: string;
+  description: string;
+  /** JSON-LD adicional específico de la página. */
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Foto para la vista previa al compartir el enlace (WhatsApp, redes). Por defecto, la de la portada. */
+  ogFoto?: Foto | undefined;
+  /** Sin encabezado ni pie: para la prueba de árbol, donde ver el menú real daría la respuesta. */
+  sinMenu?: boolean;
+}
+
+const { title, description, jsonLd = [], noindex = false, ogFoto, sinMenu = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title.includes(club.nombre) ? title : `${title} | ${club.nombre}`;
+
+const logoImg = await getImage({ src: logo, width: 1000, format: 'png' });
+
+// Imagen al compartir (Open Graph): foto real del club recortada a 1200×630, el formato que piden
+// WhatsApp, Facebook y LinkedIn. Respeta el registro de fotos (consentimiento de menores).
+// Sin foto publicable, se usa el logo.
+const fotoOg = ogFoto && publicable(ogFoto) ? ogFoto : primeraPublicable(fotos.certificados, fotos.grupoDojang);
+const og = fotoOg
+  ? {
+      img: await getImage({ src: fotoOg.src, width: 1200, height: 630, fit: 'cover', position: 'attention', format: 'jpg', quality: 78 }),
+      alt: fotoOg.alt,
+      ancho: 1200,
+      alto: 630,
+    }
+  : { img: logoImg, alt: 'Logo de IN NAE DO, Camino de la perseverancia', ancho: 1000, alto: Math.round((1000 * logo.height) / logo.width) };
+const origen = origenPublico(Astro.site!);
+const ogUrl = new URL(og.img.src, origen);
+const ogPagina = new URL(Astro.url.pathname, origen);
+
+// Entidad del club (SEO_GEO_AEO_STRATEGY §6). Solo datos visibles en el sitio.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsClub',
+  '@id': `${club.url}/#club`,
+  name: club.nombre,
+  alternateName: [club.nombreLegal, club.nombreCoreano, 'Innaedo', 'Club Innaedo'],
+  slogan: club.firma,
+  description: `${club.descriptor} en ${club.ciudad}. ${club.firma}.`,
+  url: club.url,
+  logo: new URL(logoImg.src, Astro.site).href,
+  email: club.contacto.email,
+  telephone: club.contacto.telefonoE164,
+  geo: { '@type': 'GeoCoordinates', latitude: club.contacto.geo.lat, longitude: club.contacto.geo.lng },
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${club.contacto.geo.lat},${club.contacto.geo.lng}`,
+  taxID: club.nit.valor,
+  sport: ['Taekwondo', 'Hapkido'],
+  sameAs: [club.contacto.instagram, club.contacto.facebook],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: club.contacto.direccion,
+    addressLocality: club.ciudad,
+    addressRegion: 'Bogotá, D.C.',
+    postalCode: club.contacto.codigoPostal,
+    addressCountry: club.pais,
+  },
+};
+const schemas = [organization, ...jsonLd];
+
+// Medición sin cookies (LAUNCH.md §4). Solo se carga si el panel de Vercel la activó y se configuró
+// la ruta de su script; sin esas variables no se agrega nada (ni en local ni en CI).
+const rutaScript = (v: string | undefined) => (v && /^\/[\w-]+\/script\.js$/.test(v) ? v : undefined);
+const analiticaSrc = rutaScript(import.meta.env.PUBLIC_ANALITICA_SRC);
+const velocidadSrc = rutaScript(import.meta.env.PUBLIC_VELOCIDAD_SRC);
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="preload" href={fuenteDisplay} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuenteTexto} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fuenteSerifCursiva} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#231F20" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={club.nombre} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={ogPagina.href} />
+    <meta property="og:image" content={ogUrl.href} />
+    <meta property="og:image:width" content={String(og.ancho)} />
+    <meta property="og:image:height" content={String(og.alto)} />
+    <meta property="og:image:alt" content={og.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {!sinMenu && <Header />}
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    {!sinMenu && <Footer />}
+    {analiticaSrc && (
+      <>
+        <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+        <script is:inline defer src={analiticaSrc}></script>
+      </>
+    )}
+    {velocidadSrc && (
+      <>
+        <script is:inline>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+        <script is:inline defer src={velocidadSrc}></script>
+      </>
+    )}
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: var(--space-4);
+    z-index: 100;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-ink);
+    color: var(--color-dobok);
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: var(--space-4);
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

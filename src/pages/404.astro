@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Página no encontrada"
+  description="Esta página no existe. Vuelve al inicio de IN NAE DO."
+  noindex
+>
+  <section class="section">
+    <div class="container notfound">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="notfound__title">Este camino no lleva a ninguna parte</h1>
+      <p class="notfound__text">Perseverar también es saber regresar.</p>
+      <a class="btn btn--primary" href="/">Volver al inicio</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    min-height: 50vh;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+  .notfound__title {
+    max-width: 14ch;
+    font-size: var(--step-4);
+  }
+  .notfound__text {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    font-style: italic;
+  }
+</style>

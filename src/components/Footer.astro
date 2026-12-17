@@ -1,0 +1,174 @@
+---
+import Logo from './Logo.astro';
+import { historiaPublicada } from '../lib/historia';
+import { club, enlaceMapa } from '../data/club';
+
+const { contacto } = club;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer section--ink">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <div class="site-footer__logo">
+        <Logo height={120} loading="lazy" />
+      </div>
+      <p class="site-footer__sign">
+        <span lang="ko">인내도</span> · {club.firma}
+      </p>
+    </div>
+
+    <div class="site-footer__contacto">
+      <h2 class="site-footer__h">Visítanos</h2>
+      <address>
+        <a class="tap" href={enlaceMapa}>
+          <span>
+            {contacto.direccion}<br />
+            {contacto.localidad && <>{contacto.localidad} · </>}{club.ciudad}, Colombia
+          </span>
+        </a>
+        <a class="tap" href={`tel:${contacto.telefonoE164}`}>{contacto.telefono}</a>
+      </address>
+    </div>
+
+    <div class="site-footer__contacto">
+      <h2 class="site-footer__h">Escríbenos</h2>
+      <ul role="list" class="site-footer__list">
+        <li><a href={`mailto:${contacto.email}`}>{contacto.email}</a></li>
+        {contacto.whatsapp && <li><a href={`https://wa.me/${contacto.whatsapp}`}>WhatsApp</a></li>}
+        <li><a href={contacto.instagram} rel="me">Instagram</a></li>
+        <li><a href={contacto.facebook} rel="me">Facebook</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="site-footer__h">Entrenar</h2>
+      <ul role="list" class="site-footer__list">
+        <li><a href="/taekwondo/">Taekwondo</a></li>
+        <li><a href="/hapkido/">Hapkido</a></li>
+        <li><a href="/defensa-personal/">Defensa personal</a></li>
+        <li><a href="/estructura-vital/">Estructura Vital</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="site-footer__h">Empieza</h2>
+      <ul role="list" class="site-footer__list">
+        <li><a href="/clase-de-prueba/">Clase de prueba</a></li>
+        <li><a href="/horarios-y-precios/">Horarios y precios</a></li>
+        <li><a href="/sede/">Cómo llegar</a></li>
+        <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+        <li><a href="/glosario/">Glosario del dojang</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="site-footer__h">El club</h2>
+      <ul role="list" class="site-footer__list">
+        <li><a href="/el-club/">Filosofía e historia</a></li>
+        {historiaPublicada && <li><a href="/historia/">Historia del Taekwondo y el Hapkido</a></li>}
+        <li><a href="/maestros/">Maestros</a></li>
+        <li><a href="/do-jang/">DO JANG, la revista</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer__legal">
+    <p>© {year} {club.nombreLegal} · <span class="nowrap">NIT {club.nit.valor}</span></p>
+    <p class="site-footer__links">
+      <a href="/tratamiento-de-datos/">Tratamiento de datos</a>
+      <a href="/privacidad/">Aviso de privacidad</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-9) var(--space-6);
+    font-size: var(--step--1);
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-7) var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+  /*
+   * Celular: con una sola columna el pie medía casi dos pantallas. Ahí va en dos columnas: los datos de contacto
+   * a lo ancho (la dirección y el correo no caben en media columna) y los enlaces del sitio en pares.
+   */
+  @media (max-width: 47.99rem) {
+    .site-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .site-footer__contacto {
+      grid-column: 1 / -1;
+    }
+    .site-footer__contacto .site-footer__list {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-5);
+    }
+  }
+  .site-footer__brand {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid #f4f1ea26;
+  }
+  /* El logo tiene tinta oscura: va sobre una placa clara para conservar sus colores exactos. */
+  .site-footer__logo {
+    background: var(--color-dobok);
+    padding: var(--space-4) var(--space-5);
+  }
+  .site-footer__logo :global(img) {
+    height: 120px;
+    width: auto;
+  }
+  .site-footer__sign {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .site-footer__h {
+    margin-bottom: var(--space-3);
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--color-stone-light);
+  }
+  address {
+    display: grid;
+    justify-items: start;
+    font-style: normal;
+  }
+  .site-footer__list {
+    padding: 0;
+    list-style: none;
+  }
+  .site-footer__list a,
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid #f4f1ea26;
+  }
+</style>

@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { breadcrumbJsonLd } from '../../lib/seo';
+import { piezas, piezasPublicadas, minutosLectura, formatoFecha } from '../../lib/dojang';
+
+const crumbs = [{ href: '/do-jang/', label: 'DO JANG' }];
+const lista = await piezas();
+const publicadas = await piezasPublicadas();
+// Sin piezas publicadas, la portada de la revista no se indexa (contenido pobre).
+const noindex = publicadas.length === 0;
+---
+<BaseLayout
+  title="DO JANG: la revista de IN NAE DO"
+  description="DO JANG, la revista del Club IN NAE DO: filosofía, técnica, ciencia honesta y comunidad del Taekwondo y el Hapkido, escrita y revisada por nuestros maestros."
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+  noindex={noindex}
+>
+  <PageHeader
+    eyebrow="La revista del club"
+    title="DO JANG"
+    lede="Lo que se aprende en el tatami, contado por escrito: filosofía, técnica, ciencia honesta y comunidad."
+    ko="도장"
+    koMeaning="dojang: el lugar donde se practica el camino"
+    crumbs={crumbs}
+  />
+
+  <section class="section">
+    <div class="container">
+      {lista.length === 0 ? (
+        <p class="empty">Las primeras piezas están en revisión con los maestros. Muy pronto, aquí.</p>
+      ) : (
+        <ol class="issues" role="list">
+          {lista.map((p, i) => (
+            <li class:list={['issue', 'reveal', { 'issue--lead': i === 0 }]}>
+              <p class="issue__meta">
+                <span class="issue__cat">{p.data.categoria}</span>
+                <span> · <time datetime={p.data.fecha.toISOString()}>{formatoFecha.format(p.data.fecha)}</time></span>
+                <span> · {minutosLectura(p.body ?? '')} min</span>
+                {p.data.borrador && <span class="issue__draft">Borrador</span>}
+              </p>
+              <h2 class="issue__title"><a href={`/do-jang/${p.id}/`}>{p.data.titulo}</a></h2>
+              <p class="issue__lede">{p.data.bajada}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p class="policy"><a href="/do-jang/politica-editorial/">Política editorial</a> · <a href="/do-jang/rss.xml">RSS</a></p>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .issues {
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--fg);
+  }
+  .issue {
+    padding-block: var(--space-6);
+    border-bottom: var(--border);
+  }
+  .issue__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+  .issue__cat {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+  .issue__draft {
+    margin-inline-start: var(--space-2);
+    padding: 0.1em 0.6em;
+    border: 1px dashed currentColor;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .issue__title {
+    margin-block: var(--space-3);
+    font-size: var(--step-3);
+  }
+  .issue--lead .issue__title {
+    font-size: var(--step-4);
+  }
+  .issue__title a {
+    text-decoration: none;
+  }
+  .issue__title a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 3px;
+  }
+  .issue__lede {
+    max-width: 60ch;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+  .empty {
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+  }
+  .policy {
+    margin-top: var(--space-6);
+    font-size: var(--step--1);
+  }
+</style>

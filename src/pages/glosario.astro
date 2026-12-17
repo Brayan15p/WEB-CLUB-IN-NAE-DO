@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { glosario, REVISADO_POR_MAESTRO } from '../data/glosario';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { club } from '../data/club';
+
+/**
+ * Glosario del dojang: las palabras coreanas que se oyen en clase, con su escritura, cómo se lee y qué
+ * significan. Diccionario editorial (una lista de definiciones, no tarjetas): el Hangul grande como sello
+ * a la izquierda y la explicación a la derecha.
+ */
+const crumbs = [{ href: '/glosario/', label: 'Glosario' }];
+const urlPagina = new URL('/glosario/', club.url).href;
+const total = glosario.reduce((n, g) => n + g.terminos.length, 0);
+
+// DefinedTermSet: describe exactamente las definiciones visibles (schema = contenido).
+const glosarioSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  '@id': `${urlPagina}#glosario`,
+  name: `Glosario del dojang de ${club.nombre}`,
+  inLanguage: 'es-CO',
+  hasDefinedTerm: glosario.flatMap((g) =>
+    g.terminos.map((t) => ({
+      '@type': 'DefinedTerm',
+      '@id': `${urlPagina}#${t.id}`,
+      name: t.rom,
+      alternateName: [t.ko, t.es, ...(t.variante ? [t.variante] : [])],
+      description: t.definicion,
+      inDefinedTermSet: `${urlPagina}#glosario`,
+    })),
+  ),
+};
+---
+<BaseLayout
+  title="Glosario de Taekwondo y Hapkido: palabras coreanas del dojang"
+  description={`Qué significan dojang, dobok, poomsae, kyorugi, dan, poom, kihap y otras ${total} palabras coreanas que se oyen en una clase de Taekwondo y Hapkido. Con Hangul y pronunciación.`}
+  jsonLd={[breadcrumbJsonLd(crumbs), glosarioSchema]}
+>
+  <PageHeader
+    eyebrow="Aprende"
+    title="Glosario del dojang"
+    lede="Las palabras coreanas que vas a oír en clase: cómo se escriben, cómo se leen y qué significan."
+    ko="말"
+    koMeaning="palabra"
+    crumbs={crumbs}
+  />
+
+  <section class="section glosario" aria-label="Términos">
+    <div class="container glosario__grid">
+      <nav class="glosario__indice" aria-label="Secciones del glosario">
+        <ol role="list">
+          {glosario.map((g, i) => (
+            <li>
+              <a href={`#${g.id}`}>
+                <span class="glosario__n">{String(i + 1).padStart(2, '0')}</span>
+                {g.titulo}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div class="glosario__cuerpo">
+        {!REVISADO_POR_MAESTRO && (
+          <p class="note glosario__nota">
+            Definiciones de uso general en el Taekwondo y el Hapkido. Nuestros maestros las están revisando
+            para que reflejen cómo se usan en IN NAE DO.
+          </p>
+        )}
+        {glosario.map((g, i) => (
+          <section class="glosario__grupo" id={g.id} aria-labelledby={`${g.id}-titulo`}>
+            <h2 class="glosario__titulo" id={`${g.id}-titulo`}>
+              <span class="glosario__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {g.titulo}
+            </h2>
+            <dl class="glosario__lista">
+              {g.terminos.map((t) => (
+                <div class="termino" id={t.id}>
+                  <dt>
+                    <span class="termino__ko" lang="ko">{t.ko}</span>
+                    <span class="termino__rom">
+                      <i>{t.rom}</i>
+                      {t.variante && <span class="termino__var"> · también <i>{t.variante}</i></span>}
+                    </span>
+                    <span class="termino__es">{t.es}</span>
+                  </dt>
+                  <dd>
+                    <p>{t.definicion}</p>
+                    {t.enlace && (
+                      <a class="arrow termino__enlace" href={t.enlace.href}>{t.enlace.texto}</a>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCTA
+    title="La mejor forma de aprenderlas es en clase"
+    text="Ven a una clase de prueba: en una hora ya vas a reconocer varias."
+    mensaje="Hola, vi el glosario y quiero agendar una clase de prueba en IN NAE DO."
+  />
+</BaseLayout>
+
+<style>
+  .glosario__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .glosario__indice ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0 var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .glosario__indice a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    color: var(--fg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .glosario__indice a:hover {
+    color: var(--accent-text);
+  }
+  .glosario__n {
+    color: var(--accent-text);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  .glosario__nota {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-7);
+  }
+  .glosario__grupo + .glosario__grupo {
+    margin-top: var(--space-9);
+  }
+  .glosario__grupo {
+    scroll-margin-top: calc(var(--header-h) + var(--space-5));
+  }
+  .glosario__titulo {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    margin: 0 0 var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 2px solid var(--fg);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 900;
+    line-height: var(--leading-tight);
+    text-transform: uppercase;
+  }
+  .glosario__titulo .glosario__n {
+    font-size: var(--step-1);
+  }
+  .glosario__lista {
+    margin: 0;
+  }
+  .termino {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5) 0;
+    border-bottom: var(--border);
+    scroll-margin-top: calc(var(--header-h) + var(--space-5));
+  }
+  .termino:target {
+    background: linear-gradient(90deg, rgb(226 32 42 / 0.08), transparent 70%);
+  }
+  .termino dt {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    grid-template-areas: 'ko es' 'ko rom';
+    column-gap: var(--space-5);
+    align-items: end;
+  }
+  .termino__ko {
+    grid-area: ko;
+    align-self: center;
+    color: var(--accent-text);
+    font-family: var(--font-korean);
+    font-size: var(--step-2);
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .termino__es {
+    grid-area: es;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+  }
+  .termino__rom {
+    grid-area: rom;
+    color: var(--fg-muted);
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+  }
+  .termino dd {
+    margin: 0;
+    max-width: var(--measure);
+  }
+  .termino dd p {
+    margin: 0;
+  }
+  .termino__enlace {
+    display: inline-flex;
+    margin-top: var(--space-3);
+    min-height: var(--tap-min);
+    align-items: center;
+  }
+
+  @media (min-width: 60rem) {
+    .glosario__grid {
+      grid-template-columns: 15rem 1fr;
+      align-items: start;
+    }
+    .glosario__indice {
+      position: sticky;
+      top: calc(var(--header-h) + var(--space-6));
+    }
+    .glosario__indice ol {
+      grid-template-columns: 1fr;
+    }
+    .termino {
+      grid-template-columns: minmax(0, 30rem) 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+  }
+</style>

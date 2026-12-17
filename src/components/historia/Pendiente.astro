@@ -1,0 +1,43 @@
+---
+/**
+ * Marca roja de algo que el club debe confirmar. Sale de la lista única de src/lib/historia.ts: si el
+ * pendiente se resolvió, o si la página ya está publicada, no se muestra nada.
+ */
+import { pendiente } from '../../lib/historia';
+interface Props {
+  id: string;
+  /** Texto corto en lugar del texto completo (para marcas en línea). */
+  etiqueta?: string;
+  /** En línea, dentro de un párrafo. */
+  linea?: boolean;
+  class?: string;
+}
+const { id, etiqueta, linea = false, class: clase } = Astro.props;
+const p = pendiente(id);
+const Etiqueta = linea ? 'span' : 'p';
+---
+{p && (
+  <Etiqueta class:list={['pendiente', { 'pendiente--linea': linea }, clase]} data-pendiente={p.id} data-bloquea={p.bloquea}>
+    {!linea && <strong>{p.bloquea ? 'Pendiente para publicar: ' : 'Pendiente: '}</strong>}
+    {etiqueta ?? p.texto}
+  </Etiqueta>
+)}
+
+<style>
+  .pendiente {
+    margin: var(--space-4) 0 0;
+    max-width: 60ch;
+    padding: var(--space-2) var(--space-3);
+    border: 1px dashed currentColor;
+    color: var(--pendiente-color, var(--color-red-text));
+    font-size: var(--step--1);
+  }
+  .pendiente strong {
+    font-weight: 700;
+  }
+  .pendiente--linea {
+    display: inline-block;
+    margin: 0 0 0 0.5em;
+    padding: 0 0.4em;
+  }
+</style>

@@ -1,0 +1,91 @@
+---
+/**
+ * Tinta y sol rojo (DESIGN_SYSTEM §15): 인내도 escrito a pincel, en vertical como un rollo colgante,
+ * sobre un sol rojo de bordes de tinta. Es el "momento samurái" de la marca, hecho con lo que ya está
+ * en el logo (trazo de pincel y rojo taegeuk) y en coreano, no con ilustraciones ajenas.
+ *
+ * Caligrafía: trazos de Nanum Brush Script (NHN / Sandoll, SIL Open Font License 1.1), convertidos a
+ * trazados SVG solo para las tres sílabas: no se descarga ninguna fuente.
+ * Es decorativa (aria-hidden): el significado de 인내도 está en el texto de la sección.
+ * Al bajar, el sol sube y la tinta se pinta de arriba abajo. Sin soporte o con movimiento reducido, se ve quieta.
+ */
+interface Props {
+  /** Color de la tinta: oscura sobre papel o clara sobre fondo de tinta. */
+  tono?: 'papel' | 'tinta';
+}
+const { tono = 'papel' } = Astro.props;
+---
+<div class:list={['tinta', `tinta--${tono}`]} aria-hidden="true">
+  <svg class="tinta__sol" viewBox="0 0 720 2003" focusable="false">
+    <defs>
+      <filter id="tinta-borde" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" />
+        <feDisplacementMap in="SourceGraphic" scale="36" />
+      </filter>
+    </defs>
+    <circle cx="440" cy="560" r="300" fill="#E2202A" filter="url(#tinta-borde)" />
+  </svg>
+  <svg class="tinta__trazo" viewBox="0 0 720 2003" focusable="false">
+    <g fill="currentColor">
+      <path transform="translate(54 644) scale(1 -1)" d="M145 339Q155 337 162 333Q168 331 169.5 326.0Q171 321 174 319Q183 311 185.0 304.0Q187 297 191 288Q210 253 211.0 212.0Q212 171 191 129Q161 72 127 47Q119 42 115.5 39.0Q112 36 104 33Q99 31 89.5 27.5Q80 24 75 26Q71 28 67.0 31.0Q63 34 58 39Q53 44 52.0 51.0Q51 58 49 63Q37 84 36 106Q32 151 39.5 199.0Q47 247 60 289Q66 308 75.5 323.0Q85 338 91 352Q97 365 113 369Q118 371 119.0 371.5Q120 372 125 370Q126 369 132 369H139Q141 369 147.0 369.5Q153 370 153 368Q151 360 148.5 353.0Q146 346 144 339ZM479 603V464Q479 416 477.5 363.5Q476 311 473.0 257.5Q470 204 465.0 151.5Q460 99 453 51Q452 45 447.5 42.0Q443 39 440 39L424 71Q423 79 417.5 86.0Q412 93 411 102Q406 156 408.0 214.5Q410 273 416.0 331.0Q422 389 429.5 443.5Q437 498 444 544Q446 554 446.5 557.0Q447 560 449 568Q450 572 453.0 577.0Q456 582 464 594Q468 595 472.5 600.0Q477 605 479 603ZM576 -14Q578 -15 575.0 -18.5Q572 -22 571 -24Q569 -29 564.0 -31.0Q559 -33 554 -38Q538 -56 534.5 -62.0Q531 -68 524 -72Q503 -86 476.5 -102.0Q450 -118 420.5 -133.0Q391 -148 359.0 -161.5Q327 -175 296 -184Q288 -185 283.0 -183.0Q278 -181 272 -178Q254 -167 242 -149Q239 -144 238.5 -138.5Q238 -133 238 -129Q238 -126 237.0 -118.5Q236 -111 236 -108Q239 -60 248.5 -12.0Q258 36 275 81Q278 81 280.5 76.5Q283 72 285 67Q287 63 289.0 58.0Q291 53 293 50Q297 44 300.0 40.5Q303 37 302 32L297 -27Q296 -43 295.0 -63.0Q294 -83 293 -107Q356 -91 421.0 -70.5Q486 -50 544 -27ZM99 115Q98 110 102.0 110.0Q106 110 111 115Q126 130 139.0 147.5Q152 165 160.5 184.0Q169 203 171.5 223.0Q174 243 169 262Q168 265 167.0 268.0Q166 271 165 273Q153 299 137 315Q120 253 110.5 206.5Q101 160 99 115Z"/>
+      <path transform="translate(45 1330) scale(1 -1)" d="M550 385Q550 390 562 399Q565 401 568.5 401.5Q572 402 576 403Q588 406 588 404Q589 363 589.0 326.5Q589 290 587.5 254.5Q586 219 583.5 184.0Q581 149 577 110Q575 96 574.0 83.0Q573 70 569 58Q560 72 556.0 88.0Q552 104 550 121Q549 128 547.0 134.0Q545 140 545 148Q543 197 545 265Q525 248 507 240Q472 222 436.0 204.5Q400 187 363 170Q360 116 356.0 76.5Q352 37 349 21Q348 20 348 17Q347 15 347.0 13.5Q347 12 345 12Q338 11 328 21Q326 26 321.0 30.5Q316 35 314 41Q303 83 300.5 130.0Q298 177 302.0 226.0Q306 275 315.5 325.0Q325 375 339 423Q340 425 342.0 429.0Q344 433 346 432Q348 432 350.5 428.5Q353 425 356 422Q359 418 362.0 412.5Q365 407 368 404Q369 358 368.5 312.5Q368 267 366 222Q411 244 455.5 263.0Q500 282 545 296Q546 319 547.0 341.5Q548 364 550 385ZM90 294Q92 227 94.5 164.0Q97 101 105 44Q120 52 140.0 66.0Q160 80 182.0 97.0Q204 114 225.5 132.5Q247 151 265 168Q267 169 269.0 171.5Q271 174 273 174Q276 174 276.0 169.0Q276 164 277 162L273 150Q275 145 272.0 140.0Q269 135 266 130Q239 85 202.5 42.0Q166 -1 115 -39Q109 -44 103 -45Q98 -46 95.5 -42.5Q93 -39 88 -34Q84 -31 80.5 -28.0Q77 -25 74 -18Q70 -10 65.5 -4.0Q61 2 59 9Q39 66 41.0 128.5Q43 191 52 251Q54 259 58.5 266.0Q63 273 67 281Q72 292 75.5 301.0Q79 310 81 310Q84 310 86 304Q88 302 89.0 300.5Q90 299 90 294Z"/>
+      <path transform="translate(119 1880) scale(1 -1)" d="M137 186Q120 179 105.5 174.0Q91 169 79 171Q68 175 64.5 184.5Q61 194 57 206Q55 214 50.5 221.0Q46 228 47 236Q49 278 57.0 312.5Q65 347 72 376Q60 375 49.0 374.5Q38 374 29 374Q25 374 24.5 377.5Q24 381 25.0 386.0Q26 391 27.5 396.0Q29 401 29 404Q29 407 32.5 410.0Q36 413 40 417Q42 420 44.0 423.0Q46 426 50 427Q66 431 90.0 433.0Q114 435 140.5 434.5Q167 434 194.0 432.0Q221 430 244 426Q248 425 254.5 423.0Q261 421 267.5 418.5Q274 416 279.0 413.5Q284 411 284 410Q281 405 276.0 402.5Q271 400 267 397Q257 390 239.0 385.0Q221 380 217 378Q167 379 121 378Q116 346 112.5 316.5Q109 287 106 255Q155 263 198.0 268.0Q241 273 289 276Q291 276 296.5 275.0Q302 274 307 273Q316 273 317 272Q315 265 307.5 257.5Q300 250 292 246Q281 242 270 231Q266 203 256.0 173.0Q246 143 233.0 114.0Q220 85 206.0 59.5Q192 34 179 15Q219 25 253.5 33.5Q288 42 319.5 48.5Q351 55 381.5 59.5Q412 64 444 67Q457 67 457 61Q457 57 448.5 50.0Q440 43 437 38Q432 30 427.5 24.0Q423 18 403 10Q326 -8 250.5 -33.5Q175 -59 85 -84Q81 -84 75.0 -81.5Q69 -79 69 -69Q69 -63 73.0 -52.0Q77 -41 79 -34Q81 -27 82.0 -22.5Q83 -18 85 -17Q96 -12 104.0 -8.0Q112 -4 120 0Q135 7 147.5 23.0Q160 39 168 56Q177 74 187.0 96.5Q197 119 207.5 142.5Q218 166 229.0 189.0Q240 212 251 231Q222 220 194.5 209.5Q167 199 137 186Z"/>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .tinta {
+    position: relative;
+    aspect-ratio: 720 / 2003;
+    height: var(--tinta-alto, 30rem);
+    view-timeline: --tinta block;
+  }
+  .tinta--papel {
+    color: var(--color-ink);
+  }
+  .tinta--tinta {
+    color: var(--color-dobok);
+  }
+  .tinta svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tinta__sol {
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: tinta-sol;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --tinta;
+        animation-range: entry 0% cover 40%;
+      }
+      .tinta__trazo {
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: tinta-pincel;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --tinta;
+        animation-range: entry 25% cover 55%;
+      }
+    }
+  }
+  @keyframes tinta-sol {
+    from {
+      opacity: 0;
+      transform: translateY(18%);
+    }
+  }
+  @keyframes tinta-pincel {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+</style>

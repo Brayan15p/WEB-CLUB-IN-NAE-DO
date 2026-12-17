@@ -1,0 +1,34 @@
+{
+  "prefetch": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/clase-de-prueba/recibido/" } },
+          { "not": { "href_matches": "/clase-de-prueba/no-enviado/" } },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/_vercel/*" } },
+          { "not": { "href_matches": "/*.(xml|txt|json)" } },
+          { "not": { "selector_matches": "[rel~=nofollow], [download]" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ],
+  "prerender": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/clase-de-prueba/recibido/" } },
+          { "not": { "href_matches": "/clase-de-prueba/no-enviado/" } },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/_vercel/*" } },
+          { "not": { "href_matches": "/*.(xml|txt|json)" } },
+          { "not": { "selector_matches": "[rel~=nofollow], [download]" } }
+        ]
+      },
+      "eagerness": "conservative"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { enlaceContacto } from '../data/club';
+import { breadcrumbJsonLd } from '../lib/seo';
+
+/*
+ * TODO(club): horarios, edades y precios por grupo. Mientras falten, la página existe para la navegación
+ * pero NO se indexa (noindex): una página sin datos sería contenido pobre para buscadores.
+ */
+type Fila = { grupo: string; edades: string | null; dias: string | null; hora: string | null };
+const horarios: Fila[] = [
+  { grupo: 'Taekwondo · Niños', edades: null, dias: null, hora: null },
+  { grupo: 'Taekwondo · Jóvenes y adultos', edades: null, dias: null, hora: null },
+  { grupo: 'Taekwondo · Competencia', edades: null, dias: null, hora: null },
+  { grupo: 'Hapkido y defensa personal', edades: null, dias: null, hora: null },
+];
+const columnas = ['Grupo', 'Edades', 'Días', 'Hora'];
+const completos = horarios.every((h) => h.edades && h.dias && h.hora);
+const crumbs = [{ href: '/horarios-y-precios/', label: 'Horarios y precios' }];
+const wa = enlaceContacto('Hola, ¿me pueden enviar los horarios y precios de IN NAE DO?');
+---
+<BaseLayout
+  title="Horarios y precios"
+  description="Horarios por grupo y precios de las clases de Taekwondo, Hapkido y defensa personal en IN NAE DO, Bogotá."
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+  noindex={!completos}
+>
+  <PageHeader
+    eyebrow="Entrenar"
+    title="Horarios y precios"
+    lede="Grupos por edad y nivel. Escríbenos y te enviamos los horarios vigentes y los valores."
+    crumbs={crumbs}
+  />
+  <section class="section">
+    <div class="container">
+      {/*
+        Roles ARIA explícitos: en celular la tabla se muestra como fichas (display: block/grid) y algunos navegadores
+        quitan la semántica de tabla al cambiar el display. Con los roles, el lector de pantalla sigue leyendo filas y
+        encabezados. En celular cada celda muestra su encabezado (data-col) en vez de esconder columnas tras un scroll.
+      */}
+      <div class="table-wrap glass" role="region" aria-labelledby="tabla-horarios" tabindex="0">
+        <table role="table">
+          <caption id="tabla-horarios" class="visually-hidden">Horarios por grupo</caption>
+          <thead role="rowgroup">
+            <tr role="row">{columnas.map((c) => <th role="columnheader" scope="col">{c}</th>)}</tr>
+          </thead>
+          <tbody role="rowgroup">
+            {horarios.map((h) => (
+              <tr role="row">
+                <th role="rowheader" scope="row">{h.grupo}</th>
+                <td role="cell" data-col="Edades" class:list={{ pending: !h.edades }}>{h.edades ?? 'Por confirmar'}</td>
+                <td role="cell" data-col="Días" class:list={{ pending: !h.dias }}>{h.dias ?? 'Por confirmar'}</td>
+                <td role="cell" data-col="Hora" class:list={{ pending: !h.hora }}>{h.hora ?? 'Por confirmar'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note-line">
+        Mientras publicamos la tabla completa, <a href={wa.href}>escríbenos</a> y te enviamos horarios y precios al día.
+      </p>
+    </div>
+  </section>
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+    padding: var(--space-2) var(--space-5);
+  }
+  table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: var(--space-4) var(--space-3);
+    border-bottom: var(--border);
+    text-align: left;
+  }
+  thead th {
+    font-size: var(--step--1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  tbody th {
+    font-weight: 650;
+  }
+  /* Celular: cada grupo es una ficha; las columnas Edades, Días y Hora van como pares etiqueta/valor. */
+  @media (max-width: 40rem) {
+    .table-wrap {
+      overflow-x: visible;
+      padding-block: var(--space-1);
+    }
+    table {
+      min-width: 0;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    tbody tr {
+      display: block;
+      padding-block: var(--space-4);
+      border-bottom: var(--border);
+    }
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+    tbody th,
+    tbody td {
+      padding: var(--space-1) 0;
+      border-bottom: 0;
+    }
+    tbody th {
+      display: block;
+      padding-bottom: var(--space-2);
+    }
+    /* Sin display: contents (sacaría la celda del árbol de accesibilidad en algunos navegadores). */
+    tbody td {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      column-gap: var(--space-3);
+      align-items: baseline;
+    }
+    tbody td::before {
+      content: attr(data-col);
+      font-style: normal;
+      font-size: var(--step--1);
+      color: var(--fg-muted);
+    }
+  }
+  .pending {
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+  .note-line {
+    margin-top: var(--space-5);
+  }
+</style>
