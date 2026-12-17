@@ -50,7 +50,7 @@ Nunca hagas push directo a `dev`, `qa` ni `main`.
 
 | Check | Qué valida | Si falla |
 |---|---|---|
-| `calidad` | `astro check`, build, Playwright (axe WCAG 2.2 AA, SEO, enlaces, móvil) y Lighthouse con presupuestos | Descarga el artefacto `reportes-calidad` del run |
+| `calidad` | `astro check`, build, Playwright (axe WCAG 2.2 AA, SEO, enlaces, móvil) y Lighthouse con presupuestos | Descarga el artefacto `reportes-calidad` del run (solo se sube cuando algo falla) |
 | `visual` | Regresión visual contra capturas de referencia | Si el cambio visual es intencional: `npm run test:visual:actualizar` (Docker) y sube las capturas |
 | `flujo-ramas` | Que los PR a `qa` y `main` vengan de la rama correcta | Cambia la rama destino |
 
