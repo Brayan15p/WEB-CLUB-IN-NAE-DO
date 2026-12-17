@@ -1,6 +1,6 @@
 # Arquitectura técnica (propuesta) — IN NAE DO
 
-> **Estado del repositorio (2026-12-02):** vacío, sin commits. La web actual del club es **innaedo.com**: WordPress sobre LiteSpeed, 10 páginas. No hay código de producción que preservar aquí. Sí hay que **migrar contenido y URLs** de esa web.
+> **Estado del repositorio (2026-12-17):** el sitio está construido con esta arquitectura y fusionado en `dev`. Al escribir esta propuesta (2026-12-02) el repositorio estaba vacío; la web anterior del club, **innaedo.com**, es WordPress sobre LiteSpeed con 10 páginas, y sus URLs se migran con las redirecciones de `vercel.json`.
 > Las versiones y licencias se tomaron de registry.npmjs.org el 2026-12-02. **No se instaló ninguna dependencia.**
 
 ## 1. Requisitos que guían la elección

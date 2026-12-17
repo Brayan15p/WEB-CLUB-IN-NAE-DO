@@ -1,0 +1,20 @@
+name: Mejora o página nueva
+description: Funcionalidad, página o cambio de diseño.
+title: "feat: "
+labels: [mejora]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve y para quién
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+  - type: textarea
+    id: hecho
+    attributes:
+      label: Cuándo está terminado
+      description: Criterios verificables.
