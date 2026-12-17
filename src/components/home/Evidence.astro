@@ -1,0 +1,111 @@
+---
+/**
+ * Ciencia honesta para padres (PSYCHOLOGY §9; CLAUDE.md regla 3): lo que la evidencia respalda,
+ * con cita, y lo que NO prometemos.
+ */
+const hallazgos = [
+  {
+    dato: 'Atención y autorregulación',
+    texto:
+      'En un estudio con 207 niños, quienes practicaron Taekwondo en el colegio durante tres meses mejoraron más en autorregulación que quienes hicieron educación física convencional.',
+    cita: 'Lakes y Hoyt, 2004. Journal of Applied Developmental Psychology.',
+    url: null,
+  },
+  {
+    dato: 'Atención en clase',
+    texto:
+      'Un ensayo aleatorizado con 240 niños de 7 a 11 años encontró mejoras en la atención y menos problemas de conducta tras un curso de artes marciales de 11 semanas.',
+    cita: 'Ng-Knight et al., 2022. Developmental Psychology.',
+    url: 'https://doi.org/10.1037/dev0001307',
+  },
+  {
+    dato: 'Bienestar',
+    texto:
+      'Una revisión de 14 estudios encontró efectos positivos de las artes marciales sobre el bienestar de niños y jóvenes.',
+    cita: 'Moore, Dudley y Woodcock, 2020. Journal of Bodywork and Movement Therapies.',
+    url: 'https://doi.org/10.1016/j.jbmt.2020.06.017',
+  },
+];
+---
+<section class="section evidence" aria-labelledby="evidence-title">
+  <div class="container evidence__grid">
+    <header>
+      <p class="eyebrow">Para padres y madres</p>
+      <h2 id="evidence-title" class="section-title">Lo que dice la investigación</h2>
+      <p class="evidence__lede">
+        Sin exageraciones. Esto es lo que encontraron estudios publicados, y también lo que no prometemos.
+      </p>
+    </header>
+    <div>
+      <ul class="evidence__list" role="list">
+        {hallazgos.map((h) => (
+          <li class="evidence__item reveal">
+            <h3 class="evidence__dato">{h.dato}</h3>
+            <p>{h.texto}</p>
+            <p class="evidence__cita">
+              {h.url ? <a class="tap" href={h.url} rel="noopener">{h.cita}</a> : h.cita}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <aside class="evidence__no glass">
+        <h3>Lo que no prometemos</h3>
+        <p>
+          Ningún deporte "cambia" a un niño por sí solo, y la evidencia de que las artes marciales reduzcan la
+          agresividad es débil y contradictoria. Lo que sí ofrecemos es lo que depende de nosotros: maestros
+          certificados, un ambiente de respeto y un progreso que se puede ver.
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .evidence {
+    border-top: var(--border);
+  }
+  .evidence__grid {
+    display: grid;
+    gap: var(--space-7);
+  }
+  @media (min-width: 60rem) {
+    .evidence__grid {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+  .evidence__lede {
+    margin-top: var(--space-5);
+    max-width: 34ch;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.35;
+  }
+  .evidence__list {
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--fg);
+  }
+  .evidence__item {
+    padding-block: var(--space-5);
+    border-bottom: var(--border);
+  }
+  .evidence__dato {
+    margin-bottom: var(--space-2);
+    font-size: var(--step-2);
+  }
+  .evidence__cita {
+    margin-top: var(--space-2);
+    font-size: var(--step--1);
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+  .evidence__no {
+    margin-top: var(--space-6);
+    padding: var(--space-5);
+  }
+  .evidence__no h3 {
+    margin-bottom: var(--space-3);
+    font-size: var(--step-2);
+    color: var(--color-red-text);
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+/**
+ * Marca visible de "dato sin verificar" para revisión interna.
+ * Solo se muestra en desarrollo o con PUBLIC_REVIEW=1 (previews). Nunca en producción.
+ */
+import type { Fuente } from '../data/club';
+interface Props {
+  verificado: boolean;
+  fuente: Fuente;
+}
+const { verificado, fuente } = Astro.props;
+const mostrar = !verificado && (import.meta.env.DEV || import.meta.env.PUBLIC_REVIEW === '1');
+---
+{mostrar && (
+  <span class="sin-verificar" title={`Fuente: ${fuente.ref} (consultado ${fuente.consultado})`}>
+    Sin verificar
+  </span>
+)}
+<style>
+  .sin-verificar {
+    display: inline-block;
+    margin-inline-start: 0.5em;
+    padding: 0.05em 0.45em;
+    border: 1px dashed currentColor;
+    font-family: var(--font-text);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    opacity: 0.75;
+  }
+</style>

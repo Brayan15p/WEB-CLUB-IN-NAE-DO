@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Essentials from '../components/Essentials.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Escena from '../components/home/Escena.astro';
+import { club, enlaceContacto, direccionCompleta } from '../data/club';
+import { breadcrumbJsonLd } from '../lib/seo';
+import { historiaPublicada } from '../lib/historia';
+import { fotos, publicable } from '../data/fotos';
+
+const maestrosTkd = club.maestros
+  .filter((m) => m.valor.grados.some((g) => g.includes('Kukkiwon')))
+  .map((m) => `${m.valor.titulo} ${m.valor.nombre}`)
+  .join(' · ');
+
+// TODO(club): edades, días y horas reales de cada grupo. Mientras tanto: `null` → "Por confirmar".
+const programas = [
+  {
+    id: 'ninos',
+    titulo: 'Niños',
+    lede: 'Aprender a moverse, a escuchar y a no rendirse, jugando en serio.',
+    texto: [
+      'Las clases infantiles trabajan coordinación, equilibrio y técnica básica de piernas y manos, siempre con el saludo, la escucha y el respeto por el compañero como parte de la clase.',
+      'El progreso es visible: cada cinturón tiene objetivos claros, y el niño sabe qué está aprendiendo y qué le falta.',
+    ],
+    edades: null,
+    horario: null,
+    mensaje: 'Hola, quiero información sobre Taekwondo para niños en IN NAE DO.',
+  },
+  {
+    id: 'jovenes-y-adultos',
+    titulo: 'Jóvenes y adultos',
+    lede: 'Técnica, condición y cabeza fría. Para quien empieza y para quien vuelve.',
+    texto: [
+      'El entrenamiento combina fundamentos, formas (poomsae) y combate (kyorugi) con progresión según el nivel de cada persona.',
+      'Si nunca has entrenado, la primera clase se adapta a ti. Si entrenaste hace años, el camino se retoma desde donde lo dejaste.',
+    ],
+    edades: null,
+    horario: null,
+    mensaje: 'Hola, quiero información sobre Taekwondo para jóvenes y adultos en IN NAE DO.',
+  },
+  {
+    id: 'competencia',
+    titulo: 'Competencia',
+    lede: 'Para quien quiere medirse en el tatami.',
+    texto: [
+      'IN NAE DO está afiliado a la Liga de Taekwondo de Bogotá y tiene reconocimiento deportivo del IDRD para Taekwondo. Según la Liga, el reconocimiento es requisito para que un club aporte deportistas a la selección de Bogotá.',
+      'La preparación de competencia se suma al entrenamiento regular y se acuerda con los maestros según el nivel y los objetivos de cada deportista.',
+    ],
+    edades: null,
+    horario: null,
+    mensaje: 'Hola, quiero información sobre el equipo de competencia de IN NAE DO.',
+  },
+];
+
+const crumbs = [{ href: '/taekwondo/', label: 'Taekwondo' }];
+---
+<BaseLayout
+  title="Taekwondo en Bogotá para niños, jóvenes y adultos"
+  description={`Clases de Taekwondo en Bogotá (${club.contacto.localidad}) con maestros de grado Kukkiwon. Grupos para niños, jóvenes y adultos, y equipo de competencia afiliado a la Liga de Taekwondo de Bogotá.`}
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+  ogFoto={fotos.filaCinturones}
+>
+  <PageHeader
+    eyebrow="Entrenar · Taekwondo"
+    title="Taekwondo"
+    lede="El arte marcial coreano del pie y el puño, y deporte olímpico. Aquí se aprende con método, grado a grado."
+    ko="태권도"
+    koMeaning="tae, pie · kwon, puño · do, camino"
+    crumbs={crumbs}
+    foto={fotos.filaCinturones}
+  />
+
+  <section class="section" aria-labelledby="que-es">
+    <div class="container split">
+      <div class="prose">
+        <h2 id="que-es" class="section-title">Qué es</h2>
+        <p class="lead">Un arte marcial coreano que se reconoce por sus patadas, y un deporte olímpico desde Sídney 2000.</p>
+        <p>
+          Su sede mundial es el Kukkiwon, en Seúl, que certifica los grados de cinturón negro en todo el mundo.
+          Los maestros de IN NAE DO tienen grados Kukkiwon, y uno de ellos es examinador de grados Poom/Dan.
+        </p>
+        {historiaPublicada && (
+          <p>
+            ¿De dónde viene? Lo contamos con fuentes en <a href="/historia/">la historia del Taekwondo y el Hapkido</a>.
+          </p>
+        )}
+        <h3>Lo que se entrena</h3>
+        <ul>
+          <li><strong>Fundamentos:</strong> posturas, desplazamientos, bloqueos, golpes y patadas.</li>
+          <li><strong>Poomsae (formas):</strong> secuencias de técnica que se perfeccionan durante años. Son la memoria del arte.</li>
+          <li><strong>Kyorugi (combate):</strong> combate regulado, con protecciones, para aplicar la técnica con control.</li>
+        </ul>
+        <h3>Cinturones y grados</h3>
+        <p>
+          El camino empieza en el cinturón blanco y avanza por grados de color (geup) mediante exámenes.
+          El cinturón negro se certifica como <em>dan</em>, y en menores de 15 años como <em>poom</em>.
+          <!-- TODO(club): secuencia exacta de colores y tiempos mínimos del club. -->
+        </p>
+      </div>
+      <Essentials
+        items={[
+          { label: 'Dónde', value: direccionCompleta },
+          { label: 'Maestros', value: maestrosTkd },
+          { label: 'Certificación', value: 'Grados Kukkiwon' },
+          { label: 'Respaldo', value: 'Reconocimiento deportivo IDRD · Liga de Taekwondo de Bogotá' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <!-- Escena fijada: el nombre del arte, sílaba por sílaba, y la foto que crece (DESIGN_SYSTEM §17) -->
+  {publicable(fotos.combate) && <Escena foto={fotos.combate} frases={['Tae. El pie.', 'Kwon. El puño.', 'Do. El camino.']} sello="태권도" />}
+
+  {programas.map((p, i) => {
+    const link = enlaceContacto(p.mensaje);
+    return (
+      <section id={p.id} class:list={['section', 'program-block', { 'program-block--alt': i % 2 === 1 }]} aria-labelledby={`${p.id}-title`}>
+        <div class="container split">
+          <div class="prose">
+            <p class="eyebrow">{String(i + 1).padStart(2, '0')} · Taekwondo</p>
+            <h2 id={`${p.id}-title`} class="section-title">{p.titulo}</h2>
+            <p class="lead">{p.lede}</p>
+            {p.texto.map((t) => <p>{t}</p>)}
+            <p>
+              <a class="btn btn--primary" href={link.href}>Pide información de este grupo<span class="visually-hidden">: {p.titulo.toLowerCase()}</span></a>
+            </p>
+          </div>
+          <Essentials
+            contexto={`Taekwondo, ${p.titulo.toLowerCase()}`}
+            items={[
+              { label: 'Edades', value: p.edades },
+              { label: 'Horario', value: p.horario },
+              { label: 'Primer paso', value: 'Clase de prueba' },
+            ]}
+          />
+        </div>
+      </section>
+    );
+  })}
+
+  <ContactCTA mensaje="Hola, quiero agendar una clase de prueba de Taekwondo en IN NAE DO." />
+</BaseLayout>
+
+<style>
+  .program-block {
+    border-top: var(--border);
+  }
+  .program-block--alt {
+    background: var(--color-paper);
+  }
+  .prose .btn {
+    margin-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+/**
+ * Ficha "Lo esencial" de un programa (responde: para quién, cuándo, con quién, primer paso).
+ * Un valor `null` nunca se inventa (CLAUDE.md #1). En vez de un "Por confirmar" sin salida, se
+ * ofrece la pregunta directa por WhatsApp con el contexto ya escrito (information scent).
+ */
+import { enlaceContacto } from '../data/club';
+
+interface Item {
+  label: string;
+  value: string | null;
+}
+interface Props {
+  items: Item[];
+  title?: string;
+  /** De qué programa se habla, para el mensaje de WhatsApp (p. ej. "Taekwondo para niños"). */
+  contexto?: string;
+}
+const { items, title = 'Lo esencial', contexto } = Astro.props;
+const pregunta = (label: string) =>
+  enlaceContacto(`Hola, quiero información sobre ${label.toLowerCase()}${contexto ? ` (${contexto})` : ''} en IN NAE DO.`).href;
+---
+<aside class="essentials" aria-label={title}>
+  <p class="essentials__title">{title}</p>
+  <dl>
+    {items.map((i) => (
+      <div class="essentials__row">
+        <dt>{i.label}</dt>
+        {i.value ? (
+          <dd>{i.value}</dd>
+        ) : (
+          <dd class="essentials__pending">
+            {/* Un solo <span> dentro del enlace: .tap es inline-flex y partiría el texto en trozos que pierden el espacio ("Pregúntanospor") y no se pueden partir en dos líneas. */}
+            <a class="tap" href={pregunta(i.label)}><span>Pregúntanos<span class="visually-hidden"> {i.label.toLowerCase()}{contexto && ` (${contexto})`}</span> por WhatsApp</span></a>
+          </dd>
+        )}
+      </div>
+    ))}
+  </dl>
+</aside>
+
+<style>
+  .essentials {
+    align-self: start;
+    border-top: 2px solid var(--color-red);
+    font-size: var(--step--1);
+  }
+  .essentials__title {
+    padding-block: var(--space-3);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .essentials__row {
+    display: grid;
+    /* minmax(0, …): un valor largo se parte en líneas y nunca ensancha la página. */
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-top: var(--border);
+  }
+  /* Celulares de 320 px: la etiqueta cede espacio al valor. */
+  @media (max-width: 23rem) {
+    .essentials__row {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+    }
+  }
+  dt {
+    color: var(--fg-muted);
+  }
+  dd {
+    font-weight: 600;
+  }
+  .essentials__pending {
+    font-weight: 500;
+  }
+  .essentials__pending a {
+    text-decoration-color: var(--color-red);
+  }
+</style>

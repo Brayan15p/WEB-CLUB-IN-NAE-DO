@@ -1,0 +1,306 @@
+---
+/**
+ * /prueba-de-uso/ · Prueba de árbol sin moderador (fase 8, PRUEBAS_CON_USUARIOS §3b).
+ * La persona busca 7 cosas en el menú real, escrito como lista y sin diseño, para medir la estructura y no la
+ * estética. Al final envía el resultado al club por WhatsApp: no hay servidor, ni nombre, ni cookies.
+ * Solo existe en vistas previas y con PROTOTIPOS=1 (src/lib/prototipos.ts): nunca en la web pública.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { mostrarPrototipos } from '../../lib/prototipos';
+import { menu } from '../../data/navegacion';
+import { piezasPublicadas } from '../../lib/dojang';
+import { arbolDesdeMenu, tareas, grupos, ENCABEZADO } from '../../lib/arbol';
+import { club } from '../../data/club';
+
+export function getStaticPaths() {
+  return mostrarPrototipos ? [{ params: { ruta: undefined } }] : [];
+}
+
+const arbol = arbolDesdeMenu(menu({ hayRevista: (await piezasPublicadas()).length > 0 }));
+const datos = {
+  arbol,
+  tareas: tareas.map(({ n, texto }) => ({ n, texto })),
+  whatsapp: club.contacto.whatsapp ?? null,
+  encabezado: ENCABEZADO,
+};
+---
+<BaseLayout
+  title="Prueba del menú"
+  description="Una prueba de 3 minutos para saber si el menú de la web del club se entiende."
+  noindex
+  sinMenu
+>
+  <div class="container prueba">
+    <section id="inicio" aria-labelledby="prueba-titulo">
+      <p class="eyebrow">{club.nombre} · prueba de 3 minutos</p>
+      <h1 id="prueba-titulo" class="prueba__titulo">¿Se entiende nuestro menú?</h1>
+      <div class="prose">
+        <p>Vamos a pedirte que busques 7 cosas en el menú de la nueva web del club. Solo verás los nombres del menú, sin diseño.</p>
+        <p><strong>No hay respuestas buenas ni malas.</strong> Estamos probando el menú, no a ti. Si no sabes dónde buscar algo, elige "No sé": eso también nos ayuda.</p>
+        <p>No te pedimos tu nombre. Al final puedes enviarnos el resultado por WhatsApp: solo lleva lo que elegiste y cuánto tardaste.</p>
+      </div>
+      <form id="form-grupo" class="prueba__grupo">
+        <fieldset>
+          <legend>¿Quién eres?</legend>
+          {grupos.map((g) => (
+            <label class="prueba__opcion">
+              <input type="radio" name="grupo" value={g.id} required />
+              <span>{g.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <button type="submit" class="btn btn--primary">Empezar</button>
+      </form>
+    </section>
+
+    <section id="tarea" aria-labelledby="tarea-titulo" hidden>
+      <p class="eyebrow" id="tarea-contador" aria-live="polite"></p>
+      <h2 id="tarea-titulo" class="prueba__tarea" tabindex="-1"></h2>
+      <p class="muted">Toca una opción para abrirla. Cuando encuentres dónde lo buscarías, elígela y confirma.</p>
+      <div id="arbol" class="arbol"></div>
+      <div class="prueba__acciones">
+        <button type="button" id="confirmar" class="btn btn--primary" disabled>Lo buscaría aquí</button>
+        <button type="button" id="no-se" class="btn btn--ghost">No sé</button>
+      </div>
+    </section>
+
+    <section id="final" aria-labelledby="final-titulo" hidden>
+      <h2 id="final-titulo" class="section-title" tabindex="-1">¡Gracias!</h2>
+      <p class="prose">Este es tu resultado. No lleva tu nombre ni tu número: solo lo que elegiste. Envíalo al club para que mejoremos el menú.</p>
+      <pre id="resultado" class="prueba__resultado"></pre>
+      <div class="prueba__acciones">
+        <a id="enviar" class="btn btn--primary" href="#">Enviar al club por WhatsApp</a>
+        <button type="button" id="copiar" class="btn btn--ghost">Copiar resultado</button>
+      </div>
+      <p id="copiado" class="muted" role="status"></p>
+    </section>
+  </div>
+
+  <script type="application/json" id="datos-arbol" set:html={JSON.stringify(datos).replace(/</g, '\\u003c')} />
+
+<script>
+  import { codificar, type Nodo, type Respuesta } from '../../lib/arbol';
+
+  const datos = JSON.parse(document.getElementById('datos-arbol')!.textContent!) as {
+    arbol: Nodo[];
+    tareas: { n: number; texto: string }[];
+    whatsapp: string | null;
+  };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  // Orden al azar: así el aprendizaje de una tarea no favorece siempre a la siguiente.
+  const orden = [...datos.tareas];
+  for (let k = orden.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [orden[k], orden[j]] = [orden[j]!, orden[k]!];
+  }
+  const respuestas: Respuesta[] = [];
+  let grupo = 'otro';
+  let i = 0;
+  let inicio = 0;
+  let primera: string | null = null;
+  let ramasAbiertas = new Set<string>();
+  let elegida: { id: string; raiz: string } | null = null;
+
+  function boton(nodo: Nodo, raiz: string): HTMLLIElement {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'arbol__nodo';
+    b.textContent = nodo.label;
+    li.append(b);
+    if (nodo.hijos) {
+      b.setAttribute('aria-expanded', 'false');
+      const ul = document.createElement('ul');
+      ul.hidden = true;
+      ul.append(...nodo.hijos.map((h) => boton(h, raiz)));
+      li.append(ul);
+      b.addEventListener('click', () => {
+        const abrir = ul.hidden;
+        ul.hidden = !abrir;
+        b.setAttribute('aria-expanded', String(abrir));
+        if (abrir) marcarRama(raiz);
+      });
+    } else {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.arbol__nodo[aria-pressed="true"]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', 'true');
+        marcarRama(raiz);
+        elegida = { id: nodo.id, raiz };
+        $<HTMLButtonElement>('confirmar').disabled = false;
+      });
+    }
+    return li;
+  }
+
+  function marcarRama(raiz: string) {
+    primera ??= raiz;
+    ramasAbiertas.add(raiz);
+  }
+
+  function mostrarTarea() {
+    const t = orden[i]!;
+    $('tarea-contador').textContent = `Tarea ${i + 1} de ${orden.length}`;
+    $('tarea-titulo').textContent = t.texto;
+    const ul = document.createElement('ul');
+    ul.className = 'arbol__lista';
+    ul.append(...datos.arbol.map((n) => boton(n, n.id)));
+    $('arbol').replaceChildren(ul);
+    $<HTMLButtonElement>('confirmar').disabled = true;
+    primera = null;
+    ramasAbiertas = new Set();
+    elegida = null;
+    inicio = performance.now();
+    $('tarea-titulo').focus();
+  }
+
+  function responder(destino: { id: string; raiz: string } | null) {
+    respuestas.push({
+      n: orden[i]!.n,
+      primera: destino ? (primera ?? destino.raiz) : null,
+      destino: destino?.id ?? null,
+      segundos: Math.max(1, Math.round((performance.now() - inicio) / 1000)),
+      vueltas: ramasAbiertas.size > 1,
+    });
+    i += 1;
+    if (i < orden.length) return mostrarTarea();
+    const texto = codificar(grupo, respuestas);
+    $('resultado').textContent = texto;
+    const enviar = $<HTMLAnchorElement>('enviar');
+    if (datos.whatsapp) enviar.href = `https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(texto)}`;
+    else enviar.hidden = true;
+    $('tarea').hidden = true;
+    $('final').hidden = false;
+    $('final-titulo').focus();
+  }
+
+  $<HTMLFormElement>('form-grupo').addEventListener('submit', (e) => {
+    e.preventDefault();
+    grupo = new FormData(e.currentTarget as HTMLFormElement).get('grupo') as string;
+    $('inicio').hidden = true;
+    $('tarea').hidden = false;
+    mostrarTarea();
+  });
+  $('confirmar').addEventListener('click', () => elegida && responder(elegida));
+  $('no-se').addEventListener('click', () => responder(null));
+  $('copiar').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('resultado').textContent ?? '');
+      $('copiado').textContent = 'Copiado. Pégalo en un mensaje al club.';
+    } catch {
+      $('copiado').textContent = 'No se pudo copiar. Selecciona el texto y cópialo a mano.';
+    }
+  });
+</script>
+</BaseLayout>
+
+<style>
+  .prueba {
+    max-width: 40rem;
+    padding-block: var(--space-7) var(--space-9);
+  }
+  .prueba__titulo {
+    font-size: var(--step-3);
+    line-height: 1.05;
+    margin-block: var(--space-2) var(--space-5);
+  }
+  .prueba__grupo fieldset {
+    border: 0;
+    padding: 0;
+    margin: var(--space-6) 0 var(--space-5);
+  }
+  .prueba__grupo legend {
+    font-weight: 600;
+    margin-bottom: var(--space-3);
+  }
+  .prueba__opcion {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: var(--tap-min);
+    padding-block: var(--space-2);
+    border-block-end: 1px solid var(--color-line);
+  }
+  .prueba__opcion input {
+    flex: none; /* sin esto, en 320 px el texto largo encogía el círculo a 15 px */
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    accent-color: var(--color-red);
+  }
+  .prueba__tarea {
+    font-size: var(--step-2);
+    line-height: 1.15;
+    margin-block: var(--space-2) var(--space-3);
+  }
+  .prueba__tarea:focus {
+    outline: none;
+  }
+  .prueba__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+  .prueba__resultado {
+    white-space: pre-wrap;
+    font-size: var(--step--1);
+    background: var(--color-paper);
+    border: var(--border);
+    padding: var(--space-4);
+    margin-top: var(--space-4);
+  }
+  /* El árbol: una lista sin diseño, a propósito (se mide la estructura, no la estética) */
+  .arbol {
+    margin-top: var(--space-5);
+  }
+  .arbol :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .arbol :global(ul ul) {
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--color-line-strong);
+    margin-inline-start: var(--space-3);
+  }
+  .arbol :global(.arbol__nodo) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    inline-size: 100%;
+    min-block-size: var(--tap-min);
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    text-align: start;
+    color: var(--fg);
+    background: none;
+    border: 0;
+    border-block-end: 1px solid var(--color-line);
+    cursor: pointer;
+  }
+  /* Todas las opciones con el mismo margen: las que no abren nada llevan un espacio del ancho del triángulo. */
+  .arbol :global(.arbol__nodo)::before {
+    content: '';
+    inline-size: 1em;
+    flex: none;
+  }
+  .arbol :global(.arbol__nodo[aria-expanded])::before {
+    /* Texto alternativo vacío: el lector anuncia "contraído/expandido" por aria-expanded, no el triángulo. */
+    content: '▸' / '';
+    inline-size: 1em;
+    color: var(--color-stone);
+  }
+  .arbol :global(.arbol__nodo[aria-expanded='true'])::before {
+    content: '▾' / '';
+  }
+  .arbol :global(.arbol__nodo[aria-pressed='true']) {
+    background: var(--color-ink);
+    color: var(--color-dobok);
+    font-weight: 600;
+  }
+  .arbol :global(.arbol__nodo:focus-visible) {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: -3px;
+  }
+</style>

@@ -1,0 +1,747 @@
+---
+import Logo from './Logo.astro';
+import { enlaceContacto } from '../data/club';
+import { afiliaciones, maxDan } from '../lib/cifras';
+import { piezasPublicadas } from '../lib/dojang';
+import { menu } from '../data/navegacion';
+
+/**
+ * Encabezado "Papel y sello" (DESIGN_SYSTEM §16). Decisiones tomadas de la investigación:
+ * - Estructura de la guía maestra (MASTER §13): Entrenar · El club + CTA. DO JANG entra solo cuando hay piezas
+ *   publicadas. Las etiquetas son claras, nada poético: "poesía en titulares, claridad en menús" (PSYCHOLOGY §2.1).
+ * - Convención en lo funcional y carácter en lo expresivo (PSYCHOLOGY §1.2): logo a la izquierda, CTA a la derecha.
+ * - La interfaz se retira y deja hablar a la foto (BENCHMARKS: Nike). Usa el papel del dobok, la tinta y un solo rojo.
+ *   El logo va sobre su papel natural, sin placa.
+ * - Códigos de marca (CREATIVE_DIRECTION §3): numeración editorial 01–04, Hangul pequeño como sello y corte diagonal.
+ * - Information scent: cada opción dice qué hay detrás. Las cifras salen de los datos verificados (src/lib/cifras.ts).
+ * Los menús de escritorio usan la API Popover del navegador: funcionan sin JavaScript y se cierran con Esc y al tocar fuera.
+ */
+const hayRevista = (await piezasPublicadas()).length > 0;
+// El menú vive en src/data/navegacion.ts: lo comparten este encabezado y la prueba de árbol (/prueba-de-uso/).
+const { programas, clubLinks, practicas } = menu({ hayRevista });
+
+const actual = Astro.url.pathname;
+const esActual = (href: string) => actual === href || (href === '/maestros/' && actual.startsWith('/maestros/'));
+const enEntrenar = programas.some((p) => esActual(p.href));
+const enClub = clubLinks.some((l) => esActual(l.href));
+const cta = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="IN NAE DO — inicio">
+      <Logo height={56} fetchpriority="low" />
+    </a>
+
+    <nav aria-label="Principal" class="site-nav">
+      <ul class="site-nav__list" role="list">
+        <li>
+          <button type="button" class="site-nav__link" popovertarget="menu-entrenar" data-activo={enEntrenar ? '' : undefined}>
+            Entrenar<span class="site-nav__chevron" aria-hidden="true"></span>
+          </button>
+          <div id="menu-entrenar" popover class="mega">
+            <div class="mega__grid">
+              <ol class="mega__list" role="list">
+                {programas.map((p) => (
+                  <li>
+                    <a class="mega__item" href={p.href} aria-current={esActual(p.href) ? 'page' : undefined}>
+                      <span class="mega__n" aria-hidden="true">{p.n}</span>
+                      <span class="mega__title">
+                        {p.label}
+                        {p.ko && <span class="mega__ko" lang="ko">{p.ko}</span>}
+                      </span>
+                      <span class="mega__text">{p.texto}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <div class="mega__aside">
+                <p class="mega__eyebrow">¿Primera vez?</p>
+                <p class="mega__lead">Te proponemos el grupo y el horario que mejor te sirven, y te decimos qué llevar.</p>
+                <a class="mega__cta" href="/clase-de-prueba/">Así funciona la clase de prueba</a>
+                <a class="mega__minor" href="/horarios-y-precios/">Horarios y precios</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button type="button" class="site-nav__link" popovertarget="menu-club" data-activo={enClub ? '' : undefined}>
+            El club<span class="site-nav__chevron" aria-hidden="true"></span>
+          </button>
+          <div id="menu-club" popover class="mega">
+            <div class="mega__grid">
+              <ul class="mega__list" role="list">
+                {clubLinks.map((l) => (
+                  <li>
+                    <a class="mega__item mega__item--simple" href={l.href} aria-current={esActual(l.href) ? 'page' : undefined}>
+                      <span class="mega__title">
+                        {l.label}
+                        {l.ko && <span class="mega__ko" lang="ko">{l.ko}</span>}
+                      </span>
+                      <span class="mega__text">{l.texto}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div class="mega__aside">
+                <p class="mega__eyebrow">Respaldo</p>
+                <p class="mega__cifra"><span class="mega__num">{maxDan}.º Dan</span> grado más alto del equipo de maestros</p>
+                <p class="mega__cifra"><span class="mega__num">{afiliaciones}</span> afiliaciones, entre ellas Kukkiwon</p>
+                <a class="mega__minor" href="/el-club/#respaldo">Ver los registros y afiliaciones</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a class="site-nav__link" href="/sede/" aria-current={esActual('/sede/') ? 'page' : undefined}>Cómo llegar</a>
+        </li>
+      </ul>
+    </nav>
+
+    <a class="site-header__cta" href={cta.href}>Clase de prueba<span class="visually-hidden"> (WhatsApp)</span></a>
+
+    <details class="mobile-nav">
+      <summary class="mobile-nav__toggle">
+        <span class="mobile-nav__label">Menú</span>
+        <span class="mobile-nav__icon" aria-hidden="true"></span>
+      </summary>
+      <div class="mobile-nav__panel">
+        <nav aria-label="Principal (móvil)">
+          <p class="mobile-nav__eyebrow" id="m-entrenar">Entrenar</p>
+          <ol role="list" class="mobile-nav__programas" aria-labelledby="m-entrenar">
+            {programas.map((p) => (
+              <li>
+                <a href={p.href} aria-current={esActual(p.href) ? 'page' : undefined}>
+                  <span class="mobile-nav__n" aria-hidden="true">{p.n}</span>
+                  <span class="mobile-nav__nombre">{p.label}</span>
+                  {p.ko && <span class="mobile-nav__ko" lang="ko">{p.ko}</span>}
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="mobile-nav__eyebrow" id="m-club">El club</p>
+          <ul role="list" class="mobile-nav__club" aria-labelledby="m-club">
+            {clubLinks.map((l) => (
+              <li><a href={l.href} aria-current={esActual(l.href) ? 'page' : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <ul role="list" class="mobile-nav__practicas" aria-label="Información práctica">
+          {practicas.map((i) => (
+            <li><a href={i.href} aria-current={actual === i.href ? 'page' : undefined}>{i.label}</a></li>
+          ))}
+        </ul>
+        <a class="btn btn--primary btn--block" href={cta.href}>Agenda tu clase de prueba</a>
+        <p class="mobile-nav__sign">Camino de la perseverancia · <span lang="ko">인내도</span></p>
+      </div>
+    </details>
+  </div>
+  <span class="site-header__progress" aria-hidden="true"></span>
+</header>
+
+<script>
+  // Mejora progresiva: cerrar el menú móvil con Esc o al elegir un enlace.
+  // Los menús de escritorio son popovers nativos: el navegador ya los cierra con Esc y al tocar fuera.
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  if (menu) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+  }
+
+  // Encabezado que se aparta al bajar y vuelve al subir (MASTER §26 #78): más pantalla para la foto y el
+  // contenido, con el CTA a un gesto de distancia. Nunca se esconde con un menú abierto ni con el foco dentro.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    let ultimo = window.scrollY;
+    let pendiente = false;
+    const ocupado = () => {
+      if (menu?.open || header.contains(document.activeElement)) return true;
+      try {
+        return header.querySelector(':popover-open') !== null;
+      } catch {
+        return false;
+      }
+    };
+    const actualizar = () => {
+      pendiente = false;
+      const y = window.scrollY;
+      const delta = y - ultimo;
+      if (Math.abs(delta) < 8) return;
+      header.toggleAttribute('data-oculto', delta > 0 && y > 480 && !ocupado());
+      ultimo = y;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!pendiente) {
+          pendiente = true;
+          requestAnimationFrame(actualizar);
+        }
+      },
+      { passive: true },
+    );
+    header.addEventListener('focusin', () => header.removeAttribute('data-oculto'));
+  }
+</script>
+
+<style>
+  /* ── Barra: papel del dobok a lo ancho, tinta y un solo rojo ── */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-h);
+    color: var(--color-ink);
+    --focus-ring: var(--color-blue);
+    transition: transform 280ms var(--ease-strike);
+  }
+  .site-header[data-oculto] {
+    transform: translateY(calc(-100% - 4px));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition: none;
+    }
+  }
+  /* El papel va en un pseudo-elemento: un backdrop-filter en el header lo volvería el bloque contenedor
+     del panel móvil (position: fixed) y lo recortaría (DESIGN_SYSTEM §11). */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(244 241 234 / 0.93);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 12px 28px -26px rgb(35 31 32 / 0.6);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header::before {
+      background: var(--color-dobok);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header::before {
+      background: var(--color-dobok);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    height: 100%;
+  }
+  .site-header__brand {
+    display: block;
+    flex-shrink: 0;
+    margin-inline-end: auto;
+    transition: opacity var(--dur-fast) var(--ease-strike);
+  }
+  .site-header__brand:hover {
+    opacity: 0.82;
+  }
+  .site-header__brand :global(img) {
+    display: block;
+    height: 52px;
+    width: auto;
+  }
+
+  /* ── Navegación de escritorio ── */
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: var(--tap-min);
+    padding-inline: var(--space-3);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  /* Subrayado con la línea de corte: un trazo rojo con los extremos cortados que entra desde la izquierda. */
+  .site-nav__link::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--space-3) 0.45rem;
+    height: 3px;
+    background: var(--color-red);
+    clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  .site-nav__link:hover::after,
+  .site-nav__link[aria-current='page']::after,
+  .site-nav__link[data-activo]::after,
+  .site-nav li:has(.mega:popover-open) .site-nav__link::after {
+    transform: scaleX(1);
+  }
+  .site-nav__chevron {
+    width: 0.42em;
+    height: 0.42em;
+    margin-top: -0.25em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  .site-nav li:has(.mega:popover-open) .site-nav__chevron {
+    transform: translateY(0.25em) rotate(-135deg);
+  }
+
+  /* ── CTA: el único bloque rojo. Rectángulo con el corte diagonal de la marca, no una píldora. ── */
+  .site-header__cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding: 0.7em 1.7em 0.7em 1.2em;
+    background: var(--color-red);
+    color: #fff;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.9em) 100%, 0 100%);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-strike), padding var(--dur-fast) var(--ease-strike);
+  }
+  .site-header__cta:hover {
+    background: var(--color-red-text);
+    padding-inline-end: 2em;
+  }
+  /* Con el recorte, el anillo de foco quedaría cortado: se quita el recorte mientras tiene foco. */
+  .site-header__cta:focus-visible {
+    clip-path: none;
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .site-header__cta {
+      clip-path: none;
+      border: 2px solid ButtonText;
+    }
+  }
+
+  /* ── Menús desplegables (popover) ── */
+  .mega {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    width: min(100% - 2 * var(--gutter), var(--max-width));
+    max-height: calc(100dvh - var(--header-h) - 1rem);
+    margin: 0 auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-top: 3px solid var(--color-red);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 0 32px 64px -32px rgb(35 31 32 / 0.5), 0 0 0 1px var(--color-line);
+    --focus-ring: var(--color-blue);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mega {
+      transition:
+        opacity var(--dur-fast) var(--ease-strike),
+        transform var(--dur-fast) var(--ease-strike),
+        overlay var(--dur-fast) allow-discrete,
+        display var(--dur-fast) allow-discrete;
+    }
+    .mega:not(:popover-open) {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    @starting-style {
+      .mega:popover-open {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+    }
+  }
+  .mega__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
+  }
+  .mega__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    margin: 0;
+    padding: var(--space-4);
+    list-style: none;
+  }
+  .mega__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-4);
+    row-gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-4) var(--space-5);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-strike);
+  }
+  .mega__item--simple {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mega__item:hover {
+    background: var(--color-dobok);
+  }
+  .mega__n {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 0.85;
+    color: var(--color-red-text);
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  .mega__item:hover .mega__n {
+    transform: translateX(3px);
+  }
+  .mega__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6em;
+    justify-self: start;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .mega__item[aria-current='page'] .mega__title {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  .mega__ko {
+    font-family: var(--font-korean, var(--font-text));
+    font-size: 0.5em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--color-red-text);
+  }
+  .mega__text {
+    color: var(--fg-muted);
+    font-size: var(--step--1);
+    line-height: 1.45;
+    white-space: normal;
+  }
+  /* Columna de tinta: el contrapunto oscuro del papel. */
+  .mega__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background: var(--color-ink);
+    color: var(--color-dobok);
+    white-space: normal;
+    --focus-ring: var(--color-dobok);
+  }
+  .mega__eyebrow {
+    margin: 0;
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-stone-light);
+  }
+  .mega__lead {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.3;
+  }
+  .mega__cta,
+  .mega__minor {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    text-underline-offset: 5px;
+  }
+  .mega__cta {
+    margin-top: auto;
+    color: #fff;
+    font-weight: 700;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 2px;
+  }
+  .mega__cta::after {
+    content: '';
+    display: inline-block;
+    inline-size: 0.95em;
+    block-size: 0.6em;
+    background: currentColor;
+    mask: var(--flecha) center / contain no-repeat;
+    margin-inline-start: 0.5em;
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  .mega__cta:hover::after {
+    transform: translateX(4px);
+  }
+  .mega__minor {
+    color: var(--color-stone-light);
+  }
+  .mega__minor:hover {
+    color: #fff;
+  }
+  .mega__cifra {
+    margin: 0;
+    font-size: var(--step--1);
+    line-height: 1.35;
+    color: var(--color-stone-light);
+  }
+  .mega__num {
+    display: block;
+    margin-bottom: 0.15em;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    background: var(--metal-on-dark);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @media (forced-colors: active) {
+    .mega__num {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
+  /* ── Progreso de lectura: la línea roja avanza hacia el azul sobre el borde del papel ── */
+  .site-header__progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header__progress {
+        display: block;
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--color-red), var(--color-blue));
+        transform-origin: 0 50%;
+        /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+        animation-name: progreso;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+  @keyframes progreso {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* ── Móvil y tableta ── */
+  .mobile-nav {
+    display: none;
+  }
+  @media (max-width: 64rem) {
+    .site-nav {
+      display: none;
+    }
+    .mobile-nav {
+      display: block;
+    }
+    .site-header__inner {
+      gap: var(--space-3);
+    }
+  }
+  @media (max-width: 30rem) {
+    .site-header__brand :global(img) {
+      height: 44px;
+    }
+    .site-header__cta {
+      padding: 0.6em 1.4em 0.6em 0.9em;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    /* La palabra "Menú" queda para lectores de pantalla; el icono basta a la vista. */
+    .mobile-nav__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+  .mobile-nav__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    padding-inline: var(--space-2);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-nav__toggle::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav__icon,
+  .mobile-nav__icon::before {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transition: transform var(--dur-fast) var(--ease-strike);
+  }
+  .mobile-nav__icon {
+    position: relative;
+    margin-top: -7px;
+  }
+  .mobile-nav__icon::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    width: 15px;
+  }
+  .mobile-nav[open] .mobile-nav__icon {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .mobile-nav[open] .mobile-nav__icon::before {
+    width: 22px;
+    transform: translateY(-7px) rotate(-90deg);
+  }
+  /* Hoja de papel a pantalla completa (DESIGN_SYSTEM §6: navegación móvil a pantalla completa). */
+  .mobile-nav__panel {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--gutter) var(--space-7);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 3px solid var(--color-red);
+    background: var(--color-dobok);
+    color: var(--color-ink);
+  }
+  .mobile-nav__panel ul,
+  .mobile-nav__panel ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mobile-nav__eyebrow {
+    margin: 0 0 var(--space-1);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .mobile-nav__programas {
+    margin-bottom: var(--space-4) !important;
+  }
+  .mobile-nav__programas li + li,
+  .mobile-nav__club li + li {
+    border-top: 1px solid var(--color-line);
+  }
+  .mobile-nav__programas a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .mobile-nav__n {
+    min-width: 1.7em;
+    font-size: 0.55em;
+    color: var(--color-red-text);
+  }
+  .mobile-nav__ko {
+    margin-inline-start: auto;
+    font-family: var(--font-korean, var(--font-text));
+    font-size: 0.45em;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--color-red-text);
+  }
+  .mobile-nav__club a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: inherit;
+    font-size: var(--step-0);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mobile-nav__programas a[aria-current='page'] .mobile-nav__nombre {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  .mobile-nav__club a[aria-current='page'],
+  .mobile-nav__practicas a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--color-red);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+  .mobile-nav__practicas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+  }
+  .mobile-nav__practicas a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--fg-muted);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration-color: var(--color-red);
+    text-underline-offset: 4px;
+  }
+  .mobile-nav__sign {
+    margin: auto 0 0;
+    color: var(--fg-muted);
+    font-size: var(--step--1);
+  }
+</style>

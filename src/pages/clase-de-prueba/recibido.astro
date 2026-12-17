@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { club, enlaceContacto } from '../../data/club';
+
+/** Confirmación del formulario cuando el navegador no tiene JavaScript (con JS, la confirmación sale en la misma página). */
+const crumbs = [
+  { href: '/clase-de-prueba/', label: 'Clase de prueba' },
+  { href: '/clase-de-prueba/recibido/', label: 'Solicitud recibida' },
+];
+const wa = enlaceContacto('Hola, acabo de enviar el formulario de clase de prueba en la web de IN NAE DO.');
+---
+<BaseLayout title="Recibimos tu solicitud de clase de prueba" description="Confirmación de tu solicitud de clase de prueba en IN NAE DO." noindex>
+  <PageHeader eyebrow="Clase de prueba" title="Recibimos tu solicitud" lede="Gracias por escribirnos. Esto es lo que sigue." crumbs={crumbs} />
+  <section class="section">
+    <div class="container prose">
+      <ol>
+        <li>Un maestro revisa tu solicitud y elige el grupo que mejor te sirve.</li>
+        <li>Te escribimos al número que dejaste para confirmar el día, la hora y qué llevar.</li>
+        <li>Llegas unos minutos antes, saludas al entrar y empiezas.</li>
+      </ol>
+      <p>¿Prefieres no esperar? <a href={wa.href}>Escríbenos por {wa.canal === 'whatsapp' ? 'WhatsApp' : 'correo'}</a> o llama al <a href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a>.</p>
+      <p><a class="arrow" href="/">Volver al inicio</a></p>
+    </div>
+  </section>
+</BaseLayout>

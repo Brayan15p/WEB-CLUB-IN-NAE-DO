@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { club } from '../../data/club';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+const crumbs = [
+  { href: '/do-jang/', label: 'DO JANG' },
+  { href: '/do-jang/politica-editorial/', label: 'Política editorial' },
+];
+---
+<BaseLayout
+  title="Política editorial de DO JANG"
+  description="Cómo escribe, verifica y corrige DO JANG, la revista del Club IN NAE DO: autoría, fuentes, revisión de los maestros y protección de menores."
+  jsonLd={[breadcrumbJsonLd(crumbs)]}
+>
+  <PageHeader eyebrow="DO JANG" title="Política editorial" lede="Cómo escribimos, verificamos y corregimos." crumbs={crumbs} />
+  <section class="section">
+    <div class="container prose">
+      <h2>Quién escribe</h2>
+      <p>Cada pieza indica su autor. Ninguna se publica sin la revisión de un maestro del club, cuyo nombre aparece en la pieza.</p>
+      <h2>Fuentes y verificación</h2>
+      <ul>
+        <li>Toda afirmación sobre historia, grados, logros o datos del club tiene un respaldo documental del club.</li>
+        <li>Las afirmaciones sobre salud o beneficios citan estudios publicados y dicen también lo que la evidencia <em>no</em> respalda.</li>
+        <li>Cada pieza lista sus fuentes al final.</li>
+      </ul>
+      <h2>Uso de inteligencia artificial</h2>
+      <p>Podemos usar herramientas de IA para ordenar ideas o revisar el estilo. Nunca para inventar datos, testimonios ni imágenes de personas. Toda pieza la revisa y aprueba una persona del club.</p>
+      <h2>Menores de edad</h2>
+      <p>No publicamos fotos, nombres ni historias de menores sin la autorización de su acudiente. Nunca juntamos el nombre completo, el colegio, el horario y la foto de un menor.</p>
+      <h2>Correcciones</h2>
+      <p>Si encuentras un error, escríbenos a <a href={`mailto:${club.contacto.email}`}>{club.contacto.email}</a>. Corregimos y dejamos constancia de la fecha de actualización.</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .prose h2 {
+    margin-top: var(--space-7);
+    font-size: var(--step-2);
+  }
+</style>

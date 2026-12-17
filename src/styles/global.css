@@ -1,0 +1,493 @@
+@import './tokens.css';
+
+@layer reset, base, layout, utilities;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    hanging-punctuation: first last;
+  }
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+  p,
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--bg);
+    scroll-padding-top: 5rem;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  /* text-wrap: pretty es costoso en layout (Chrome): solo en bajadas y citas, no en todo párrafo. */
+  .lead,
+  .prose > p:first-of-type {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    text-decoration-color: var(--accent);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-ui);
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-dobok);
+  }
+  [lang='ko'] {
+    font-family: var(--font-korean);
+    text-transform: none;
+    letter-spacing: 0;
+    word-break: keep-all;
+  }
+  strong {
+    font-weight: 650;
+  }
+}
+
+@layer layout {
+  .container {
+    width: min(100% - 2 * var(--gutter), var(--max-width));
+    margin-inline: auto;
+  }
+  .section {
+    padding-block: var(--section);
+  }
+  .section--ink {
+    background: var(--color-ink);
+    color: var(--color-dobok);
+    --fg-muted: var(--color-stone-light);
+    --focus-ring: var(--color-dobok);
+  }
+  .prose {
+    max-width: var(--measure);
+  }
+  .section-head {
+    margin-bottom: var(--space-7);
+  }
+  .section-title {
+    margin-top: var(--space-3);
+    font-size: var(--step-4);
+  }
+  /* Bloque de contenido de página interna: texto + ficha lateral */
+  .split {
+    display: grid;
+    /* Una columna que nunca crece más que la pantalla, aunque adentro haya algo ancho. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+  @media (min-width: 60rem) {
+    .split {
+      grid-template-columns: minmax(0, 7fr) minmax(16rem, 4fr);
+      gap: var(--space-9);
+    }
+  }
+  .prose h3 {
+    margin-top: var(--space-7);
+    font-size: var(--step-2);
+  }
+  .prose ul {
+    padding-inline-start: 1.2em;
+  }
+  .prose li + li {
+    margin-top: var(--space-2);
+  }
+  .prose li::marker {
+    color: var(--color-red);
+  }
+  .lead {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+  .note {
+    padding: var(--space-4) var(--space-5);
+    border-inline-start: 3px solid var(--color-blue);
+    background: var(--color-paper);
+    font-size: var(--step--1);
+  }
+  .prose > * + * {
+    margin-top: var(--space-4);
+  }
+}
+
+@layer utilities {
+  /* Números y códigos que no deben partirse entre renglones (NIT, teléfonos). */
+  .nowrap {
+    white-space: nowrap;
+  }
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .eyebrow {
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .muted {
+    color: var(--fg-muted);
+  }
+
+  /* Botones: rectos, firmes. Un solo primario por vista. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    padding: 0.7em 1.4em;
+    border: 2px solid currentColor;
+    border-radius: var(--radius-ui);
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    max-inline-size: 100%;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-strike),
+      color var(--dur-fast) var(--ease-strike),
+      transform var(--dur-instant) var(--ease-strike);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  /* En celulares angostos un botón largo baja a dos líneas en vez de salirse de la pantalla. */
+  @media (max-width: 26rem) {
+    .btn {
+      white-space: normal;
+      text-align: center;
+      text-wrap: balance;
+    }
+  }
+  .btn--primary {
+    background: var(--red-liquid);
+    border-color: transparent;
+    border-radius: var(--radius-pill);
+    color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -2px 0 rgb(0 0 0 / 0.12),
+      0 8px 20px -8px rgb(226 32 42 / 0.6);
+  }
+  .btn--primary:hover {
+    background: var(--color-red-text);
+  }
+  /* Botón de vidrio: para usar sobre fotos o fondos de color */
+  .btn--glass {
+    border: 1px solid var(--glass-dark-border);
+    border-radius: var(--radius-pill);
+    background: var(--glass-dark-bg);
+    color: #fff;
+    box-shadow: var(--glass-specular);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  .btn--glass:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .btn--ghost {
+    border-radius: var(--radius-pill);
+  }
+  .btn--ghost:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .section--ink .btn--ghost:hover {
+    background: var(--color-dobok);
+    color: var(--color-ink);
+  }
+  .btn--block {
+    width: 100%;
+  }
+  /* ── Liquid glass ── */
+  .glass {
+    border: 1px solid var(--glass-light-border);
+    border-radius: var(--radius-glass);
+    background: var(--glass-light-bg);
+    box-shadow: var(--glass-specular), var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  .glass--dark {
+    border-color: var(--glass-dark-border);
+    background: var(--glass-dark-bg);
+    color: #fff;
+    --fg-muted: #e6e2dc;
+    --focus-ring: #fff;
+  }
+  /* Respaldo: sin soporte de backdrop-filter o con transparencia reducida → superficie sólida legible */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass,
+    .btn--glass {
+      background: rgb(250 248 244 / 0.96);
+    }
+    .glass--dark,
+    .btn--glass {
+      background: rgb(28 25 26 / 0.92);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background: var(--color-dobok);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .glass--dark,
+    .btn--glass {
+      background: var(--color-ink);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  /* ── Metal ── */
+  .metal-text {
+    background: var(--metal-on-dark);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: #d9dde3; /* respaldo y referencia de contraste */
+    -webkit-text-fill-color: transparent;
+  }
+  .metal-line {
+    height: 2px;
+    border: 0;
+    background: var(--metal);
+  }
+  @media (forced-colors: active) {
+    .metal-text {
+      -webkit-text-fill-color: currentColor;
+      background: none;
+    }
+  }
+
+  /* Objetivos táctiles ≥ 44 px (MASTER §28 · Móvil) en enlaces sueltos. Los enlaces dentro del
+     texto corrido conservan su tamaño (WCAG 2.5.8 los exceptúa). */
+  .tap,
+  a:has(> .arrow) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+  /*
+   * La flecha va pegada a la última palabra: es una caja en línea cuyo contenido es un "word joiner" (U+2060), que
+   * prohíbe el salto de renglón justo antes. Así nunca queda sola en un renglón ("hija" / "→") en celulares.
+   * El dibujo es una máscara en el relleno de la caja; al pasar el cursor se corre 4 px (mask-position).
+   */
+  .arrow::after {
+    content: '\2060';
+    padding-inline-start: calc(1.35em + 4px);
+    background: currentColor;
+    mask: var(--flecha) no-repeat;
+    mask-size: 0.95em 0.6em;
+    mask-position: right 4px top 52%; /* 4 valores: mask-position no acepta la forma de 3 */
+    transition: mask-position var(--dur-fast) var(--ease-strike);
+  }
+  a:hover > .arrow::after,
+  .arrow:hover::after {
+    mask-position: right 0 top 52%;
+  }
+}
+
+/* ── La web se descubre con el scroll (DESIGN_SYSTEM §15) ──
+   Solo CSS (scroll-driven animations), sin JavaScript. Es mejora progresiva: sin soporte o con
+   movimiento reducido, todo se ve completo y quieto desde el inicio. Nunca se aplica a la imagen LCP. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal,
+    .section-head {
+      /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+      animation-name: reveal-in;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    /* Foto que entra con el corte diagonal de la marca */
+    .revela-corte {
+      /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+      animation-name: revela-corte;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry 5% cover 35%;
+    }
+    /* Objeto que se endereza en 3D al entrar: perspectiva real, sin WebGL */
+    .revela-3d {
+      /* Longhands a propósito: el minificador uniría el shorthand con animation-timeline y Chrome lo descartaría. */
+      animation-name: revela-3d;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+      transform-origin: 50% 100%;
+    }
+  }
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes revela-corte {
+  from {
+    clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes revela-3d {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(16deg) translateY(2.5rem) scale(0.96);
+  }
+}
+
+/* ── Placa: pie de foto con el corte de la marca (reemplaza la cápsula) ── */
+.placa {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.65em;
+  max-width: 100%;
+  padding: 0.6em 1.6em 0.6em 0.85em;
+  border-inline-start: 3px solid var(--color-red);
+  /* Tinta casi opaca: contraste AA sobre cualquier foto. Filo de metal arriba. */
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.08) 70%) top left / 100% 1px no-repeat,
+    linear-gradient(180deg, rgb(44 40 41 / 0.92), rgb(20 17 18 / 0.94));
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9em) 100%, 0 100%);
+  font-family: var(--font-serif);
+  font-size: var(--step--1);
+  font-style: italic;
+  line-height: 1.3;
+}
+.placa__n {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: var(--metal-on-dark);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .placa__n {
+    color: CanvasText;
+    background: none;
+  }
+}
+
+/* La línea de corte: diagonal de marca (CREATIVE_DIRECTION §3) */
+.cut-top {
+  clip-path: polygon(0 3vw, 100% 0, 100% 100%, 0 100%);
+  padding-top: calc(var(--section) + 3vw);
+}
+
+/* Transiciones entre páginas: mejora progresiva (Chrome/Safari; Firefox parcial).
+   Firma de movimiento "corte" (BRAND_STRATEGY, códigos de marca): la página nueva entra con la
+   misma diagonal de la línea de corte. El encabezado no se mueve. Con movimiento reducido no hay
+   transición. Solo CSS: no suma JavaScript ni afecta el INP. */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-group(site-header) {
+    animation: none;
+  }
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: corte var(--dur-corte, 380ms) cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+}
+@keyframes corte {
+  from {
+    clip-path: polygon(0 0, 0 0, -16% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 116% 0, 100% 100%, 0 100%);
+  }
+}

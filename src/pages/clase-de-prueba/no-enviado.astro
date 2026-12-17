@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { club, enlaceContacto } from '../../data/club';
+
+/** Error del formulario cuando el navegador no tiene JavaScript: nunca un callejón sin salida. */
+const crumbs = [
+  { href: '/clase-de-prueba/', label: 'Clase de prueba' },
+  { href: '/clase-de-prueba/no-enviado/', label: 'No se envió' },
+];
+const wa = enlaceContacto('Hola, quiero agendar una clase de prueba en IN NAE DO.');
+---
+<BaseLayout title="No pudimos enviar tu solicitud" description="Tu solicitud de clase de prueba no se envió. Escríbenos por WhatsApp o llámanos." noindex>
+  <PageHeader eyebrow="Clase de prueba" title="No pudimos enviar tu solicitud" lede="Puede faltar un dato o haber un problema de nuestro lado. Tienes dos caminos." crumbs={crumbs} />
+  <section class="section">
+    <div class="container prose">
+      <ul>
+        <li><a href="/clase-de-prueba/#formulario">Volver al formulario</a> y revisar que estén tu nombre, un celular de 10 dígitos, la edad, el programa y la autorización.</li>
+        <li><a href={wa.href}>Escribirnos por {wa.canal === 'whatsapp' ? 'WhatsApp' : 'correo'}</a> o llamar al <a href={`tel:${club.contacto.telefonoE164}`}>{club.contacto.telefono}</a>.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

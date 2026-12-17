@@ -1,0 +1,948 @@
+---
+/**
+ * /historia/ · Dirección C "Gil 길" de "The Art of Perseverance".
+ * Guion: docs/design/IMMERSIVE_HISTORY_EXPERIENCE.md · Datos: src/data/historia.ts (HERITAGE, con fuentes).
+ *
+ * Dos estados (src/lib/historia.ts):
+ * - En revisión: solo en desarrollo, vistas previas de Vercel y con PROTOTIPOS=1. Lleva noindex, está fuera del
+ *   menú y del sitemap, y muestra en rojo cada cosa que el club debe confirmar.
+ * - Publicada: cuando el club la aprueba y un maestro firma (`decisiones`). Entra al menú, al sitemap y a
+ *   llms.txt. Si queda un pendiente que bloquea, el build falla con la lista.
+ *
+ * El camino: una línea roja en el carril izquierdo que se dibuja con la lectura (CSS scroll-driven,
+ * 0 KB de JS), atraviesa los seis capítulos y termina girando para subrayar "Reserva tu clase de prueba".
+ * Con movimiento reducido o sin soporte, la línea ya está completa.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TintaSol from '../../components/TintaSol.astro';
+import Trigrama from '../../components/historia/Trigrama.astro';
+import Nota from '../../components/historia/Nota.astro';
+import MapaCorea from '../../components/historia/MapaCorea.astro';
+import ObraArchivo from '../../components/historia/ObraArchivo.astro';
+import Pendiente from '../../components/historia/Pendiente.astro';
+import IndiceFijo from '../../components/historia/IndiceFijo.astro';
+import { mostrarPrototipos } from '../../lib/prototipos';
+import { historiaPublicada, historiaEnRevision, verificarPublicable, pendiente } from '../../lib/historia';
+import { capitulos, trigramas, fuentes, lazo, decisiones, archivo } from '../../data/historia';
+import { club } from '../../data/club';
+import { breadcrumbJsonLd } from '../../lib/seo';
+
+export function getStaticPaths() {
+  // Publicar con pendientes que bloquean rompe el build a propósito (con la lista de lo que falta).
+  verificarPublicable();
+  return historiaPublicada || mostrarPrototipos ? [{ params: { ruta: undefined } }] : [];
+}
+
+const crumbs = [{ href: '/historia/', label: 'Historia' }];
+const cap = Object.fromEntries(capitulos.map((c) => [c.id, c]));
+
+const personeria = club.credenciales.find((c) => c.valor.titulo === 'Personería jurídica');
+const ssireum = archivo.find((o) => o.id === 'ssireum')!;
+const conLinaje = decisiones.linajeChangMooKwan !== 'no';
+
+// Borde de pincel entre el papel (hanji) y la tinta (meok): irregular pero siempre igual (semilla fija).
+let semilla = 7;
+const azar = () => ((semilla = (semilla * 16807) % 2147483647) - 1) / 2147483646;
+const puntosBorde: string[] = [];
+for (let x = 0; x <= 1200; x += 24) puntosBorde.push(`${x} ${(14 + azar() * 22).toFixed(1)}`);
+const bordePincel = `M0 40 L${puntosBorde.join(' L')} L1200 40 Z`;
+
+const articulo = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'La perseverancia es un camino: historia del Taekwondo y el Hapkido, de Corea a Bogotá',
+  inLanguage: 'es-CO',
+  author: { '@id': `${club.url}/#club` },
+  publisher: { '@id': `${club.url}/#club` },
+  citation: fuentes.map((f) => f.url),
+};
+// Quién revisó: solo cuando se ve en la página (schema = contenido visible, CLAUDE.md #7).
+const pagina = decisiones.revisadoPor
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      url: new URL('/historia/', club.url).href,
+      reviewedBy: { '@type': 'Person', name: decisiones.revisadoPor },
+      mainEntity: { '@type': 'Article', headline: articulo.headline },
+    }
+  : undefined;
+const titulo = 'Historia del Taekwondo y el Hapkido: de Corea a Bogotá';
+const descripcion =
+  'La historia del Taekwondo y el Hapkido contada con fuentes, desde los juegos de Corea hasta el dojang de IN NAE DO en Bogotá.';
+---
+<BaseLayout
+  title={historiaPublicada ? titulo : `${titulo} (prototipo)`}
+  description={historiaPublicada ? descripcion : `Prototipo para revisión del club. ${descripcion}`}
+  jsonLd={[breadcrumbJsonLd(crumbs), articulo, ...(pagina ? [pagina] : [])]}
+  noindex={!historiaPublicada}
+>
+  <div class="historia">
+    <header class="capitulo capitulo--hanji portada">
+      <div class="container">
+        <nav aria-label="Migas de pan" class="migas">
+          <ol role="list">
+            <li><a href="/">Inicio</a></li>
+            <li><span aria-current="page">Historia</span></li>
+          </ol>
+        </nav>
+        {historiaEnRevision && (
+          <p class="aviso" role="note">
+            <strong>Prototipo para revisión del club.</strong> No está publicado. Las marcas rojas señalan lo que falta
+            confirmar; las que dicen “para publicar” bloquean la publicación.
+          </p>
+        )}
+        <p class="eyebrow">Historia</p>
+        <h1 class="portada__titulo">La perseverancia es un camino.</h1>
+        <p class="portada__bajada">
+          De dónde viene lo que entrenas: el Taekwondo y el Hapkido contados con fuentes, desde los juegos de Corea
+          hasta nuestro dojang en Bogotá. Seis capítulos, unos seis minutos.
+        </p>
+        <nav aria-label="Capítulos" class="indice">
+          <ol role="list">
+            {capitulos.map((c) => (
+              <li>
+                <a href={`#${c.id}`}>
+                  <Trigrama nombre={c.trigrama} />
+                  <span class="indice__n">{c.n}</span>
+                  <span>{c.titulo}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <Pendiente id="frase" />
+      </div>
+    </header>
+
+    <article class="relato" aria-label="Historia en seis capítulos">
+      <IndiceFijo />
+
+      {/* I · 건 · El nombre ------------------------------------------------------------------- */}
+      <section id="el-nombre" class="capitulo capitulo--hanji" aria-labelledby="el-nombre-t">
+        <span class="camino" aria-hidden="true"></span>
+        <div class="container capitulo__cuerpo nombre">
+          <div class="nombre__texto">
+            <p class="marca">
+              <Trigrama nombre={cap['el-nombre']!.trigrama} />
+              <span>I</span>
+              <span lang="ko">{trigramas.geon.ko}</span>
+              <span>{trigramas.geon.rom}, {trigramas.geon.es}</span>
+            </p>
+            <h2 id="el-nombre-t" class="capitulo__titulo">El nombre</h2>
+            <p class="relato__lead">
+              <span lang="ko">인내</span> (<i>in-nae</i>) es perseverancia: aguantar y seguir. <span lang="ko">도</span>{' '}
+              (<i>do</i>) es camino. Nuestro nombre no habla de ganar. Habla de volver.
+            </p>
+            <div class="pacto">
+              <p>
+                Esta es la historia del Taekwondo y el Hapkido contada con fuentes. Donde los historiadores no se ponen
+                de acuerdo, te lo decimos.
+              </p>
+              <dl class="pacto__claves">
+                <div>
+                  <dt>Lo que está documentado</dt>
+                  <dd>Lleva un número pequeño que te lleva a su fuente, al final de la página.</dd>
+                </div>
+                <div>
+                  <dt>Lo que se discute</dt>
+                  <dd>Va en un recuadro con la etiqueta <span class="discusion__etiqueta">En discusión</span> y las dos versiones.</dd>
+                </div>
+              </dl>
+              <p class="nota-margen">
+                ¿Y los símbolos de cada capítulo? Son trigramas. Desde 1971, cada forma <i>Taegeuk</i> que aprende un alumno
+                de la línea Kukkiwon se asocia a uno<Nota id="taegeuk" />. Esta historia usa los seis primeros, en orden.
+              </p>
+              <Pendiente id="trigramas" />
+            </div>
+          </div>
+          <div class="nombre__tinta">
+            <TintaSol tono="papel" />
+          </div>
+        </div>
+      </section>
+
+      {/* II · 태 · Antes del nombre ------------------------------------------------------------ */}
+      <section id="antes-del-nombre" class="capitulo capitulo--hanji" aria-labelledby="antes-del-nombre-t">
+        <span class="camino" aria-hidden="true"></span>
+        <div class="container capitulo__cuerpo">
+          <p class="marca">
+            <Trigrama nombre="tae" />
+            <span>II</span>
+            <span lang="ko">{trigramas.tae.ko}</span>
+            <span>{trigramas.tae.rom}, {trigramas.tae.es}</span>
+          </p>
+          <h2 id="antes-del-nombre-t" class="capitulo__titulo">Antes del nombre</h2>
+
+          <div class="obra">
+            <ObraArchivo obra={ssireum} />
+            <div class="prose">
+              <p>
+                Mucho antes de que existiera la palabra <i>Taekwondo</i>, en Corea ya se luchaba por deporte y por
+                fiesta. A finales del siglo XVIII, el pintor Kim Hong-do dibujó un combate de <i>ssireum</i>{' '}
+                (<span lang="ko">씨름</span>, la lucha coreana) rodeado de público<Nota id="danwon" />.
+              </p>
+              <Pendiente id="obra-ssireum" />
+            </div>
+          </div>
+
+          <div class="prose bloque">
+            <h3>El manual del rey</h3>
+            <p>
+              En 1790, el rey Jeongjo encargó un manual ilustrado con 24 disciplinas de combate, el{' '}
+              <i>Muyedobotongji</i> (<span lang="ko">무예도보통지</span>, manual ilustrado completo de artes marciales).
+              Su capítulo de mano vacía tomó técnicas de un tratado chino<Nota id="gwonbeop" />, y entre sus
+              compiladores estaba el maestro de armas Baek Dong-su<Nota id="baek" />. Corea siempre aprendió de sus
+              vecinos y lo hizo suyo.
+            </p>
+            <h3>El taekkyeon</h3>
+            <p>
+              Una pintura de 1846, el <i>Daekwaedo</i>, muestra un juego con los pies descalzos que se identifica como
+              taekkyeon (<span lang="ko">택견</span>)<Nota id="daekwaedo" />. Ese arte de piernas, ágil y rítmico,
+              sobrevivió al siglo XX casi solo gracias a un maestro: Song Deok-gi (1893–1987)<Nota id="taekkyon" />.
+              Hoy es Patrimonio Cultural Inmaterial de la Humanidad<Nota id="unesco-taekkyeon" />.
+            </p>
+          </div>
+          <div class="discusion" role="note">
+            <p class="discusion__etiqueta">En discusión</p>
+            <p>
+              Se repite que el Taekwondo viene del taekkyeon. La investigación muestra que ese vínculo se construyó
+              después, en los años 60 y 70<Nota id="capener" />. El taekkyeon es patrimonio de Corea por derecho
+              propio, aunque no es el origen técnico del Taekwondo.
+            </p>
+          </div>
+
+          <div class="bloque">
+            <h3 class="mapa__titulo">Dónde pasó</h3>
+            <MapaCorea />
+          </div>
+        </div>
+      </section>
+
+      {/* III · 리 · Los kwan ------------------------------------------------------------------- */}
+      <section id="los-kwan" class="capitulo capitulo--meok capitulo--umbral" aria-labelledby="los-kwan-t">
+        <svg class="pincel" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d={bordePincel} />
+        </svg>
+        <span class="camino" aria-hidden="true"></span>
+        <div class="container capitulo__cuerpo">
+          <p class="marca">
+            <Trigrama nombre="ri" />
+            <span>III</span>
+            <span lang="ko">{trigramas.ri.ko}</span>
+            <span>{trigramas.ri.rom}, {trigramas.ri.es}</span>
+          </p>
+          <h2 id="los-kwan-t" class="capitulo__titulo">Los kwan</h2>
+          <p class="anio" aria-hidden="true">1944</p>
+          <div class="prose">
+            <p class="relato__lead">
+              Entre 1944 y 1946, mientras terminaba la ocupación japonesa de Corea (1910–1945), varios coreanos que
+              habían aprendido karate en Japón abrieron escuelas en Seúl: los <i>kwan</i> (<span lang="ko">관</span>,
+              escuela)<Nota id="chung-do-kwan" />. De ahí nació el Taekwondo moderno.
+            </p>
+          </div>
+          <div class="discusion" role="note">
+            <p class="discusion__etiqueta">En discusión</p>
+            <p>
+              Algunos autores sostienen un origen coreano más antiguo. La investigación académica más sólida documenta
+              la base en el karate<Nota id="moenig-2014" />.
+            </p>
+          </div>
+
+          {conLinaje && (
+          <div class="linaje bloque">
+            <p class="linaje__cadena">
+              <span>YMCA Kwon Bop Bu <small>1946</small></span>
+              <span class="linaje__flecha" aria-hidden="true">→</span>
+              <span>Chang Moo Kwan <small>c. 1953</small></span>
+            </p>
+            <div class="prose">
+              <p>
+                Yoon Byung-in fundó en 1946 una escuela en la YMCA de Seúl. Cuando él desapareció en la guerra, su
+                alumno Lee Nam-suk la llamó Chang Moo Kwan<Nota id="chang-moo-kwan" />. Hoy el club está afiliado a
+                World Taekwondo Chang Moo Kwan.
+              </p>
+            </div>
+            <Pendiente id="linaje" />
+          </div>
+          )}
+        </div>
+      </section>
+
+      {/* IV · 진 · Un nombre, una casa, un deporte --------------------------------------------- */}
+      <section id="un-nombre-una-casa" class="capitulo capitulo--meok" aria-labelledby="un-nombre-una-casa-t">
+        <span class="camino" aria-hidden="true"></span>
+        <div class="container capitulo__cuerpo">
+          <p class="marca">
+            <Trigrama nombre="jin" />
+            <span>IV</span>
+            <span lang="ko">{trigramas.jin.ko}</span>
+            <span>{trigramas.jin.rom}, {trigramas.jin.es}</span>
+          </p>
+          <h2 id="un-nombre-una-casa-t" class="capitulo__titulo">Un nombre, una casa, un deporte</h2>
+          <div class="palabra">
+            <p class="palabra__ko" lang="ko">태권도</p>
+            <p class="palabra__es">
+              <span><span lang="ko">태</span> tae, el pie</span>
+              <span><span lang="ko">권</span> kwon, el puño</span>
+              <span><span lang="ko">도</span> do, el camino</span>
+            </p>
+          </div>
+          <div class="prose">
+            <p>
+              En 1955 el arte recibió el nombre de Taekwondo. Se atribuye al general Choi Hong-hi<Nota id="britannica" />;
+              otros pioneros reclamaron la idea<Nota id="son-duk-sung" />.
+            </p>
+          </div>
+          <ol class="hitos bloque" role="list">
+            <li>
+              <span class="hitos__anio">1972</span>
+              <p>
+                El 30 de noviembre abre en Seúl el Kukkiwon (<span lang="ko">국기원</span>), la sede mundial que
+                certifica los grados Poom y Dan<Nota id="kukkiwon-1972" />. Es la institución que avala a{' '}
+                <a href="/maestros/">nuestros maestros</a>.
+              </p>
+            </li>
+            <li>
+              <span class="hitos__anio">1973</span>
+              <p>Se funda en el Kukkiwon la Federación Mundial de Taekwondo, hoy World Taekwondo<Nota id="wt" />.</p>
+            </li>
+            <li>
+              <span class="hitos__anio">1988</span>
+              <p>Deporte de exhibición en los Juegos Olímpicos de Seúl<Nota id="olimpicos" />.</p>
+            </li>
+            <li>
+              <span class="hitos__anio">2000</span>
+              <p>Deporte olímpico con medallas en Sídney<Nota id="olimpicos" />.</p>
+            </li>
+          </ol>
+          <p class="nota-margen">
+            En 1966, Choi Hong-hi fundó la ITF, que sigue otro camino técnico<Nota id="itf" />. IN NAE DO sigue la línea
+            Kukkiwon.
+          </p>
+        </div>
+      </section>
+
+      {/* V · 손 · El mundo, y el Hapkido ------------------------------------------------------- */}
+      <section id="el-mundo-y-el-hapkido" class="capitulo capitulo--meok" aria-labelledby="el-mundo-y-el-hapkido-t">
+        <span class="camino" aria-hidden="true"></span>
+        <div class="container capitulo__cuerpo">
+          <p class="marca">
+            <Trigrama nombre="son" />
+            <span>V</span>
+            <span lang="ko">{trigramas.son.ko}</span>
+            <span>{trigramas.son.rom}, {trigramas.son.es}</span>
+          </p>
+          <h2 id="el-mundo-y-el-hapkido-t" class="capitulo__titulo">El mundo, y el Hapkido</h2>
+          <div class="prose">
+            <p class="relato__lead">
+              Desde Sídney 2000, el Taekwondo es deporte olímpico. En 2018, Corea lo declaró por ley su arte marcial
+              nacional<Nota id="ley-2018" />.
+            </p>
+          </div>
+          <div class="cruce bloque">
+            <div class="palabra">
+              <p class="palabra__ko" lang="ko">합기도</p>
+              <p class="palabra__es">
+                <span><span lang="ko">합</span> hap, unión</span>
+                <span><span lang="ko">기</span> gi, energía</span>
+                <span><span lang="ko">도</span> do, el camino</span>
+              </p>
+            </div>
+            <div class="prose">
+              <h3>La otra mitad: el Hapkido</h3>
+              <p>
+                El Hapkido se enseñó por primera vez en Daegu, en 1948<Nota id="seo-bok-seob" />. Lo que no está en duda
+                es el arte que dejó su fundador, Choi Yong-sul: controlar sin oponerse.
+              </p>
+              <div class="discusion" role="note">
+                <p class="discusion__etiqueta">En discusión</p>
+                <p>
+                  Choi Yong-sul decía haber aprendido en Japón con un maestro de aiki-jūjutsu. Los registros de esa
+                  escuela no lo confirman<Nota id="choi-yong-sul" />.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* VI · 감 · Bogotá, y tú ----------------------------------------------------------------- */}
+      <section id="bogota-y-tu" class="capitulo capitulo--meok capitulo--final" aria-labelledby="bogota-y-tu-t">
+        <span class="camino" aria-hidden="true"></span>
+        <div class="container capitulo__cuerpo">
+          <p class="marca">
+            <Trigrama nombre="gam" />
+            <span>VI</span>
+            <span lang="ko">{trigramas.gam.ko}</span>
+            <span>{trigramas.gam.rom}, {trigramas.gam.es}</span>
+          </p>
+          <h2 id="bogota-y-tu-t" class="capitulo__titulo">Bogotá, y tú</h2>
+          <div class="prose">
+            <p class="relato__lead">
+              Colombia fue el único país de América Latina que envió tropas a la Guerra de Corea. Once años después, los
+              dos países abrieron relaciones, y en los años 60 llegaron los primeros maestros coreanos.
+            </p>
+          </div>
+          <ol class="hitos bloque" role="list">
+            {lazo.map((h) => (
+              <li>
+                <span class="hitos__anio">{h.porConfirmar ? 'Años 60' : h.anio}</span>
+                <p>
+                  {h.texto}
+                  <Nota id={h.fuente} />
+                  <Pendiente id={`lazo-${h.anio}`} linea etiqueta="Por confirmar: una sola fuente" />
+                </p>
+              </li>
+            ))}
+            {personeria && (
+              <li>
+                <span class="hitos__anio">{personeria.valor.fecha.slice(0, 4)}</span>
+                <p>
+                  El Club IN NAE DO obtiene su personería jurídica ({personeria.valor.detalle}).{' '}
+                  <a href="/el-club/">Ver el club</a>.
+                </p>
+              </li>
+            )}
+          </ol>
+          <p class="nota-margen">
+            Es un lazo entre dos países, no una ruta: ningún documento dice que el Taekwondo llegó con los veteranos.
+          </p>
+
+          {/* TODO(club): VI.2 la cadena de maestros hasta Corea (entrevista, HERITAGE §6.2). VI.3 los valores con
+              las palabras del club (HERITAGE §1.1). Mientras no existan, estos cuadros no aparecen. */}
+          {pendiente('eslabon') && (
+            <div class="bloque">
+              <Pendiente id="eslabon" />
+            </div>
+          )}
+
+          <div class="final">
+            <p class="final__texto">
+              La historia que acabas de leer tiene más de 80 años y empezó con gente que volvía al dojang cada día. El
+              próximo capítulo lo escribes tú.
+            </p>
+            <a class="final__cta" href="/clase-de-prueba/">
+              <span class="final__giro" aria-hidden="true"></span>Reserva tu clase de prueba<span class="final__subrayado" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="capitulo capitulo--hanji fuentes" aria-labelledby="fuentes-t">
+      <div class="container">
+        <h2 id="fuentes-t" class="fuentes__titulo">Fuentes</h2>
+        <ol class="fuentes__lista">
+          {fuentes.map((f, i) => (
+            <li id={`fuente-${i + 1}`}>
+              <a href={f.url} rel="noopener">{f.titulo}</a>
+              <Pendiente id={`fuente-${f.id}`} linea etiqueta="Sin verificar" />
+            </li>
+          ))}
+        </ol>
+        <p class="revision">
+          Revisado por:{' '}
+          {decisiones.revisadoPor ?? <Pendiente id="revision" linea etiqueta="pendiente de la firma de un maestro" />}
+        </p>
+        <Pendiente id="aprobacion" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .historia {
+    /* Carril de la línea del camino: 28 px en móvil, 64 px en escritorio (IMMERSIVE §1). */
+    --carril: clamp(1.75rem, 1rem + 3vw, 4rem);
+    /* Borde izquierdo de .container, para que la línea quede alineada en todas las secciones. */
+    --borde: max(var(--gutter), (100% - var(--max-width)) / 2);
+    --grosor: 3px;
+  }
+
+  .capitulo {
+    position: relative;
+    padding-block: var(--section);
+  }
+  .capitulo--hanji {
+    background: var(--color-hanji);
+    color: var(--color-ink);
+  }
+  .capitulo--meok {
+    background: var(--color-meok);
+    color: var(--color-dobok);
+    --fg-muted: var(--color-stone-light);
+    --focus-ring: var(--color-dobok);
+    /* Marcas de pendientes (src/components/historia/Pendiente.astro) sobre tinta. */
+    --pendiente-color: var(--color-red-on-meok);
+  }
+  .capitulo__cuerpo {
+    padding-inline-start: var(--carril);
+  }
+
+  /* La línea del camino: un tramo por capítulo, todos en la misma x, sin huecos entre secciones. */
+  .camino {
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-start: var(--borde);
+    inline-size: var(--grosor);
+    background: var(--color-red);
+    transform-origin: top;
+    pointer-events: none;
+  }
+  .capitulo--final .camino {
+    /* Termina justo en el borde inferior del botón, donde gira para subrayarlo. */
+    inset-block-end: var(--section);
+  }
+
+  /* Portada */
+  .portada {
+    padding-block: var(--space-6) var(--space-8);
+  }
+  .migas ol,
+  .indice ol,
+  .hitos {
+    list-style: none;
+  }
+  .migas ol {
+    display: flex;
+    gap: 0.5em;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    font-size: var(--step--1);
+  }
+  /* Igual que las migas del resto del sitio: objetivo táctil de 44 px sin cambiar el tamaño del texto. */
+  .migas a,
+  .migas [aria-current] {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+  }
+  .migas ol {
+    align-items: center;
+  }
+  .migas li + li::before {
+    content: '/';
+    margin-inline-end: 0.5em;
+    color: var(--fg-muted);
+  }
+  .aviso {
+    margin: 0 0 var(--space-7);
+    padding: var(--space-3) var(--space-4);
+    border: 1px dashed var(--color-red-text);
+    color: var(--color-ink);
+    font-size: var(--step--1);
+    max-width: 60ch;
+  }
+  .portada__titulo {
+    font: 800 var(--step-5-titular) / 0.95 var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: var(--space-3) 0 var(--space-5);
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+  .portada__bajada {
+    font: 400 var(--step-1) / 1.35 var(--font-serif);
+    max-width: 40ch;
+    margin: 0 0 var(--space-7);
+  }
+  .indice ol {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0 var(--space-6);
+    border-top: 1px solid var(--color-line-strong);
+  }
+  .indice a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--tap-min);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--color-line-strong);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .indice a:hover {
+    color: var(--color-red-text);
+  }
+  .indice__n {
+    font: 700 var(--step--1) / 1 var(--font-display);
+    min-inline-size: 2.2em;
+    color: var(--fg-muted);
+  }
+
+  /* Encabezado de capítulo: trigrama + número + nombre del trigrama */
+  .marca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.6em;
+    margin: 0 0 var(--space-3);
+    font: 600 var(--step--1) / 1.2 var(--font-text);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .marca :global(.trigrama) {
+    color: var(--color-red);
+    inline-size: 2em;
+    block-size: 1.6em;
+  }
+  .capitulo--meok .marca :global(.trigrama) {
+    color: var(--color-red-on-meok);
+  }
+  .marca [lang='ko'] {
+    font-family: var(--font-korean);
+    letter-spacing: 0;
+  }
+  .capitulo__titulo {
+    font: 800 var(--step-4) / 1 var(--font-display);
+    text-transform: uppercase;
+    margin: 0 0 var(--space-6);
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .relato__lead {
+    font: 400 var(--step-2) / 1.25 var(--font-serif);
+    max-width: 30ch;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .bloque {
+    margin-top: var(--space-8);
+  }
+  h3 {
+    font: 700 var(--step-1) / 1.15 var(--font-display);
+    text-transform: uppercase;
+    margin: var(--space-6) 0 var(--space-3);
+  }
+  .nota-margen {
+    margin: var(--space-6) 0 0;
+    max-width: 52ch;
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+  }
+
+  /* I · El nombre */
+  .nombre {
+    display: grid;
+    gap: var(--space-7);
+  }
+  .nombre__tinta {
+    --tinta-alto: 22rem;
+    justify-self: center;
+  }
+  @media (min-width: 56rem) {
+    .nombre {
+      grid-template-columns: 1fr auto;
+      align-items: start;
+    }
+    .nombre__tinta {
+      --tinta-alto: 34rem;
+    }
+  }
+  .pacto {
+    margin-top: var(--space-7);
+    max-width: 52ch;
+  }
+  .pacto > p:first-child {
+    margin: 0;
+  }
+  .pacto__claves {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+  }
+  @media (min-width: 40rem) {
+    .pacto__claves {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pacto__claves dt {
+    font-weight: 700;
+  }
+  .pacto__claves dd {
+    margin: var(--space-1) 0 0;
+    font-size: var(--step--1);
+  }
+
+  /* II · obra de archivo como ficha tipográfica (sin licencia todavía) */
+  .obra {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  @media (min-width: 48rem) {
+    .obra {
+      grid-template-columns: minmax(14rem, 20rem) 1fr;
+    }
+  }
+  /* "En discusión": texto visible, no solo color */
+  .discusion {
+    margin-top: var(--space-6);
+    max-width: 56ch;
+    padding: var(--space-4) var(--space-5);
+    border-inline-start: 3px solid var(--color-blue);
+    background: color-mix(in srgb, var(--color-blue) 7%, transparent);
+  }
+  .discusion p {
+    margin: 0;
+  }
+  .discusion p + p {
+    margin-top: var(--space-2);
+  }
+  .discusion__etiqueta {
+    font: 700 var(--step--1) / 1.2 var(--font-text);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-blue);
+  }
+  .capitulo--meok .discusion {
+    border-inline-start-color: var(--color-stone-light);
+    background: color-mix(in srgb, var(--color-dobok) 6%, transparent);
+  }
+  .capitulo--meok .discusion__etiqueta {
+    color: var(--color-dobok);
+  }
+
+
+  /* Mapa */
+  .mapa__titulo {
+    margin-bottom: 0;
+  }
+
+  /* III · el paso del papel a la tinta */
+  .capitulo--umbral {
+    margin-top: -1px;
+  }
+  .pincel {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% - 1px);
+    width: 100%;
+    height: clamp(1.25rem, 3vw, 2.5rem);
+    fill: var(--color-meok);
+  }
+  .anio {
+    font: 800 clamp(5rem, 3rem + 14vw, 14rem) / 0.85 var(--font-display);
+    margin: 0 0 var(--space-5);
+    letter-spacing: -0.03em;
+    color: var(--color-dobok);
+  }
+  .linaje__cadena {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin: 0 0 var(--space-5);
+    font: 700 var(--step-2) / 1.1 var(--font-display);
+    text-transform: uppercase;
+  }
+  .linaje__cadena small {
+    font: 600 var(--step--1) / 1 var(--font-text);
+    color: var(--fg-muted);
+    margin-inline-start: 0.3em;
+  }
+  .linaje__flecha {
+    color: var(--color-red-on-meok);
+  }
+
+  /* IV y V · la palabra coreana grande y su traducción */
+  .palabra {
+    margin: 0 0 var(--space-6);
+  }
+  .palabra__ko {
+    font: 700 clamp(3.5rem, 2rem + 8vw, 8rem) / 1 var(--font-korean);
+    margin: 0;
+  }
+  .palabra__es {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    margin: var(--space-3) 0 0;
+    color: var(--fg-muted);
+  }
+  .palabra__es [lang='ko'] {
+    color: var(--color-dobok);
+    margin-inline-end: 0.3em;
+  }
+  .cruce {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 52rem) {
+    .cruce {
+      grid-template-columns: auto 1fr;
+      align-items: start;
+    }
+    .cruce h3 {
+      margin-top: 0;
+    }
+  }
+
+  /* Cronologías con sello */
+  .hitos {
+    margin-inline: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+    max-width: 60ch;
+  }
+  .hitos li {
+    display: grid;
+    grid-template-columns: clamp(4.25rem, 3rem + 4vw, 5.5rem) 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+  .hitos__anio {
+    position: relative;
+    font: 800 var(--step-2) / 1 var(--font-display);
+  }
+  .hitos__anio::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--carril) + (var(--grosor) - 9px) / 2);
+    top: 0.3em;
+    inline-size: 9px;
+    block-size: 9px;
+    background: var(--color-red-on-meok);
+    rotate: 45deg;
+  }
+  .hitos p {
+    margin: 0;
+  }
+
+  /* VI · el final: la línea gira y subraya el botón */
+  .final {
+    margin-top: var(--space-9);
+  }
+  .final__texto {
+    font: 400 var(--step-2) / 1.25 var(--font-serif);
+    max-width: 32ch;
+    margin: 0 0 var(--space-6);
+  }
+  .final__cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: var(--tap-min);
+    padding-block: var(--space-2);
+    font: 800 var(--step-3) / 1 var(--font-display);
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-dobok);
+  }
+  .final__cta:hover {
+    color: var(--color-red-on-meok);
+  }
+  .final__giro,
+  .final__subrayado {
+    position: absolute;
+    bottom: 0;
+    block-size: var(--grosor);
+    background: var(--color-red);
+    transform-origin: left;
+  }
+  .final__giro {
+    inset-inline-end: 100%;
+    inline-size: calc(var(--carril) + var(--grosor));
+    translate: var(--grosor) 0;
+  }
+  .final__subrayado {
+    inset-inline: 0;
+  }
+
+  /* Fuentes */
+  .fuentes {
+    padding-block: var(--space-9);
+  }
+  .fuentes__titulo {
+    font: 800 var(--step-3) / 1 var(--font-display);
+    text-transform: uppercase;
+    margin: 0 0 var(--space-6);
+  }
+  .fuentes__lista {
+    margin: 0;
+    padding-inline-start: 2.2em;
+    display: grid;
+    gap: var(--space-2);
+    max-width: 80ch;
+    font-size: var(--step--1);
+  }
+  .fuentes__lista li {
+    scroll-margin-top: 6rem;
+  }
+  .fuentes__lista li:target {
+    background: var(--color-dobok);
+    outline: 2px solid var(--color-red);
+    outline-offset: 4px;
+  }
+  .fuentes__lista a {
+    overflow-wrap: anywhere;
+  }
+  .revision {
+    margin: var(--space-6) 0 0;
+    font-weight: 600;
+  }
+
+  /* Movimiento (LIVING_INK_MOTION_SYSTEM): solo con soporte y sin movimiento reducido.
+     Longhands a propósito: el minificador uniría el shorthand con animation-timeline (DESIGN_SYSTEM §15). */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* La punta de la línea va siempre a media pantalla: de "arriba del tramo en el centro" a "abajo en el centro". */
+      .camino {
+        animation-name: camino-trazo;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: cover 50vh cover calc(100% - 50vh);
+      }
+      .final__giro {
+        animation-name: camino-giro;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: view();
+        animation-range: cover 50% cover 56%;
+      }
+      .final__subrayado {
+        animation-name: camino-giro;
+        animation-fill-mode: both;
+        animation-timing-function: var(--ease-strike);
+        animation-timeline: view();
+        animation-range: cover 56% cover 68%;
+      }
+      .hitos__anio::before {
+        animation-name: camino-sello;
+        animation-fill-mode: both;
+        animation-timing-function: var(--ease-strike);
+        animation-timeline: view();
+        animation-range: entry 60% cover 45%;
+      }
+    }
+  }
+  @keyframes camino-trazo {
+    from {
+      scale: 1 0;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+  @keyframes camino-giro {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+  @keyframes camino-sello {
+    from {
+      opacity: 0;
+      scale: 2.2;
+    }
+  }
+</style>
